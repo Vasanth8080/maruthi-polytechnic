@@ -345,7 +345,9 @@ p {
   --_bd: var(--hivis-hover);
   --_fg: var(--graphite);
 }
+/* Outlined buttons stay square: a cut corner would also cut the outline. */
 .btn--secondary {
+  clip-path: none;
   --_bg: transparent;
   --_fg: var(--graphite);
   --_bd: var(--graphite);
