@@ -73,15 +73,16 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   <AdmissionBanner institution="polytechnic" />
 
   <section class="section" id="branches">
-    <div class="container offset">
-      <div class="side">
-        <h2>Six branches</h2>
-        <p>Each one with its own labs and its own project. Open a branch to see what you study each year.</p>
-        <a class="link-arrow" href="/programmes/">Compare them side by side</a>
+    <div class="container">
+      <div class="offset offset--head">
+        <div class="side">
+          <h2>Six branches</h2>
+        </div>
+        <div class="main">
+          <p class="lede">Each one with its own labs and its own final-year project. Open a branch to see what you study each year, or <a href="/programmes/">compare them side by side</a>.</p>
+        </div>
       </div>
-      <div class="main">
-        <PartsList />
-      </div>
+      <PartsList />
     </div>
   </section>
 
@@ -197,21 +198,17 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     white-space: nowrap;
   }
   /* Set so each word runs the width of the sheet. */
+  .sheet .container {
+    container-type: inline-size;
+  }
+  /* Sized against the sheet's own width, so each word runs edge to edge. */
   .mark-1 {
-    font-size: clamp(4.5rem, 24.5vw, 22rem);
+    font-size: 30.2cqw;
   }
   .mark-2 {
-    font-size: clamp(2.6rem, 14.2vw, 12.75rem);
+    font-size: 20.6cqw;
     color: var(--hivis);
     margin-top: 0.04em;
-  }
-  @media (min-width: 1300px) {
-    .mark-1 {
-      font-size: 19.5rem;
-    }
-    .mark-2 {
-      font-size: 11.3rem;
-    }
   }
   /* The one orchestrated moment: the wordmark is plotted left to right on load. */
   @media (prefers-reduced-motion: no-preference) {
@@ -273,7 +270,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     }
     /* The photo is pinned across the grid line, over the end of the wordmark. */
     .sheet-photo {
-      margin-top: clamp(-9rem, -8vw, -4rem);
+      margin-top: -1.25rem;
       transform: rotate(1.5deg);
       position: relative;
       z-index: 1;
