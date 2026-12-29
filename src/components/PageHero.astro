@@ -1,9 +1,8 @@
 ---
 /**
- * Inner-page hero: a blueprint sheet. The title is set large and condensed on
- * graph paper; a real photo, if there is one, breaks out past the sheet's lower
- * edge into the page (the broken grid). No photo means no picture.
- * BaseLayout puts the breadcrumbs above it.
+ * Inner-page hero: the title large on the paper, the lede and actions under it,
+ * and a real photo, if there is one, beside it at full strength. No photo means
+ * no picture. BaseLayout puts the breadcrumbs above it.
  */
 import CtaLinks from './CtaLinks.astro';
 import SampleTag from './SampleTag.astro';
@@ -24,7 +23,7 @@ interface Props {
 const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imagePos, imageCaption } = Astro.props;
 ---
 
-<section class:list={['hero', 'graph', 'on-dark', { 'has-photo': image }]}>
+<section class:list={['hero', { 'has-photo': image }]}>
   <div class="container hero-grid">
     <div class="copy">
       <h1 set:html={accent(title)} />
@@ -43,47 +42,38 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
     }
   </div>
 </section>
-{image && <div class="hero-spill" aria-hidden="true" />}
 
 <style>
   .hero {
-    position: relative;
-    padding-block: clamp(2rem, 1rem + 3vw, 3.75rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-    border-bottom: 3px solid var(--graphite);
+    padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) clamp(3rem, 2rem + 4vw, 5.5rem);
   }
   .hero-grid {
     display: grid;
-    gap: 2rem clamp(2rem, 4vw, 4rem);
-    align-items: end;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
   }
   .copy {
     min-width: 0;
   }
   h1 {
-    color: #fff;
-    font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.75rem);
-    font-variation-settings: 'wdth' 64;
-    font-weight: 850;
-    line-height: 0.94;
-    max-width: 16ch;
-    margin-bottom: 1.1rem;
+    font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.5rem);
+    max-width: 15ch;
+    margin-bottom: 1.25rem;
     overflow-wrap: break-word;
   }
   .hero-lede {
-    max-width: 36rem;
-    color: var(--lc-text);
+    max-width: 34rem;
+    color: var(--ink-2);
     font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
     margin: 0;
   }
   .copy > :global(.btn-row) {
-    margin-top: 1.6rem;
+    margin-top: 2rem;
   }
   .hero-frame {
     margin: 0;
     position: relative;
     min-width: 0;
-    border: 3px solid #fff;
-    background: #fff;
   }
   .hero-photo {
     width: 100%;
@@ -91,31 +81,13 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
     object-fit: cover;
   }
   figcaption {
-    padding: 0.4rem 0.55rem;
+    margin-top: 0.6rem;
     font-size: var(--fs-xs);
-    color: var(--ink-2);
-    background: #fff;
+    color: var(--steel);
   }
-  /* On wide screens the photo sits in the right columns and drops below the sheet edge. */
   @media (min-width: 900px) {
     .has-photo .hero-grid {
-      grid-template-columns: 7fr 5fr;
-    }
-    .has-photo {
-      padding-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem);
-    }
-    .hero-frame {
-      margin-bottom: calc(-1 * clamp(5rem, 3rem + 5vw, 8rem));
-      z-index: 2;
-      transform: rotate(-1.2deg);
-    }
-    .hero-spill {
-      height: clamp(4rem, 2rem + 5vw, 7rem);
-    }
-  }
-  @media (max-width: 899px) {
-    .hero-spill {
-      display: none;
+      grid-template-columns: 6fr 6fr;
     }
   }
   @media (max-width: 560px) {

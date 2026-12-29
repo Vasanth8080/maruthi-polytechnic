@@ -3,11 +3,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found on the Maruthi Polytechnic College website." noindex>
-  <section class="nf graph on-dark">
+  <section class="nf">
     <div class="container">
       <p class="code">404</p>
-      <h1>Part not found</h1>
-      <p class="why">This page is not on the drawing. It may have moved when the college website was rebuilt, or the address has a typo.</p>
+      <h1>Page not found</h1>
+      <p class="why">This page may have moved when the college website was rebuilt, or the address has a typo.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
         <a class="btn btn--secondary" href="/">Go to the home page</a>
@@ -29,23 +29,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <style>
   .nf {
     padding-block: clamp(3rem, 2rem + 5vw, 6rem);
-    border-bottom: 3px solid var(--graphite);
+    border-bottom: 1px solid var(--line);
   }
   .code {
     margin: 0;
-    font: 900 clamp(7rem, 4rem + 18vw, 16rem) / 0.8 var(--f-sans);
-    font-variation-settings: 'wdth' 62;
-    color: transparent;
-    -webkit-text-stroke: 2px #fff;
+    font: 700 clamp(7rem, 4rem + 18vw, 16rem) / 0.8 var(--f-sans);
+    font-variation-settings: 'wdth' 86;
+    color: var(--paper-2);
   }
   h1 {
-    color: var(--hivis);
     margin: 0.5rem 0 1rem;
   }
   .why {
     max-width: 34rem;
     font-size: var(--fs-lg);
-    color: var(--lc-text);
+    color: var(--ink-2);
     margin-bottom: 1.75rem;
   }
 </style>

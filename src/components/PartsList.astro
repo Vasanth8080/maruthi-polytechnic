@@ -71,8 +71,8 @@ const rows = diplomaBranches.map((b) => {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 3px solid var(--graphite);
-    border-bottom: 3px solid var(--graphite);
+    border-top: 1px solid var(--graphite);
+    border-bottom: 1px solid var(--line);
   }
   .head,
   .row {
@@ -86,7 +86,7 @@ const rows = diplomaBranches.map((b) => {
     font-size: var(--fs-xs);
     font-weight: 700;
     color: var(--ink-3);
-    border-bottom: 2px solid var(--graphite);
+    border-bottom: 1px solid var(--line);
     padding-block: 0.6rem;
   }
   .row {
@@ -98,20 +98,21 @@ const rows = diplomaBranches.map((b) => {
     border-bottom: 0;
   }
   .row[data-active] {
-    background: linear-gradient(90deg, rgb(31 94 168 / 0.08), transparent 80%);
+    background: var(--surface);
   }
   .row[data-active] .code {
     color: var(--blueprint);
   }
   .code {
-    font: 800 1rem/1 var(--f-sans);
-    font-variation-settings: 'wdth' 75;
+    font: 600 0.9rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 90;
     color: var(--steel);
     padding-left: 0.35rem;
   }
   .name {
-    font: 800 clamp(1.3rem, 1rem + 1.2vw, 1.85rem) / 1 var(--f-sans);
-    font-variation-settings: 'wdth' 66;
+    font: 700 clamp(1.25rem, 1rem + 0.9vw, 1.65rem) / 1.1 var(--f-sans);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.015em;
     color: var(--graphite);
     text-decoration: none;
   }
@@ -126,8 +127,8 @@ const rows = diplomaBranches.map((b) => {
   }
   .num b {
     display: block;
-    font: 800 1.35rem/1 var(--f-sans);
-    font-variation-settings: 'wdth' 75;
+    font: 700 1.35rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 86;
   }
   .num small {
     display: block;
@@ -155,8 +156,7 @@ const rows = diplomaBranches.map((b) => {
       display: block;
       position: sticky;
       top: calc(var(--header-h) + 1.5rem);
-      border: 3px solid var(--graphite);
-      background: #fff;
+      background: var(--surface);
     }
     .panel img {
       width: 100%;
