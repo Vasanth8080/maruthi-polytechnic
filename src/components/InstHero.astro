@@ -10,7 +10,7 @@ import { accent as accentHtml } from '../lib/accent';
 import type { Cta } from '../data/types';
 
 interface Props {
-  crumbs: { label: string; href?: string }[];
+  crumbs?: { label: string; href?: string }[];
   kicker: string;
   title: string;
   lede: string;
@@ -39,7 +39,7 @@ const { crumbs, kicker, title, lede, primary, secondary, image, imageAlt, imageS
     {imageSrcset && <div class="ih-tag"><SampleTag /></div>}
   </div>
   <div class="container ih-in">
-    <Breadcrumbs items={crumbs} />
+    {crumbs && crumbs.length > 0 && <Breadcrumbs items={crumbs} />}
     <div class="ih-copy">
       <p class="ih-kicker">
         {logo && <img class="ih-logo" src={logo} alt={logoAlt} width="40" height="40" />}

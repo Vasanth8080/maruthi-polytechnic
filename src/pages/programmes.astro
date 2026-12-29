@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { diplomaBranches } from '../data/programmes';
+import { photos } from '../data/media';
+---
+
+<BaseLayout title="Diploma Programmes" description="Compare the six diploma branches at Maruthi Polytechnic College: what you'll learn, labs, and where each leads." crumbs={[{ label: 'Diploma Programmes' }]}>
+  <PageHero title="Which branch fits your *interest*?" lede="Compare the six branches side by side, then open the one that matches what you enjoy." primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }} image={photos.polyStudents.src} imageAlt={photos.polyStudents.alt} />
+  <Section title="Choose the way you like to solve problems">
+    <div class="prose"><p>Notice what naturally interests you: taking apart a machine, understanding how electricity works, writing code, following vehicle technology or seeing how a building takes shape. Use those interests to compare the branches below—not just the course name.</p><p>If your goal is B.E./B.Tech, consider the diploma subjects that will give you a useful technical foundation for the degree you want. <a href="/diploma-to-engineering/">Explore the engineering route</a>.</p></div>
+  </Section>
+  <Section tight>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Branch</th><th scope="col">Choose it if…</th><th scope="col">You'll learn</th><th scope="col">Can lead to</th><th scope="col">Seats</th></tr></thead>
+        <tbody>
+          {diplomaBranches.map((b) => (
+            <tr>
+              <td><a href={b.url}><strong>{b.shortName}</strong></a></td>
+              <td>{b.interest}</td>
+              <td>{b.youWillLearn.slice(0, 2).join(', ')}</td>
+              <td>{b.careers.slice(0, 2).join(', ')}</td>
+              <td>{b.intake?.value}<br /><small>+{b.lateralSeats} second year</small></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+  <Section variant="alt" title="The same in every branch">
+    <ul class="checklist prose">
+      <li>The first year is common: maths, science, English, drawing, workshop and computer skills.</li>
+      <li>Two weeks of industrial training in the summer holidays before the third year.</li>
+      <li>A 540-hour internship, industrial training or project in the last semester.</li>
+      <li>The same roads after it: a job, or lateral entry to the second year of B.E./B.Tech if you are eligible.</li>
+    </ul>
+    <p class="src">From the <a href="https://dte.tn.gov.in/diploma-syllabus" target="_blank" rel="noopener">State syllabus, Regulation 2023</a>. Seats are the {diplomaBranches[0].activeYear} intake approved by AICTE; the college is affiliated to the Directorate of Technical Education, Chennai.</p>
+  </Section>
+  <CtaBand headline="Still deciding?" text="Our faculty can help you choose based on your interests and marks." primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }} />
+</BaseLayout>

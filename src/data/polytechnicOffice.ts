@@ -5,10 +5,15 @@
  * - AICTE Extension of Approval 2026–27 (letter dated 16 March 2026)
  * - The office's "Website information details" checklist (branches, seats,
  *   eligibility, documents, labs, equipment, projects, visits, B.E. progression)
+ * - Staff details 2026–27 (name, qualification, designation, experience)
+ *
+ * Where the checklist and the staff list spell a name or designation
+ * differently, the staff list is used (see the 'poly-staff-names' need).
  */
 
 export const aicteSource = 'AICTE Extension of Approval 2026–27, dated 16 March 2026';
 export const officeSource = 'Polytechnic office, website information checklist (December 2026)';
+export const staffSource = 'Polytechnic office, staff details 2026–27';
 
 export const aicteApproval = {
   academicYear: '2026–27',
@@ -145,6 +150,74 @@ export const firstYearLabs: { lab: string; equipment: string[] }[] = [
   { lab: 'Basic Engineering Practice Lab', equipment: ['Bench vices and work benches', 'Drilling machine', 'Welding equipment'] },
   { lab: 'Drafting Practice Lab', equipment: ['Drawing boards with mini drafters', 'Drawing instruments', 'CAD workstations'] },
 ];
+
+export type StaffDept = 'principal' | BranchSlug | 'general' | 'support' | 'technical';
+
+export interface StaffMember {
+  name: string;
+  qualification: string;
+  designation: string;
+  /** Subject, for General Engineering staff. */
+  subject?: string;
+  dept: StaffDept;
+  /** Experience as given on the staff list: years and months. */
+  years: number;
+  months: number;
+}
+
+const s = (name: string, qualification: string, designation: string, dept: StaffDept, years: number, months: number, subject?: string): StaffMember => ({ name, qualification, designation, dept, years, months, subject });
+
+export const staff: StaffMember[] = [
+  s('N. Dharmalingam', 'M.E.', 'Principal', 'principal', 28, 7),
+  s('S. Kowsalya', 'B.E.', 'Lecturer', 'civil-engineering', 2, 6),
+  s('B. Manikandan', 'B.E.', 'Head of Department', 'mechanical-engineering', 12, 7),
+  s('A. Santhosh Kumar', 'M.E.', 'Head of Department', 'mechanical-engineering', 14, 7),
+  s('A. Williyam Jayaprakash', 'M.E.', 'Senior Lecturer', 'mechanical-engineering', 14, 4),
+  s('C. Nagaraj', 'B.E.', 'Senior Lecturer', 'mechanical-engineering', 12, 0),
+  s('D. Vengadesh', 'B.E.', 'Lecturer', 'mechanical-engineering', 9, 6),
+  s('K. Meiyarasan', 'B.E.', 'Lecturer', 'mechanical-engineering', 8, 7),
+  s('M. Suresh', 'B.E.', 'Lecturer', 'mechanical-engineering', 5, 5),
+  s('D. Karthikeyan', 'B.E.', 'Head of Department', 'automobile-engineering', 14, 6),
+  s('P. Ashok', 'B.E.', 'Senior Lecturer', 'automobile-engineering', 9, 1),
+  s('S. Madesh', 'B.E.', 'Lecturer', 'automobile-engineering', 2, 0),
+  s('C. Ayyasamy', 'B.E.', 'Head of Department', 'electrical-electronics-engineering', 19, 7),
+  s('S. Kandhan', 'B.E.', 'Senior Lecturer', 'electrical-electronics-engineering', 12, 7),
+  s('B. Sakthivel', 'B.E.', 'Lecturer', 'electrical-electronics-engineering', 6, 9),
+  s('S. Reguka', 'B.E.', 'Lecturer', 'electrical-electronics-engineering', 3, 6),
+  s('V. Henri Rajesh', 'M.E.', 'Head of Department', 'electronics-communication-engineering', 18, 4),
+  s('P. Revathi', 'B.E.', 'Lecturer', 'electronics-communication-engineering', 4, 11),
+  s('A. Siva', 'B.E.', 'Lecturer', 'electronics-communication-engineering', 2, 0),
+  s('M. Venkatesan', 'M.E.', 'Head of Department', 'computer-engineering', 23, 10),
+  s('S. Vinothkumar', 'B.E.', 'Senior Lecturer', 'computer-engineering', 12, 7),
+  s('S. Sakthivel', 'B.E.', 'Senior Lecturer', 'computer-engineering', 11, 8),
+  s('Y. Nandhini', 'B.E.', 'Lecturer', 'computer-engineering', 1, 0),
+  s('B. Jayachandran', 'M.Sc., M.Ed.', 'Head of Department', 'general', 28, 0, 'Physics'),
+  s('S. Vadivel', 'M.Sc., B.Ed.', 'Senior Lecturer', 'general', 16, 7, 'Physics'),
+  s('A. Jeyavel', 'M.Sc., B.Ed.', 'Senior Lecturer', 'general', 29, 7, 'Chemistry'),
+  s('A. Senthilkumar', 'M.Sc., B.Ed.', 'Senior Lecturer', 'general', 18, 6, 'Chemistry'),
+  s('S. Pandiyan', 'M.Sc., B.Ed.', 'Senior Lecturer', 'general', 16, 7, 'Chemistry'),
+  s('K. Srinivasan', 'M.Sc., B.Ed.', 'Senior Lecturer', 'general', 14, 7, 'Mathematics'),
+  s('K. Tharmalingam', 'M.Sc., B.Ed.', 'Lecturer', 'general', 5, 4, 'Mathematics'),
+  s('T. Suresh', 'M.A., B.Ed.', 'Lecturer', 'general', 11, 0, 'English'),
+  s('T. Prabu', 'M.A., B.Ed.', 'Lecturer', 'general', 2, 0, 'English'),
+  s('K. Kalaivani', 'M.A., B.Ed.', 'Lecturer', 'general', 2, 0, 'Tamil'),
+  s('A. Sasi Kumar', 'B.Com., M.P.Ed.', 'Physical Director', 'support', 2, 0),
+  s('R. Swetha', 'B.Sc., M.L.I.S.', 'Librarian', 'support', 2, 0),
+  s('C. Ponnarasan', 'ITI', 'Lab Assistant, Mechanical', 'technical', 30, 0),
+  s('R. David Xavier', 'ITI', 'Lab Assistant, Mechanical', 'technical', 30, 0),
+  s('I. Murugesan', 'ITI', 'Lab Assistant, Mechanical', 'technical', 8, 0),
+  s('A. Anusuya', 'B.Sc.', 'Lab Assistant, Physics', 'technical', 4, 0),
+];
+
+export const experience = (m: StaffMember): string => {
+  const y = `${m.years} ${m.years === 1 ? 'year' : 'years'}`;
+  return m.months ? `${y} ${m.months} ${m.months === 1 ? 'month' : 'months'}` : y;
+};
+
+export const staffIn = (dept: StaffDept): StaffMember[] => staff.filter((m) => m.dept === dept);
+
+/** Teaching staff: everyone in a branch or General Engineering. */
+export const teachingStaff = staff.filter((m) => m.dept !== 'principal' && m.dept !== 'support' && m.dept !== 'technical');
 
 /** Diploma holders who joined B.E./B.Tech, by diploma batch (all six branches), from the office checklist. */
 export const beProgression = {

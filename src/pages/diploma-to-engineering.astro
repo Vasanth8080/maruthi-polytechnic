@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import NavyPoints from '../components/NavyPoints.astro';
+import Section from '../components/Section.astro';
+import FramedPhoto from '../components/FramedPhoto.astro';
+import MarksChecker from '../components/MarksChecker.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { lateralEntry as le } from '../data/lateralEntry';
+import { faqJsonLd, lateralFaqs } from '../data/collegeFaqs';
+import { photos } from '../data/media';
+import { v } from '../lib/verify';
+import { whatsappUrl } from '../data/site';
+import { beProgression, beTotals } from '../data/polytechnicOffice';
+
+const planUrl = whatsappUrl('Hello, I am in Class ___ and want to do a diploma first and B.E. after it. Can you guide me?', 'polytechnic');
+const reasons = [
+  { title: 'Every diploma semester counts', text: 'The 2026–27 Tamil Nadu rules use the average of all diploma semesters, without rounding up, to rank eligible applicants.' },
+  { title: 'Seats added for you', text: 'Colleges may add up to 10% extra seats for direct second-year entry, and fill empty first-year seats too.' },
+  { title: 'Any engineering diploma', text: 'The national rule accepts a diploma in any branch; check the Tamil Nadu admission rules for your year.' },
+  { title: 'One form for the State', text: 'It covers Government, aided and Anna University colleges, and the seats private colleges give to counselling.' },
+];
+const years = [
+  { title: 'First year', text: 'Get your Maths and English strong. These marks count too, and B.E. builds on both.' },
+  { title: 'Second year', text: 'Keep every semester steady. Clear any failed paper at the very next exam.' },
+  { title: 'Third year', text: 'Pick a project you can explain well. Get your community and first graduate certificates ready.' },
+  { title: 'After the last exam', text: 'Fill in the State’s online form, give your choice of colleges and branches, and join the second year if allotted a seat.' },
+];
+const help = [
+  { title: 'First graduate concession', text: 'Eligible first-generation graduates may qualify for a tuition fee concession on a counselling seat; see the current scheme criteria.' },
+  { title: 'Tuition fee waiver', text: 'Up to 5% of seats in private college courses, for families earning less than ₹6 lakh a year.' },
+  { title: 'Post Matric Scholarship', text: 'For SC and ST students, up to the State’s income limit of ₹2.5 lakh a year.' },
+];
+const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q, a }] : []; });
+---
+
+<BaseLayout
+  title="B.E. after a diploma: direct second year"
+  description="Apply for second-year B.E./B.Tech through Tamil Nadu lateral entry. Explore 2026–27 eligibility, historical 2025 admission marks and study plans."
+ 
+  crumbs={[{ label: 'Diploma to Engineering' }]}
+  jsonLd={faqJsonLd(lateralFaqs)}
+>
+  <PageHero
+    title="Apply for B.E./B.Tech in the *second year* with your diploma marks"
+    lede="Eligible diploma holders can apply for direct second-year B.E./B.Tech admission. Tamil Nadu ranks eligible applicants using their diploma average, not Class 12 marks; a seat depends on counselling and availability."
+    primary={{ label: 'See what your marks could open', href: '#marks' }}
+    secondary={{ label: 'Plan it with us on WhatsApp', href: planUrl }}
+    image={photos.polyStudents.src}
+    imageAlt={photos.polyStudents.alt}
+  />
+
+  <Section id="marks" title="What could your diploma average open?" intro={`To apply you need an average of ${le.minimum.general}%, or ${le.minimum.reserved}% for BC, MBC, SC and ST students. Set your sights higher: explore actual college and branch admission marks from 2025.`}>
+    <MarksChecker />
+  </Section>
+
+  <NavyPoints id="reasons-h" title="Why this is a smart way into engineering" link={{ label: 'Diploma or Class 11? Compare', href: '/why-diploma/' }} points={reasons} />
+
+  <Section id="our-students" title="Where our diploma holders went for B.E./B.Tech" intro="Students from all six branches who joined these colleges, by the year they finished the diploma.">
+    <div class="table-wrap">
+      <table class="progress">
+        <thead><tr><th scope="col">College</th>{beProgression.batches.map((y) => <th scope="col">{y}</th>)}</tr></thead>
+        <tbody>
+          {beProgression.colleges.map((c) => <tr><th scope="row">{c.name}</th>{c.counts.map((n) => <td>{n}</td>)}</tr>)}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th>{beTotals.map((n) => <td><strong>{n}</strong></td>)}</tr></tfoot>
+      </table>
+    </div>
+    <p class="note">Figures from the polytechnic office. The college helps students with the application, choosing a branch and college, counselling and certificates.</p>
+  </Section>
+
+  <Section variant="alt">
+    <div class="split split--mid">
+      <FramedPhoto photo={photos.polyElectricalMachines} />
+      <div>
+        <h2>Bring practical experience to your B.E./B.Tech studies</h2>
+        <p>A diploma includes drawing, workshops, labs and engineering subjects. That practical foundation can help you connect familiar engineering concepts with degree-level study.</p>
+        <h3>Prepare for degree-level subjects</h3>
+        <p>A 2019 study of lateral-entry students found that technical familiarity can be valuable, while theory, analytical subjects and English require preparation. Make these strengths part of your diploma journey.</p>
+        <ul class="checklist">
+          <li>Take Maths seriously from your first semester.</li>
+          <li>Read and answer in English every week.</li>
+          <li>Ask your new college for its bridge classes in Maths and Physics.</li>
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="plan" title="Plan for it from the first year">
+    <ol class="step-cards">
+      {years.map((y) => <li class="card"><h3>{y.title}</h3><p>{y.text}</p></li>)}
+    </ol>
+  </Section>
+
+  <Section variant="alt" title="Help with college fees" intro="Government schemes for students who get a B.E. or B.Tech seat through the State. Each has its own rules, and they can change every year.">
+    <div class="grid grid-3">
+      {help.map((h) => <div class="card"><h3>{h.title}</h3><p>{h.text}</p></div>)}
+    </div>
+  </Section>
+
+  <Section id="faq" title="Questions students and parents ask">
+    <Faq items={faqs} name="lateral-faq" openFirst />
+  </Section>
+
+  <Section variant="alt" title="Where this comes from" intro={`Rules for ${le.year}. Always check the notice for the year you apply, at tnlea.com.`}>
+    <ul>
+      {[le.sources.rules, le.sources.cutoffs, le.sources.aicte, le.sources.study].map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+    </ul>
+  </Section>
+
+  <CtaBand headline="Start with the right diploma" text="Tell us you want B.E. later. We will help you choose a branch and plan for it." primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Compare the six branches', href: '/programmes/' }} />
+</BaseLayout>
+
+<style>
+  .split h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.1875rem;
+  }
+  .progress th[scope='row'] {
+    background: transparent;
+    color: var(--navy-ink);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .progress tr:last-child th {
+    border-bottom: 0;
+  }
+  .progress tfoot th,
+  .progress tfoot td {
+    border-top: 1px solid var(--line-2);
+  }
+  .note {
+    margin: 0.75rem 0 0;
+    max-width: 48rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+</style>

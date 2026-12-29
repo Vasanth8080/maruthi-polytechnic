@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found on the Maruthi Polytechnic College website." noindex>
+  <PageHero title="We could not find that page" lede="The page may have moved when the college website was rebuilt. These are the pages most people look for." />
+  <Section tight>
+    <div class="grid grid-3">
+      <div class="card card--link"><h3><a class="stretched" href="/programmes/">Diploma branches</a></h3><p>Compare the six branches.</p></div>
+      <div class="card card--link"><h3><a class="stretched" href="/admissions/">Admissions</a></h3><p>Eligibility, documents and how to apply.</p></div>
+      <div class="card card--link"><h3><a class="stretched" href="/mandatory-disclosure/">Mandatory disclosure</a></h3><p>AICTE approval, faculty and committees.</p></div>
+    </div>
+  </Section>
+</BaseLayout>

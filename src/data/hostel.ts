@@ -1,5 +1,4 @@
 import type { InstitutionId } from './types';
-import type { Block } from './pages/types';
 
 /**
  * Hostel arrangements confirmed by the Trust, 25 December 2026.
@@ -8,7 +7,7 @@ import type { Block } from './pages/types';
  * count, room capacity, supervision arrangements, fees or available vacancies.
  */
 export const hostel = {
-  href: '/campus-life/#hostel',
+  href: '/facilities/#hostel',
   source: 'Trust confirmation, 25 December 2026',
   separate: 'Boys and girls have separate hostel accommodation.',
   school: 'School pupils have hostel arrangements separate from students of the colleges and institute.',
@@ -17,9 +16,3 @@ export const hostel = {
 
 export const hostelFor = (institution: InstitutionId) =>
   institution === 'school' ? 'Hostel arrangements are provided for school pupils.' : 'Hostel arrangements are provided for students of this institution.';
-
-export const hostelFacilityBlock = (institution: InstitutionId): Block => ({
-  kind: 'prose',
-  title: 'Hostel accommodation',
-  paras: [`${hostelFor(institution)} See <a href="${hostel.href}">Hostel &amp; Residential Life</a> and ask the admissions office about room availability and arrangements.`],
-});
