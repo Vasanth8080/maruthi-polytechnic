@@ -228,6 +228,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     const wide = window.matchMedia('(min-width: 900px)').matches;
     const parts = wide ? [line] : Array.from(line.children) as HTMLElement[];
     line.style.fontSize = '';
+    Array.from(line.children).forEach((el) => ((el as HTMLElement).style.fontSize = ''));
     parts.forEach((el) => {
       el.style.fontSize = '100px';
       const w = el.getBoundingClientRect().width;
