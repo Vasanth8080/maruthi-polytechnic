@@ -348,7 +348,12 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     font: 800 1.35rem/1.1 var(--f-sans);
     font-variation-settings: 'wdth' 75;
   }
+  .sheet-body > *,
+  .ask > * {
+    min-width: 0;
+  }
   .routes {
+    min-width: 0;
     border: 0;
     margin: 0;
     padding: 0;
@@ -411,6 +416,8 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     color: var(--ink-2);
   }
   .pick select {
+    min-width: 0;
+    width: 100%;
     min-height: 2.75rem;
     border: 2px solid var(--graphite);
     border-radius: 0;
