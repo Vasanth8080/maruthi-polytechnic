@@ -10,7 +10,7 @@ import { faqJsonLd, marketingPolytechnicFaqs } from '../data/collegeFaqs';
 import { latestPlacement, topRecruiters } from '../lib/placements';
 import { v } from '../lib/verify';
 import { site } from '../data/site';
-import { aicteApproval, beProgression, beTotals, branchOffice, experience, staffIn, teachingStaff, totalIntake, totalLateral } from '../data/polytechnicOffice';
+import { aicteApproval, beProgression, beTotals, branchOffice, experience, staffIn, teachingStaff, totalIntake } from '../data/polytechnicOffice';
 
 const principal = staffIn('principal')[0];
 const faqs = marketingPolytechnicFaqs.flatMap((f) => {
@@ -21,7 +21,7 @@ const faqs = marketingPolytechnicFaqs.flatMap((f) => {
 const facts = [
   { v: 'AICTE', k: `Approved for ${aicteApproval.academicYear}` },
   { v: aicteApproval.doteCode, k: 'DoTE college code' },
-  { v: String(totalIntake), k: `First-year seats, plus ${totalLateral} in the second year` },
+  { v: String(totalIntake), k: `First-year seats, ${aicteApproval.academicYear}` },
   ...(latestPlacement ? [{ v: String(latestPlacement.placedStudents), k: `Students placed in ${latestPlacement.academicYear}` }] : []),
 ];
 /** This year's final-year projects, with the photos the office sent. */
@@ -254,7 +254,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     font-size: clamp(2.75rem, 1rem + 6.4vw, 6.75rem);
     line-height: 0.98;
     letter-spacing: -0.035em;
-    max-width: 12ch;
+    max-width: 15ch;
     margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
   }
   .intro-row {
@@ -326,6 +326,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
     gap: 1.5rem 2rem;
+    align-items: end;
     padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
     border-bottom: 1px solid var(--line);
   }
@@ -566,7 +567,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
 
   .approval {
     margin: 0 0 1rem;
-    border-top: 3px solid var(--graphite);
+    border-top: 1px solid var(--graphite);
   }
   .approval > div {
     display: grid;
