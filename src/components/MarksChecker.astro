@@ -1,0 +1,184 @@
+---
+/**
+ * "What could your diploma average open?": last year's lowest admitted marks,
+ * from src/data/lateralEntry.ts. The first answer is in the HTML; the script
+ * only redraws it. It reports last year. It never predicts a seat.
+ */
+import { beBranches, collegeMarks, communities, lateralEntry } from '../data/lateralEntry';
+import { openAt } from '../lib/lateral';
+const start = { average: 80, branch: 'ME', community: 'BC' } as const;
+const { open, next } = openAt(start.average, start.branch, start.community);
+const communityNames = { OC: 'OC (open)', BCM: 'BC Muslim', BC: 'BC', MBC: 'MBC and DNC', SC: 'SC', SCA: 'SC (Arunthathiyar)', ST: 'ST' };
+---
+
+<div class="mc" data-marks>
+  <form>
+    <label>
+      <span>Expected or actual diploma average (%)</span>
+      <input name="average" type="number" inputmode="decimal" min="40" max="100" step="0.1" value={start.average} />
+    </label>
+    <label>
+      <span>Engineering branch you want</span>
+      <select name="branch">{Object.entries(beBranches).map(([id, label]) => <option value={id} selected={id === start.branch}>{label}</option>)}</select>
+    </label>
+    <label>
+      <span>Community</span>
+      <select name="community">{communities.map((c) => <option value={c} selected={c === start.community}>{communityNames[c]}</option>)}</select>
+    </label>
+  </form>
+
+  <div class="out">
+    <p class="sum" data-sum role="status">{open.length} of these colleges took a student with {start.average}% or less in {lateralEntry.cutoffYear}.</p>
+    <div class="table-wrap" data-open-wrap tabindex="0" role="region" aria-label="Colleges and the lowest average they admitted">
+      <table>
+        <thead><tr><th scope="col">College</th><th scope="col">Lowest average admitted</th></tr></thead>
+        <tbody data-open>
+          {open.map((h) => <tr><th scope="row">{h.college.name}<span>{h.college.place}</span></th><td>{h.lowest.toFixed(1)}%</td></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <div data-next-wrap hidden={!next.length}>
+      <h3>Within five marks of you</h3>
+      <ul data-next>{next.map((h) => <li>{h.college.name}, {h.college.place}: <b>{h.lowest.toFixed(1)}%</b></li>)}</ul>
+    </div>
+    <p class="fine">
+      Explore {collegeMarks.length} selected colleges using the official {lateralEntry.cutoffYear} counselling record. The starting value is an example; try your own target. Figures are rounded up to one decimal. Future cut-offs vary by branch, community and available seats. Open-category seats are accessible to all communities. Your inputs stay in this calculator.{' '}
+      <a href={lateralEntry.sources.cutoffs.href} target="_blank" rel="noopener">Full official list (PDF)</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  import { lateralEntry, type BeBranch } from '../data/lateralEntry';
+  import { openAt, type Community, type Hit } from '../lib/lateral';
+
+  document.querySelectorAll<HTMLElement>('[data-marks]').forEach((root) => {
+    const form = root.querySelector('form')!;
+    const find = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const el = (tag: string, text: string) => Object.assign(document.createElement(tag), { textContent: text });
+
+    const row = ({ college, lowest }: Hit) => {
+      const tr = document.createElement('tr');
+      const th = el('th', college.name);
+      th.setAttribute('scope', 'row');
+      th.append(el('span', college.place));
+      tr.append(th, el('td', `${lowest.toFixed(1)}%`));
+      return tr;
+    };
+    const item = ({ college, lowest }: Hit) => {
+      const li = el('li', `${college.name}, ${college.place}: `);
+      li.append(el('b', `${lowest.toFixed(1)}%`));
+      return li;
+    };
+
+    const draw = () => {
+      const data = new FormData(form);
+      const average = Number(data.get('average'));
+      const community = data.get('community') as Community;
+      const least = community === 'OC' ? lateralEntry.minimum.general : lateralEntry.minimum.reserved;
+      const typed = data.get('average') !== '' && average <= 100;
+      const allowed = typed && average >= least;
+      const { open, next } = allowed ? openAt(average, data.get('branch') as BeBranch, community) : { open: [], next: [] };
+
+      find('sum').textContent = !typed
+        ? 'Type your average, between 40 and 100.'
+        : !allowed
+          ? `You need an average of at least ${least}% to apply.`
+          : open.length
+            ? `${open.length} of these colleges took a student with ${average}% or less in ${lateralEntry.cutoffYear}.`
+            : `None of these colleges took a student with ${average}% in this branch in ${lateralEntry.cutoffYear}. Try another branch, or check the full official list.`;
+      find('open').replaceChildren(...open.map(row));
+      find('open-wrap').hidden = !open.length;
+      find('next').replaceChildren(...next.map(item));
+      find('next-wrap').hidden = !next.length;
+    };
+
+    form.addEventListener('input', draw);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    draw();
+  });
+</script>
+
+<style>
+  .mc {
+    display: grid;
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  form {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  label span {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+    color: var(--navy-ink);
+  }
+  input,
+  select {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.6rem 0.8rem;
+    font: inherit;
+    font-size: 1.0625rem;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--line-input);
+    border-radius: var(--r);
+  }
+  .sum {
+    margin: 0 0 1rem;
+    font: 600 1.3125rem/1.35 var(--f-serif);
+    color: var(--navy-ink);
+  }
+  .table-wrap {
+    max-height: 31rem;
+    overflow: auto;
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+  }
+  .mc :global(tbody th) {
+    font-size: 1rem;
+    color: var(--navy-ink);
+    background: none;
+  }
+  .mc :global(th span) {
+    display: block;
+    font-weight: 400;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .mc :global(td) {
+    font-size: 1rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .out h3 {
+    margin: 1.75rem 0 0.6rem;
+    font-size: 1.125rem;
+  }
+  .out ul {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .out :global(li + li) {
+    margin-top: 0.35rem;
+  }
+  .fine {
+    margin: 1.5rem 0 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  @media (min-width: 900px) {
+    .mc {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    }
+  }
+</style>

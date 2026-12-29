@@ -1,0 +1,229 @@
+---
+/**
+ * Placement outcomes — only publishable academic years render (IA §5, §20).
+ * Every figure is shown with its academic year and a link to the source report.
+ */
+import { placementYears } from '../data/records';
+import { publishable, showPending } from '../lib/verify';
+
+interface Props {
+  /** Compact: latest year headline + link only (for home / overview pages). */
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const years = publishable(placementYears).sort((a, b) => b.academicYear.localeCompare(a.academicYear));
+const latest = years[0];
+const earlier = years.slice(1);
+const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
+---
+
+{
+  latest ? (
+    <div class:list={['report', { compact }]}>
+      <div class="headline">
+        <div class="fig">
+          <span class="num">{latest.placedStudents}</span>
+          <span class="lbl">students placed</span>
+        </div>
+        <div class="fig">
+          <span class="num">{latest.recruiters.length}</span>
+          <span class="lbl">companies recruited students in {latest.academicYear}</span>
+        </div>
+        <p class="ctx">
+          Academic year {latest.academicYear} · Maruthi Polytechnic College
+          {latest.status === 'PENDING' && <span class="pending">Pending</span>}
+          <br />
+          Source: {latest.source}
+          {latest.pdf && (
+            <>
+              {' '}
+              · <a href={latest.pdf}>View report (PDF)</a>
+            </>
+          )}
+        </p>
+      </div>
+
+      {!compact && (
+        <>
+          <h3 class="sub">Recruiters in {latest.academicYear}</h3>
+          <ul class="bars">
+            {latest.recruiters.map((r) => (
+              <li>
+                <span class="name">{r.name}</span>
+                <span class="bar" aria-hidden="true">
+                  <span style={`width:${(r.placed / max) * 100}%`} />
+                </span>
+                <span class="val">{r.placed}</span>
+              </li>
+            ))}
+          </ul>
+
+          {earlier.length > 0 && (
+            <>
+              <h3 class="sub">Earlier years</h3>
+              <div class="table-wrap years">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Academic year</th>
+                      <th scope="col">Students placed</th>
+                      <th scope="col">Recruiters</th>
+                      <th scope="col">Report</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {earlier.map((y) => (
+                      <tr>
+                        <td>
+                          {y.academicYear}
+                          {y.status === 'PENDING' && (
+                            <>
+                              {' '}
+                              <span class="pending" title={y.note}>
+                                Pending
+                              </span>
+                            </>
+                          )}
+                        </td>
+                        <td>{y.placedStudents}<span class="unit"> students placed</span></td>
+                        <td>{y.recruiters.map((r) => r.name.split(/[,(]/)[0].replace(/\s+(Pvt|Ltd|Limited)\.?.*$/i, '')).join(', ')}</td>
+                        <td>
+                          {y.pdf ? (
+                            <a href={y.pdf}>PDF</a>
+                          ) : y.sourceUrl ? (
+                            <a href={y.sourceUrl} target="_blank" rel="noopener">College website</a>
+                          ) : (
+                            y.source
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
+        </>
+      )}
+    </div>
+  ) : (
+    <p class="notice">
+      {showPending && <span class="pending">Pending</span>} Ask the placement cell for the latest placement report.
+    </p>
+  )
+}
+
+<style>
+  .headline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .fig {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 1.1rem 1.25rem;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .num {
+    font: 600 clamp(2rem, 1.5rem + 2vw, 2.75rem) / 1 var(--f-serif);
+    color: var(--navy-ink);
+  }
+  .lbl {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .ctx {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+  .sub {
+    margin: 2rem 0 0.85rem;
+    font-size: var(--fs-base);
+  }
+  .bars {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 48rem;
+  }
+  .bars li {
+    display: grid;
+    grid-template-columns: minmax(0, 14rem) 1fr 2.5rem;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: var(--fs-sm);
+  }
+  .bar {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--paper-2);
+    overflow: hidden;
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+  .val {
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    display: none;
+  }
+  /* On phones each year becomes its own block, so company names keep the full width. */
+  @media (max-width: 640px) {
+    .years table {
+      min-width: 0;
+    }
+    .years thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .years table,
+    .years tbody,
+    .years tr,
+    .years td {
+      display: block;
+    }
+    .years tr {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .years tr:last-child {
+      border-bottom: 0;
+    }
+    .years td {
+      padding: 0.1rem 0;
+      border: 0;
+    }
+    .years td:first-child {
+      font-weight: 700;
+      color: var(--navy-ink);
+    }
+    .unit {
+      display: inline;
+    }
+  }
+  @media (max-width: 560px) {
+    .bars li {
+      grid-template-columns: 1fr 2.5rem;
+    }
+    .bar {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/about-us.php", "destination": "/about/", "permanent": true },
+    { "source": "/vision-mission.php", "destination": "/about/vision-mission/", "permanent": true },
+    { "source": "/principal-desk.php", "destination": "/about/leadership/", "permanent": true },
+    { "source": "/management.php", "destination": "/about/leadership/", "permanent": true },
+    { "source": "/admission.php", "destination": "/admissions/", "permanent": true },
+    { "source": "/aicte.php", "destination": "/aicte/", "permanent": true },
+    { "source": "/anti-ragging-committee.php", "destination": "/committees/#anti-ragging", "permanent": true },
+    { "source": "/grievance-redressal-committe.php", "destination": "/committees/#grievance-redressal", "permanent": true },
+    { "source": "/internal-complaint-committe.php", "destination": "/committees/#icc", "permanent": true },
+    { "source": "/sc-st-committe.php", "destination": "/committees/#sc-st", "permanent": true },
+    { "source": "/our-facilities.php", "destination": "/facilities/", "permanent": true },
+    { "source": "/our-recruiters.php", "destination": "/placements/", "permanent": true },
+    { "source": "/contact-us.php", "destination": "/contact/", "permanent": true },
+    { "source": "/diploma-in-mechanical-engineering.php", "destination": "/diploma/mechanical-engineering/", "permanent": true },
+    { "source": "/diploma-in-electical-and-electronics-engineering.php", "destination": "/diploma/electrical-electronics-engineering/", "permanent": true },
+    { "source": "/diploma-in-electronics-and-communication-engineering.php", "destination": "/diploma/electronics-communication-engineering/", "permanent": true },
+    { "source": "/diploma-in-automobile-engineering.php", "destination": "/diploma/automobile-engineering/", "permanent": true },
+    { "source": "/diploma-in-computer-science-engineering.php", "destination": "/diploma/computer-engineering/", "permanent": true },
+    { "source": "/diploma-in-civil-engineering.php", "destination": "/diploma/civil-engineering/", "permanent": true },
+    { "source": "/nss.php", "destination": "/campus-life/#nss", "permanent": true },
+    { "source": "/yrc.php", "destination": "/campus-life/#yrc", "permanent": true },
+    { "source": "/rrc.php", "destination": "/campus-life/#rrc", "permanent": true }
+  ]
+}

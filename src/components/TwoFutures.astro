@@ -1,0 +1,245 @@
+---
+/**
+ * "One decision. Two futures.": what a diploma leads to, on the Polytechnic page.
+ * The numbers come from the placement reports through src/lib/placements.ts,
+ * the same source as the homepage's version of this story.
+ */
+import { photos } from '../data/media';
+import { latestPlacement as latest, previousPlacement as previous, topRecruiters, verifiedPlacementYears, reportedPlacements } from '../lib/placements';
+---
+
+<section class="tf on-dark" id="futures" aria-labelledby="futures-h">
+  <div class="container">
+    <div class="intro">
+      <h2 id="futures-h">One decision. Two futures.</h2>
+      <p>In three years you hold a diploma of your own. Then you choose: start work, or apply to join B.E./B.Tech in the second year on your diploma marks.</p>
+    </div>
+
+    <div class="roads">
+      <article aria-labelledby="road-work">
+        <div class="ph">
+          <img src={photos.polyPlacementOffers.src} alt={photos.polyPlacementOffers.alt} loading="lazy" decoding="async" />
+        </div>
+        <div class="body">
+          <h3 id="road-work">Start earning</h3>
+          {latest ? (
+            <>
+              <p class="big"><b>{latest.placedStudents}</b> students placed in {latest.academicYear}{previous && <>, after {previous.placedStudents} the year before</>}</p>
+              <p class="k">{reportedPlacements.toLocaleString("en-IN")} reported placements across {verifiedPlacementYears.length} verified annual reports. Latest recruiting companies:</p>
+              <ul class="chips">{topRecruiters.map((r) => <li>{r.name} <b>{r.placed}</b></li>)}</ul>
+              <p class="src">From the college placement report. {latest.pdf && <a href={latest.pdf}>Read the {latest.academicYear} report (PDF)</a>}</p>
+              <a class="link-arrow" href="/placements/">See every year</a>
+            </>
+          ) : (
+            <a class="link-arrow" href="/placements/">See the placement record</a>
+          )}
+        </div>
+      </article>
+
+      <article aria-labelledby="road-eng">
+        <div class="ph">
+          <img src={photos.polyGuidanceHall.src} alt={photos.polyGuidanceHall.alt} loading="lazy" decoding="async" />
+        </div>
+        <div class="body">
+          <h3 id="road-eng">Become an engineer</h3>
+          <p class="big"><b>2nd year</b> of B.E. or B.Tech, where eligible diploma holders join</p>
+          <p>Plan for engineering from your first semester. Strong diploma marks can open opportunities at engineering colleges through Tamil Nadu’s lateral-entry counselling.</p>
+          <p class="k">Explore actual 2025 cut-offs for 40 colleges, including options near Salem.</p>
+          <a class="link-arrow" href="/diploma-to-engineering/#marks">See what your marks could open</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="six">
+      <h3>Two routes. Six years to an engineering degree.</h3>
+      <dl>
+        <div>
+          <dt>Through a diploma</dt>
+          <dd class="bar"><span class="a" style="flex:3">Diploma, 3 years</span><span style="flex:3">B.E., 3 years</span></dd>
+        </div>
+        <div>
+          <dt>Through Class 12</dt>
+          <dd class="bar"><span style="flex:2">Class 11–12, 2 years</span><span style="flex:4">B.E., 4 years</span></dd>
+        </div>
+      </dl>
+      <p>With direct second-year degree admission, both normally take six years after Class 10. On the diploma route you already hold a technical qualification after three.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tf {
+    background: var(--lc-ink);
+    color: var(--lc-text);
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+  }
+  .intro {
+    display: grid;
+    gap: 1rem clamp(2rem, 5vw, 4rem);
+    align-items: end;
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  }
+  h2 {
+    margin: 0;
+    max-width: 12ch;
+    color: #fff;
+    font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .intro p {
+    margin: 0;
+    max-width: 34rem;
+    font-size: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
+  }
+  .roads {
+    display: grid;
+    gap: 1.25rem;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--r-lg);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .ph img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.25rem, 3vw, 2rem);
+  }
+  h3 {
+    margin: 0 0 0.75rem;
+    color: #fff;
+    font: 600 1.375rem/1.25 var(--f-serif);
+  }
+  .big {
+    margin: 0 0 1.25rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .big b {
+    display: block;
+    color: #fff;
+    font: 700 clamp(2.75rem, 2rem + 2.5vw, 3.75rem) / 1 var(--f-serif);
+    letter-spacing: -0.03em;
+    margin-bottom: 0.3rem;
+  }
+  .k {
+    margin: 0 0 0.6rem;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    color: var(--lc-muted);
+  }
+  .chips {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chips li {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    color: #fff;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .chips b {
+    margin-left: 0.25rem;
+    color: var(--brand-green-on-dark);
+  }
+  .src {
+    margin: 0 0 0.75rem;
+    font-size: var(--fs-sm);
+    color: var(--lc-muted);
+  }
+  .src a {
+    color: #fff;
+  }
+  .body .link-arrow {
+    margin-top: auto;
+  }
+  .slot {
+    margin: 0 0 1rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px dashed var(--lc-muted);
+    border-radius: var(--r);
+    font-size: var(--fs-sm);
+  }
+  .slot b {
+    display: block;
+    color: #fff;
+  }
+  .six {
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(1.75rem, 3vw, 2.25rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0 0 1rem;
+  }
+  dt {
+    margin-bottom: 0.35rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: #fff;
+  }
+  .bar {
+    display: flex;
+    gap: 4px;
+    margin: 0;
+  }
+  .bar span {
+    flex-basis: 0 !important;
+    min-width: 0;
+    display: grid;
+    place-items: center;
+    padding: 0.6rem 0.4rem;
+    border-radius: var(--r-sm);
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .bar .a {
+    background: var(--brand-green-on-dark);
+    color: var(--lc-ink-3);
+  }
+  .six p {
+    margin: 0;
+  }
+  @media (min-width: 760px) {
+    dl > div {
+      display: grid;
+      grid-template-columns: 11rem 1fr;
+      align-items: center;
+    }
+    dt {
+      margin: 0;
+    }
+  }
+  @media (min-width: 900px) {
+    .intro,
+    .roads {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

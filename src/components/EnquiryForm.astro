@@ -1,0 +1,186 @@
+---
+import { site } from '../data/site';
+import { diplomaBranches } from '../data/programmes';
+
+const phone = site.primaryPhone;
+const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
+---
+
+<form class="enquiry" data-enquiry data-whatsapp={phone.whatsapp} novalidate>
+  <div class="field">
+    <label for="enq-branch">Preferred diploma branch <span class="opt">(optional)</span></label>
+    <select id="enq-branch" name="branch">
+      <option value="">Not decided yet / Help me choose</option>
+      {diplomaBranches.map((b) => <option value={b.officialName}>{b.officialName}</option>)}
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="enq-qual">Qualification completed <span class="opt">(optional)</span></label>
+    <div class="quick">
+      {quals.map((q) => <button type="button" class="chip" data-fill={q}>{q}</button>)}
+    </div>
+    <input id="enq-qual" name="qualification" placeholder="e.g. Class 10, Class 12, ITI" />
+  </div>
+
+  <div class="pair">
+    <div class="field">
+      <label for="enq-name">Your name (student, parent or guardian)</label>
+      <input id="enq-name" name="name" autocomplete="name" required />
+      <p class="err" data-err="name" hidden>Please enter your name.</p>
+    </div>
+    <div class="field">
+      <label for="enq-phone">Phone number</label>
+      <input id="enq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+      <p class="err" data-err="phone" hidden>Please enter a valid 10-digit phone number.</p>
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="enq-area">Town or village <span class="opt">(optional, for bus route info)</span></label>
+    <input id="enq-area" name="area" placeholder="e.g. Attur, Thalaivasal, Kallakurichi" autocomplete="address-level2" />
+  </div>
+
+  <div class="field">
+    <label for="enq-msg">Your question <span class="opt">(optional)</span></label>
+    <textarea id="enq-msg" name="message" rows="3" placeholder="Ask about eligibility, branch seats, hostel or campus visit"></textarea>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="btn btn--primary">Send enquiry on WhatsApp</button>
+    <p class="fine">Opens WhatsApp with your details pre-filled for {phone.display}, or call <a href="tel:04282230400">04282-230400</a>.</p>
+  </div>
+</form>
+
+<style>
+  .enquiry {
+    display: grid;
+    gap: 1.15rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  }
+  .pair {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .field {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--ink-3);
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line-input);
+    border-radius: var(--r-sm);
+    background: #fff;
+    font: inherit;
+    font-size: var(--fs-base);
+    color: var(--ink);
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--c-poly);
+    outline-offset: 1px;
+  }
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+  .chip {
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line-2);
+    background: var(--paper);
+    font: 600 var(--fs-xs)/1.2 var(--f-sans);
+    color: var(--ink-2);
+    cursor: pointer;
+  }
+  .chip:hover,
+  .chip.active {
+    border-color: var(--c-poly);
+    background: var(--c-poly);
+    color: #fff;
+  }
+  .err {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--error);
+    font-weight: 600;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .fine {
+    margin: 0;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry]');
+  if (form) {
+    const qualInput = form.querySelector<HTMLInputElement>('#enq-qual')!;
+    form.querySelectorAll<HTMLButtonElement>('[data-fill]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        qualInput.value = btn.dataset.fill ?? '';
+        form.querySelectorAll('[data-fill]').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') ?? '').trim();
+      const phone = String(data.get('phone') ?? '').trim();
+      const errName = form.querySelector<HTMLElement>('[data-err="name"]')!;
+      const errPhone = form.querySelector<HTMLElement>('[data-err="phone"]')!;
+
+      errName.hidden = Boolean(name);
+      const digits = phone.replace(/\D/g, '');
+      const validPhone = digits.length >= 10;
+      errPhone.hidden = validPhone;
+
+      if (!name || !validPhone) return;
+
+      const lines = [
+        'Hello, I have an admission enquiry for Maruthi Polytechnic College.',
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        data.get('branch') ? `Branch: ${data.get('branch')}` : '',
+        data.get('qualification') ? `Qualification: ${data.get('qualification')}` : '',
+        data.get('area') ? `Town/Village: ${data.get('area')}` : '',
+        data.get('message') ? `Question: ${data.get('message')}` : '',
+      ].filter(Boolean);
+
+      const wa = form.dataset.whatsapp ?? '919843808105';
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    });
+  }
+</script>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  title: string;
+  descriptor: string;
+  href: string;
+  kicker?: string;
+}
+const { title, descriptor, href, kicker } = Astro.props;
+---
+
+<article class="card card--link prog">
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h3><a class="stretched" href={href}>{title}</a></h3>
+  <p>{descriptor}</p>
+</article>
+
+<style>
+  .prog {
+    display: flex;
+    flex-direction: column;
+  }
+  .prog p {
+    flex: 1;
+  }
+  h3 a {
+    color: var(--navy-ink);
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--accent);
+  }
+  .kicker {
+    margin: 0 0 0.35rem;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+    flex: 0 !important;
+  }
+</style>
