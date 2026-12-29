@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import PartsList from '../components/PartsList.astro';
 import SemesterLine from '../components/SemesterLine.astro';
 import { photos, polyWork } from '../data/media';
+import { diplomaBranches } from '../data/programmes';
 import { faqJsonLd, marketingPolytechnicFaqs } from '../data/collegeFaqs';
 import { latestPlacement, topRecruiters } from '../lib/placements';
 import { v } from '../lib/verify';
@@ -27,6 +28,15 @@ const titleBlock = [
   { k: `First-year seats, ${aicteApproval.academicYear}`, v: String(totalIntake) },
   { k: 'Direct second-year seats', v: String(totalLateral) },
 ];
+/** The three ways in, as the enquiry card offers them. */
+const routes = ['Class 10', 'Class 12', 'ITI'];
+/** Who hired the latest batch; anyone not in the report's top list goes under "Other companies". */
+const hires = (() => {
+  if (!latestPlacement) return [];
+  const named = topRecruiters.map((r) => ({ name: r.name, placed: r.placed }));
+  const rest = latestPlacement.placedStudents - named.reduce((n, r) => n + r.placed, 0);
+  return rest > 0 ? [...named, { name: 'Other companies', placed: rest }] : named;
+})();
 const beLatest = beTotals[beTotals.length - 1];
 const beBatch = beProgression.batches[beProgression.batches.length - 1];
 ---
@@ -39,18 +49,38 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
 >
   <section class="sheet graph on-dark">
     <div class="container">
-      <h1 class="mark">
-        <span class="mark-1">Maruthi</span>
-        <span class="mark-2">Polytechnic</span>
+      <h1 class="mark" data-fit>
+        <span class="mark-line"><span class="mark-1">Maruthi</span> <span class="mark-2">Polytechnic</span></span>
       </h1>
       <div class="sheet-body">
         <div class="pitch">
           <p class="pitch-h">Engineering diplomas in six branches, near Attur.</p>
           <p>Learn on lathes, circuits, engines and code from your first semester. Join after Class 10 for three years, or straight into the second year after Class 12 or ITI. Then go to work, or on to a B.E.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
-            <a class="btn btn--secondary" href="#branches">See the six branches</a>
-          </div>
+          <form class="ask" action="/admissions/#enquire" data-ask data-wa={site.primaryPhone.whatsapp}>
+            <p class="ask-h" id="ask-h">Ask about a seat for 2026–27</p>
+            <fieldset class="routes" aria-labelledby="ask-h">
+              <legend>I have passed</legend>
+              {
+                routes.map((r, i) => (
+                  <label>
+                    <input type="radio" name="route" value={r} checked={i === 0} />
+                    <span>{r}</span>
+                  </label>
+                ))
+              }
+            </fieldset>
+            <label class="pick">
+              <span>Branch</span>
+              <select name="branch">
+                <option value="">Not decided yet</option>
+                {diplomaBranches.map((b) => <option value={b.officialName}>{b.officialName.replace('Diploma in ', '')}</option>)}
+              </select>
+            </label>
+            <div class="ask-go">
+              <button type="submit" class="btn btn--primary">Ask on WhatsApp</button>
+              <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+            </div>
+          </form>
         </div>
         <figure class="sheet-photo">
           <img src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="(min-width: 900px) 40vw, 100vw" />
@@ -86,6 +116,37 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     </div>
   </section>
 
+  <section class="section section--navy outcomes">
+    <div class="container">
+      {
+        latestPlacement && (
+          <div class="placed">
+            <div class="placed-head">
+              <p class="big">{latestPlacement.placedStudents}</p>
+              <p class="what">students placed in {latestPlacement.academicYear}, by the companies that hired them</p>
+            </div>
+            <ol class="scale" aria-label={`Students placed in ${latestPlacement.academicYear}, by company`}>
+              {
+                hires.map((h) => (
+                  <li style={`flex-grow:${h.placed}`}>
+                    <b>{h.placed}</b>
+                    <span>{h.name}</span>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="placed-foot"><a class="link-arrow" href="/placements/">Every year’s placement report</a></p>
+          </div>
+        )
+      }
+      <div class="outcome be">
+        <p class="big">{beLatest}</p>
+        <p class="what">of the {beBatch} batch joined B.E./B.Tech at Anna University, PSG Tech, VIT, CIT and Kumaraguru</p>
+        <a class="link-arrow" href="/diploma-to-engineering/">Where our diploma holders went</a>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--alt" id="routes">
     <div class="container">
       <div class="offset offset--head">
@@ -116,28 +177,6 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
         <FramedPhoto photo={polyWork.visitBrakes1} ratio="3 / 2" sizes="(min-width: 900px) 28vw, 100vw" />
         <figcaption>Industrial visit, Brakes India, August 2026</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="section section--navy outcomes">
-    <div class="container">
-      <div class="outcome-grid">
-        {
-          latestPlacement && (
-            <div class="outcome">
-              <p class="big">{latestPlacement.placedStudents}</p>
-              <p class="what">students placed in {latestPlacement.academicYear}</p>
-              {topRecruiters.length > 0 && <p class="who">Including {topRecruiters.map((r) => r.name).join(', ')}.</p>}
-              <a class="link-arrow" href="/placements/">Every year’s placement report</a>
-            </div>
-          )
-        }
-        <div class="outcome">
-          <p class="big">{beLatest}</p>
-          <p class="what">of the {beBatch} batch joined B.E./B.Tech at Anna University, PSG Tech, VIT, CIT and Kumaraguru</p>
-          <a class="link-arrow" href="/diploma-to-engineering/">Where our diploma holders went</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -178,6 +217,48 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   />
 </BaseLayout>
 
+<script>
+  // Fit the name to the sheet: one line on a wide screen, one word a line on a phone.
+  const mark = document.querySelector<HTMLElement>('[data-fit]');
+  const fit = () => {
+    if (!mark) return;
+    const line = mark.querySelector<HTMLElement>('.mark-line');
+    if (!line) return;
+    const room = mark.clientWidth;
+    const wide = window.matchMedia('(min-width: 900px)').matches;
+    const parts = wide ? [line] : Array.from(line.children) as HTMLElement[];
+    line.style.fontSize = '';
+    parts.forEach((el) => {
+      el.style.fontSize = '100px';
+      const w = el.getBoundingClientRect().width;
+      if (w > 0) el.style.fontSize = `${Math.floor((100 * room) / w * 10) / 10}px`;
+    });
+    if (!wide) line.style.fontSize = '';
+  };
+  fit();
+  document.fonts?.ready.then(fit);
+  let t = 0;
+  window.addEventListener('resize', () => {
+    cancelAnimationFrame(t);
+    t = requestAnimationFrame(fit);
+  });
+
+  // The enquiry card opens WhatsApp with the route and branch already written.
+  const ask = document.querySelector<HTMLFormElement>('[data-ask]');
+  ask?.addEventListener('submit', (e) => {
+    const wa = ask.dataset.wa;
+    if (!wa) return;
+    e.preventDefault();
+    const data = new FormData(ask);
+    const route = String(data.get('route') || 'Class 10');
+    const branch = String(data.get('branch') || '');
+    const text = branch
+      ? `Hello, I have passed ${route}. I would like to know about admission to the ${branch} at Maruthi Polytechnic College.`
+      : `Hello, I have passed ${route}. I would like to know about diploma admission at Maruthi Polytechnic College and which branch suits me.`;
+    window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+  });
+</script>
+
 <style>
   .sheet {
     padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) 0;
@@ -186,37 +267,43 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   }
   .mark {
     margin: 0;
-    color: #fff;
     font-weight: 900;
     font-variation-settings: 'wdth' 62;
-    line-height: 0.8;
-    letter-spacing: -0.02em;
+    line-height: 0.82;
+    letter-spacing: -0.015em;
     text-transform: uppercase;
   }
-  .mark span {
-    display: block;
-    white-space: nowrap;
-  }
-  /* Set so each word runs the width of the sheet. */
   .sheet .container {
     container-type: inline-size;
   }
-  /* Sized against the sheet's own width, so each word runs edge to edge. */
+  /* A script sets the exact size so the name runs edge to edge; these are safe fallbacks. */
+  .mark-line {
+    display: block;
+    width: max-content;
+    white-space: nowrap;
+    font-size: 9cqw;
+  }
   .mark-1 {
-    font-size: 30.2cqw;
+    color: #fff;
   }
   .mark-2 {
-    font-size: 20.6cqw;
     color: var(--hivis);
-    margin-top: 0.04em;
   }
-  /* The one orchestrated moment: the wordmark is plotted left to right on load. */
-  @media (prefers-reduced-motion: no-preference) {
-    .mark span {
-      animation: plot 900ms var(--ease) both;
+  @media (max-width: 899px) {
+    .mark-line {
+      font-size: 13cqw;
+      white-space: normal;
+      width: auto;
     }
-    .mark .mark-2 {
-      animation-delay: 180ms;
+    .mark-line > span {
+      display: block;
+      width: max-content;
+    }
+  }
+  /* The one orchestrated moment: the name is plotted left to right on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mark-line {
+      animation: plot 900ms var(--ease) both;
     }
   }
   @keyframes plot {
@@ -245,8 +332,117 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     color: var(--lc-text);
     font-size: var(--fs-lg);
   }
-  .pitch .btn-row {
+  /* The enquiry card: the page's one call to action, set like a form on the drawing. */
+  .ask {
     margin-top: 1.5rem;
+    background: var(--concrete);
+    color: var(--graphite);
+    border-top: 6px solid var(--hivis);
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: grid;
+    gap: 0.9rem;
+    max-width: 34rem;
+  }
+  .ask-h {
+    margin: 0;
+    font: 800 1.35rem/1.1 var(--f-sans);
+    font-variation-settings: 'wdth' 75;
+  }
+  .routes {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: auto repeat(3, 1fr);
+    align-items: stretch;
+    gap: 0;
+  }
+  .routes legend {
+    float: left;
+    padding: 0 0.75rem 0 0;
+    align-self: center;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .routes label {
+    position: relative;
+    display: grid;
+  }
+  .routes input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .routes span {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.6rem;
+    border: 2px solid var(--graphite);
+    margin-left: -2px;
+    font-weight: 700;
+    background: #fff;
+  }
+  .routes label:first-of-type span {
+    margin-left: 0;
+  }
+  .routes input:checked + span {
+    background: var(--graphite);
+    color: #fff;
+  }
+  .routes input:focus-visible + span {
+    outline: 3px solid var(--blueprint);
+    outline-offset: 2px;
+    position: relative;
+    z-index: 1;
+  }
+  .pick {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pick span {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--ink-2);
+  }
+  .pick select {
+    min-height: 2.75rem;
+    border: 2px solid var(--graphite);
+    border-radius: 0;
+    background: #fff;
+    padding: 0 0.6rem;
+    font: inherit;
+    color: var(--graphite);
+  }
+  .ask-go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+  }
+  .ask-go p {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .ask-go a {
+    color: var(--graphite);
+    font-weight: 700;
+  }
+  @media (max-width: 420px) {
+    .routes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .routes legend {
+      float: none;
+      grid-column: 1 / -1;
+      padding: 0 0 0.4rem;
+    }
   }
   .sheet-photo {
     margin: 0;
@@ -368,14 +564,80 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   .outcomes {
     background: var(--blueprint-deep);
   }
-  .outcome-grid {
+  .outcomes .container {
     display: grid;
-    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    gap: 3rem clamp(2rem, 5vw, 5rem);
   }
-  @media (min-width: 800px) {
-    .outcome-grid {
-      grid-template-columns: 1fr 1fr;
+  @media (min-width: 1000px) {
+    .outcomes .container {
+      grid-template-columns: 8fr 4fr;
+      align-items: end;
     }
+  }
+  .placed-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .placed-head .what {
+    margin: 0 0 0.6rem;
+  }
+  /* The batch drawn to scale: each company's width is the number it hired. */
+  .scale {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    border-top: 3px solid var(--hivis);
+    border-left: 1px solid rgb(255 255 255 / 0.5);
+  }
+  .scale li {
+    flex-basis: 0;
+    min-width: 0;
+    padding: 0.6rem 0.6rem 0.75rem;
+    border-right: 1px solid rgb(255 255 255 / 0.5);
+    background: rgb(255 255 255 / 0.06);
+  }
+  .scale li:first-child {
+    background: rgb(255 255 255 / 0.14);
+  }
+  .scale b {
+    display: block;
+    font: 800 1.75rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    color: #fff;
+  }
+  .scale span {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: var(--fs-sm);
+    line-height: 1.25;
+    color: var(--lc-text);
+  }
+  @media (max-width: 640px) {
+    .scale {
+      flex-direction: column;
+      border-left: 0;
+    }
+    .scale li {
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      align-items: baseline;
+      border-right: 0;
+      border-bottom: 1px solid rgb(255 255 255 / 0.3);
+      background: none;
+    }
+    .scale li:first-child {
+      background: none;
+    }
+    .scale span {
+      margin: 0;
+    }
+  }
+  .placed-foot {
+    margin: 1rem 0 0;
   }
   .outcome {
     border-top: 3px solid var(--hivis);
