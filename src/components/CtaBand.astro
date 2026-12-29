@@ -22,7 +22,8 @@ const { headline, text, primary, secondary } = Astro.props;
 
 <style>
   .cta-band {
-    background: var(--navy);
+    background: var(--graphite);
+    border-top: 6px solid var(--hivis);
     color: var(--lc-text);
     padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   }
@@ -38,8 +39,9 @@ const { headline, text, primary, secondary } = Astro.props;
   }
   h2 {
     color: #fff;
-    font-size: var(--fs-xl);
-    margin-bottom: 0.4rem;
+    font-size: var(--fs-2xl);
+    max-width: 18ch;
+    margin-bottom: 0.6rem;
   }
   p {
     margin: 0;

@@ -1,0 +1,212 @@
+---
+/**
+ * The diploma drawn to scale: six semesters in three years, where each entry
+ * route joins, and the two ways out. Dimension lines mark the length of each
+ * route. As the line scrolls into view, it fills from Class 10 to the end
+ * (CSS scroll-driven animation where the browser supports it; static otherwise).
+ */
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const sems = [1, 2, 3, 4, 5, 6];
+---
+
+<div class:list={['sl', { compact }]}>
+  <div class="track" role="img" aria-label="Six semesters over three years. After Class 10 you join in semester 1 and study three years. After Class 12 or ITI you join in semester 3 and study two years. At the end: a job, or B.E./B.Tech second year through lateral entry.">
+    <div class="sems">
+      {
+        sems.map((s) => (
+          <div class:list={['sem', { odd: s % 2 }]}>
+            <span class="sem-n">Sem {s}</span>
+            <span class="sem-y">{s % 2 ? `Year ${(s + 1) / 2}` : ''}</span>
+          </div>
+        ))
+      }
+      <div class="fill" aria-hidden="true"></div>
+    </div>
+
+    <div class="dim dim--10">
+      <span class="dim-line"></span>
+      <span class="dim-label"><b>After Class 10</b> joins at semester 1: 3 years</span>
+    </div>
+    <div class="dim dim--12">
+      <span class="dim-line"></span>
+      <span class="dim-label"><b>After Class 12 or ITI</b> joins at semester 3: 2 years</span>
+    </div>
+  </div>
+
+  <div class="exits">
+    <div class="exit">
+      <h3>Work</h3>
+      <p>Technician, supervisor and trainee roles in industry, through campus drives and the placement cell.</p>
+      <a class="link-arrow" href="/placements/">Placement reports</a>
+    </div>
+    <div class="exit">
+      <h3>B.E. / B.Tech, second year</h3>
+      <p>Eligible diploma holders can apply for lateral entry to engineering. Your diploma marks decide your rank.</p>
+      <a class="link-arrow" href="/diploma-to-engineering/">Diploma to engineering</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .sl {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .track {
+    position: relative;
+  }
+  .sems {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    border: 3px solid var(--graphite);
+    background: var(--surface);
+  }
+  .sem {
+    position: relative;
+    z-index: 1;
+    padding: 1rem 0.75rem 0.9rem;
+    min-height: 6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .sem + .sem {
+    border-left: 1px solid var(--line-2);
+  }
+  .sem:nth-child(3),
+  .sem:nth-child(5) {
+    border-left: 3px solid var(--graphite);
+  }
+  .sem-n {
+    font: 850 clamp(1.25rem, 0.9rem + 1.4vw, 2.1rem) / 1 var(--f-sans);
+    font-variation-settings: 'wdth' 62;
+  }
+  .sem-y {
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .fill {
+    position: absolute;
+    inset: 0;
+    background: rgb(31 94 168 / 0.14);
+    transform-origin: left center;
+    transform: scaleX(1);
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .fill {
+        animation: fill linear both;
+        animation-timeline: view();
+        animation-range: entry 30% cover 55%;
+      }
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Dimension lines: a thin line with end ticks, the length of the route it measures. */
+  .dim {
+    position: relative;
+    margin-top: 1.1rem;
+  }
+  .dim--10 {
+    width: 100%;
+  }
+  .dim--12 {
+    margin-left: calc(100% / 3);
+    width: calc(100% * 2 / 3);
+  }
+  .dim-line {
+    display: block;
+    height: 12px;
+    border-left: 2px solid var(--blueprint);
+    border-right: 2px solid var(--blueprint);
+    background: linear-gradient(var(--blueprint), var(--blueprint)) center / 100% 2px no-repeat;
+  }
+  .dim-label {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .dim-label b {
+    color: var(--graphite);
+  }
+
+  .exits {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 760px) {
+    .exits {
+      grid-template-columns: 1fr 1fr;
+      margin-left: calc(100% / 3);
+    }
+  }
+  .exit {
+    border-top: 3px solid var(--blueprint);
+    padding-top: 0.9rem;
+  }
+  .exit h3 {
+    font-size: clamp(1.4rem, 1rem + 1.2vw, 1.9rem);
+    font-variation-settings: 'wdth' 66;
+    font-weight: 850;
+    margin-bottom: 0.4rem;
+  }
+  .exit p {
+    color: var(--ink-2);
+    margin-bottom: 0.25rem;
+  }
+
+  /* Phones: the sheet turns on its side, semesters run down the page. */
+  @media (max-width: 640px) {
+    .sems {
+      grid-template-columns: 1fr;
+    }
+    .sem {
+      min-height: 0;
+      flex-direction: row;
+      align-items: baseline;
+      padding: 0.6rem 0.75rem;
+    }
+    .sem + .sem {
+      border-left: 0;
+      border-top: 1px solid var(--line-2);
+    }
+    .sem:nth-child(3),
+    .sem:nth-child(5) {
+      border-left: 0;
+      border-top: 3px solid var(--graphite);
+    }
+    .fill {
+      transform-origin: center top;
+    }
+    @keyframes fill {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+    .dim,
+    .dim--12 {
+      margin: 0.6rem 0 0;
+      width: auto;
+    }
+    .dim-line {
+      display: none;
+    }
+  }
+</style>

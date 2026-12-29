@@ -43,6 +43,16 @@ export type BranchSlug =
   | 'electronics-communication-engineering'
   | 'computer-engineering';
 
+/** Course codes as the college writes them (DME, DEEE, ...), from maruthipolytechnic.com. */
+export const branchCode: Record<BranchSlug, string> = {
+  'mechanical-engineering': 'DME',
+  'electrical-electronics-engineering': 'DEEE',
+  'electronics-communication-engineering': 'DECE',
+  'automobile-engineering': 'DAE',
+  'computer-engineering': 'DCT',
+  'civil-engineering': 'DCE',
+};
+
 export interface Visit {
   /** Which year's students went. */
   year: 'Second year' | 'Third year';

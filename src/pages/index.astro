@@ -1,246 +1,429 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InstHero from '../components/InstHero.astro';
 import AdmissionBanner from '../components/AdmissionBanner.astro';
-import TwoFutures from '../components/TwoFutures.astro';
 import Section from '../components/Section.astro';
 import FramedPhoto from '../components/FramedPhoto.astro';
 import Faq from '../components/Faq.astro';
-import VisitBand from '../components/VisitBand.astro';
-import { diplomaBranches } from '../data/programmes';
-import { branchPhotos, logos, photos, polyWork } from '../data/media';
-import { whyMaruthi } from '../data/whyMaruthi';
+import CtaBand from '../components/CtaBand.astro';
+import PartsList from '../components/PartsList.astro';
+import SemesterLine from '../components/SemesterLine.astro';
+import { photos, polyWork } from '../data/media';
 import { faqJsonLd, marketingPolytechnicFaqs } from '../data/collegeFaqs';
-import { latestPlacement } from '../lib/placements';
+import { latestPlacement, topRecruiters } from '../lib/placements';
 import { v } from '../lib/verify';
-import { site, whatsappUrl } from '../data/site';
-import { aicteApproval, experience, staffIn, teachingStaff, totalIntake } from '../data/polytechnicOffice';
+import { site } from '../data/site';
+import { aicteApproval, beProgression, beTotals, experience, staffIn, teachingStaff, totalIntake, totalLateral } from '../data/polytechnicOffice';
+
 const principal = staffIn('principal')[0];
-const why = whyMaruthi.polytechnic;
-const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi Polytechnic College and see the workshops. When can we come?', 'polytechnic');
-const facts = [
-  { label: 'Length', value: '3 years; 2 after eligible Class 12 or ITI' },
-  { label: 'Branches', value: 'Six' },
-  ...(latestPlacement ? [{ label: `Placed in ${latestPlacement.academicYear}`, value: `${latestPlacement.placedStudents} students` }] : []),
-  { label: 'Teaching diplomas since', value: '1996' },
+const faqs = marketingPolytechnicFaqs.flatMap((f) => {
+  const a = v(f.a);
+  return a ? [{ q: f.q, a }] : [];
+});
+/** The drawing's title block: what a parent checks before anything else. */
+const titleBlock = [
+  { k: 'AICTE permanent ID', v: aicteApproval.permanentId },
+  { k: 'DoTE college code', v: aicteApproval.doteCode },
+  { k: 'Teaching diplomas since', v: '1996' },
+  { k: `First-year seats, ${aicteApproval.academicYear}`, v: String(totalIntake) },
+  { k: 'Direct second-year seats', v: String(totalLateral) },
 ];
-const routes = [
-  { from: 'Class 10', start: 'First year', length: '3 years', note: 'A pass is enough. There is no entrance exam.', href: '/after-10th/', link: 'Diploma after Class 10' },
-  { from: 'Class 12', start: 'Second year', length: '2 years', note: 'If your subjects are on the State’s list for the year.', href: '/after-12th/', link: 'Diploma after Class 12' },
-  { from: 'ITI', start: 'Second year', length: '2 years', note: 'With Class 10 and a two-year ITI qualification.', href: '/after-iti/', link: 'Diploma after ITI' },
-];
-const faqs = marketingPolytechnicFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q, a }] : []; });
+const beLatest = beTotals[beTotals.length - 1];
+const beBatch = beProgression.batches[beProgression.batches.length - 1];
 ---
 
-<BaseLayout title={site.name} seoTitle="Engineering Diploma after Class 10 | Maruthi Polytechnic, Attur" description="Maruthi Polytechnic College near Attur: diplomas in Mechanical, EEE, ECE, Automobile, Computer and Civil Engineering. Explore entry routes after Class 10, 12 or ITI, then technical work or eligible B.E./B.Tech lateral entry."  jsonLd={faqJsonLd(marketingPolytechnicFaqs)}>
-  <InstHero
-    logo={logos.polytechnic}
-    logoAlt={`${site.name} logo`}
-    kicker={`${site.name} · DoTE code ${aicteApproval.doteCode}`}
-    title="Start *engineering* after Class 10"
-    lede="Study engineering through labs, workshops and projects. Earn a diploma in three years, then pursue technical employment or apply for B.E./B.Tech second-year admission through lateral entry if eligible."
-    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
-    secondary={{ label: 'Explore the engineering pathway', href: '#futures' }}
-    image={photos.polyComputerLab.src}
-    imageAlt={photos.polyComputerLab.alt}
-    imagePos="50% 30%"
-    imagePosNarrow="70% 30%"
-    facts={facts}
-  />
+<BaseLayout
+  title={site.name}
+  seoTitle="Engineering Diploma after Class 10 | Maruthi Polytechnic College, Attur"
+  description="Maruthi Polytechnic College near Attur: AICTE-approved diplomas in Mechanical, EEE, ECE, Automobile, Computer and Civil Engineering. Join after Class 10, or the second year after Class 12 or ITI."
+  jsonLd={faqJsonLd(marketingPolytechnicFaqs)}
+>
+  <section class="sheet graph on-dark">
+    <div class="container">
+      <h1 class="mark">
+        <span class="mark-1">Maruthi</span>
+        <span class="mark-2">Polytechnic</span>
+      </h1>
+      <div class="sheet-body">
+        <div class="pitch">
+          <p class="pitch-h">Engineering diplomas in six branches, near Attur.</p>
+          <p>Learn on lathes, circuits, engines and code from your first semester. Join after Class 10 for three years, or straight into the second year after Class 12 or ITI. Then go to work, or on to a B.E.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
+            <a class="btn btn--secondary" href="#branches">See the six branches</a>
+          </div>
+        </div>
+        <figure class="sheet-photo">
+          <img src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="(min-width: 900px) 40vw, 100vw" />
+          <figcaption>Machine shop, Mechanical Engineering</figcaption>
+        </figure>
+      </div>
+      <dl class="title-block">
+        {
+          titleBlock.map((t) => (
+            <div>
+              <dt>{t.k}</dt>
+              <dd>{t.v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
 
   <AdmissionBanner institution="polytechnic" />
 
-  <Section id="routes" title="Where you can start">
-    <ul class="routes">
-      {routes.map((r) => (
-        <li>
-          <h3><span>After</span> {r.from}</h3>
-          <p><b>{r.start}, {r.length}</b>{r.note}</p>
-          <a class="link-arrow" href={r.href}>{r.link}</a>
-        </li>
-      ))}
-    </ul>
-    <p class="more"><a class="link-arrow" href="/why-diploma/">Diploma or Class 11? How they compare</a></p>
-  </Section>
-
-  <Section id="branches" title="Six branches. Start with what you *enjoy*.">
-    <ul class="photo-cards branches">
-      {diplomaBranches.map((b) => (
-        <li>
-          <FramedPhoto photo={branchPhotos[b.slug][0]} sizes="(min-width: 900px) 30vw, 50vw" />
-          <h3><a href={b.url}>{b.shortName}</a></h3>
-          <p>{b.interest}</p>
-        </li>
-      ))}
-    </ul>
-    <p class="more"><a class="link-arrow" href="/programmes/">Compare all six side by side</a></p>
-  </Section>
-
-  <TwoFutures />
-
-  <Section id="engineering-advantage" title="A smart route to an engineering degree" intro="Begin practical engineering after Class 10. A diploma is a qualification in its own right, with a route to degree study for eligible students.">
-    <div class="grid grid-3">
-      <article class="card"><h3>Start with real engineering</h3><p>While many students are still completing higher secondary school, you can be learning technical drawing, circuits, machines or programming. Practical experience can give you a head start in familiar engineering subjects.</p></article>
-      <article class="card"><h3>Build your admission score over time</h3><p>Tamil Nadu lateral entry uses diploma marks. Your performance across the semesters matters, giving you a clear goal from your first year rather than depending on Class 12 marks.</p></article>
-      <article class="card"><h3>Enter engineering with a foundation</h3><p>Technical drawing, lab experience and branch fundamentals can help you connect degree subjects with practical work. Keep strengthening mathematics and communication as well.</p></article>
+  <section class="section" id="branches">
+    <div class="container offset">
+      <div class="side">
+        <h2>Six branches</h2>
+        <p>Each one with its own labs and its own project. Open a branch to see what you study each year.</p>
+        <a class="link-arrow" href="/programmes/">Compare them side by side</a>
+      </div>
+      <div class="main">
+        <PartsList />
+      </div>
     </div>
-    <p class="more"><a class="btn btn--primary" href="/diploma-to-engineering/#marks">Explore engineering colleges by diploma marks</a></p>
-    <p><a class="link-arrow" href="/why-diploma/">Compare diploma and Class 11 routes</a></p>
-  </Section>
+  </section>
 
+  <section class="section section--alt" id="routes">
+    <div class="container">
+      <div class="offset offset--head">
+        <div class="side">
+          <h2>Three years, six semesters</h2>
+        </div>
+        <div class="main">
+          <p class="lede">There is no entrance exam. A pass in Class 10 is enough to start. Class 12 and ITI students skip the first year.</p>
+        </div>
+      </div>
+      <SemesterLine />
+    </div>
+  </section>
 
-
-  <Section variant="alt">
-    <div class="split split--mid">
-      <FramedPhoto photo={polyWork.projectMech} />
-      <div>
+  <section class="section">
+    <div class="container work">
+      <div class="work-copy">
         <h2>You learn by doing the work</h2>
-        <p>Every semester has practical courses next to the classroom ones: turning metal on a lathe, wiring and testing circuits, writing programs, surveying land. In the final year you build a project.</p>
-        <p>Recent final-year projects include a pneumatic coconut de-husking machine (shown here), a solar-powered EV charging station and an automatic medicine dispenser. In 2026, second-year students visited Brakes India, Turbo Energy and Systech, and third-year students spent 15 days training in industry.</p>
-        <p><a class="link-arrow" href="/facilities/">See the labs and workshops</a> · <a href="/projects-industry/">Explore projects and industry visits</a></p>
+        <p>Every semester pairs classroom subjects with practicals: turning metal, wiring and testing circuits, writing programs, surveying land. In the final year each student builds a project.</p>
+        <p>This year: a pneumatic coconut de-husking machine, a solar-powered EV charging station and an automatic medicine dispenser. Second-year students visited Brakes India, Turbo Energy and Systech; third-year students trained in industry for 15 days.</p>
+        <p><a class="link-arrow" href="/projects-industry/">Projects and industry visits</a></p>
+      </div>
+      <figure class="work-a">
+        <FramedPhoto photo={polyWork.projectMech} ratio="4 / 5" sizes="(min-width: 900px) 30vw, 100vw" />
+        <figcaption>Final-year project: pneumatic coconut de-husker</figcaption>
+      </figure>
+      <figure class="work-b">
+        <FramedPhoto photo={polyWork.visitBrakes1} ratio="3 / 2" sizes="(min-width: 900px) 28vw, 100vw" />
+        <figcaption>Industrial visit, Brakes India, August 2026</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--navy outcomes">
+    <div class="container">
+      <div class="outcome-grid">
+        {
+          latestPlacement && (
+            <div class="outcome">
+              <p class="big">{latestPlacement.placedStudents}</p>
+              <p class="what">students placed in {latestPlacement.academicYear}</p>
+              {topRecruiters.length > 0 && <p class="who">Including {topRecruiters.map((r) => r.name).join(', ')}.</p>}
+              <a class="link-arrow" href="/placements/">Every year’s placement report</a>
+            </div>
+          )
+        }
+        <div class="outcome">
+          <p class="big">{beLatest}</p>
+          <p class="what">of the {beBatch} batch joined B.E./B.Tech at Anna University, PSG Tech, VIT, CIT and Kumaraguru</p>
+          <a class="link-arrow" href="/diploma-to-engineering/">Where our diploma holders went</a>
+        </div>
       </div>
     </div>
-  </Section>
+  </section>
 
-  <Section id="why">
-    <div class="split split--mid split--flip">
-      <div>
-        <h2>{why.title}</h2>
-        <ul class="line-list">{why.points.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}</ul>
+  <section class="section">
+    <div class="container offset">
+      <div class="side">
+        <h2>Who teaches</h2>
+        {
+          principal && (
+            <p class="lead">
+              <b>{principal.name}, {principal.qualification}</b> is the Principal, with {experience(principal)} in technical education.
+            </p>
+          )
+        }
+        <p>{teachingStaff.length} teaching staff across six branches and General Engineering.</p>
+        <a class="link-arrow" href="/faculty/">Meet the faculty</a>
       </div>
-      <FramedPhoto photo={polyWork.visitBrakes1} />
+      <div class="main">
+        <dl class="approval">
+          <div><dt>Approved by</dt><dd>AICTE, Extension of Approval {aicteApproval.academicYear}, {aicteApproval.date}</dd></div>
+          <div><dt>Affiliated to</dt><dd>{aicteApproval.affiliation}</dd></div>
+          <div><dt>Run by</dt><dd>{aicteApproval.trust}, since 1996</dd></div>
+        </dl>
+        <p><a class="link-arrow" href="/mandatory-disclosure/">Mandatory disclosure</a></p>
+      </div>
     </div>
-  </Section>
-
-  <Section title="Make a plan for your next three years" variant="alt" intro="Start with mathematics and engineering fundamentals, build branch skills and prepare for your project, employment or degree counselling.">
-    <a class="link-arrow" href="/diploma-to-engineering/">See the complete year-by-year diploma-to-degree plan</a> · <a href="/scholarships/">Scholarships and fee assistance</a>
-  </Section>
+  </section>
 
   <Section id="faq" variant="alt" title="Questions students and parents ask">
     <Faq items={faqs} name="poly-faq" openFirst />
   </Section>
 
-  <Section title="Who leads the college">
-    <div class="split split--mid">
-      <div class="lead">
-        {principal && (
-          <>
-            <p class="lead-role">Principal</p>
-            <h3>{principal.name}, {principal.qualification}</h3>
-            <p>{experience(principal)} of experience in technical education.</p>
-          </>
-        )}
-        <p>{teachingStaff.length} teaching staff across six branches and General Engineering.</p>
-        <p><a class="link-arrow" href="/faculty/">Meet the faculty</a> · <a href="/about/leadership/">Leadership</a></p>
-      </div>
-      <div class="aim">
-        <h3>What the college aims for</h3>
-        <p>To nurture committed, knowledgeable and socially responsible citizens by encouraging intellectual, emotional, social and spiritual growth.</p>
-        <ul class="checklist">
-          <li>Industry-oriented education and training</li>
-          <li>Value-based education that serves rural students</li>
-          <li>Finding each student’s talents and giving them room to show them</li>
-          <li>A spirit of enterprise</li>
-        </ul>
-        <p class="approval">Approved by AICTE for {aicteApproval.academicYear} (permanent ID {aicteApproval.permanentId}), with {totalIntake} first-year seats across six branches. Affiliated to the {aicteApproval.affiliation}, college code {aicteApproval.doteCode}. <a href="/aicte/">AICTE approvals</a> · <a href="/mandatory-disclosure/">Mandatory disclosure</a></p>
-      </div>
-    </div>
-  </Section>
-
-  <VisitBand
-    title="See the workshops before you choose a branch."
+  <CtaBand
+    headline="See the workshops before you choose a branch"
     text={`Bring your parents and talk to the faculty. ${site.officeHours}`}
-    enquireHref="/admissions/#enquire"
-    visitHref={visitUrl}
-    photo={photos.polyStudents}
+    primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }}
+    secondary={{ label: 'Directions and contact', href: '/contact/' }}
   />
 </BaseLayout>
 
 <style>
-  .routes {
-    list-style: none;
+  .sheet {
+    padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) 0;
+    border-bottom: 3px solid var(--graphite);
+    overflow: hidden;
+  }
+  .mark {
     margin: 0;
-    padding: 0;
-    border-bottom: 1px solid var(--line-2);
+    color: #fff;
+    font-weight: 900;
+    font-variation-settings: 'wdth' 62;
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
   }
-  .routes li {
-    display: grid;
-    gap: 0.35rem 2rem;
-    padding-block: 1.25rem;
-    border-top: 1px solid var(--line-2);
-  }
-  .routes h3 {
-    margin: 0;
-    font: 600 1.5rem/1.2 var(--f-serif);
-  }
-  .routes h3 span {
-    color: var(--ink-3);
-    font-weight: 400;
-  }
-  .routes p {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .routes b {
+  .mark span {
     display: block;
-    color: var(--ink);
+    white-space: nowrap;
   }
-  .more {
-    margin: 1.25rem 0 0;
+  /* Set so each word runs the width of the sheet. */
+  .mark-1 {
+    font-size: clamp(4.5rem, 24.5vw, 22rem);
   }
-  .branches {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 2.25rem;
+  .mark-2 {
+    font-size: clamp(2.6rem, 14.2vw, 12.75rem);
+    color: var(--hivis);
+    margin-top: 0.04em;
   }
-  .branches h3 a {
-    color: var(--navy-ink);
-    text-underline-offset: 0.25em;
-    text-decoration-color: var(--accent);
+  @media (min-width: 1300px) {
+    .mark-1 {
+      font-size: 19.5rem;
+    }
+    .mark-2 {
+      font-size: 11.3rem;
+    }
   }
-  .branches li {
-    position: relative;
+  /* The one orchestrated moment: the wordmark is plotted left to right on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .mark span {
+      animation: plot 900ms var(--ease) both;
+    }
+    .mark .mark-2 {
+      animation-delay: 180ms;
+    }
   }
-  .branches h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  @keyframes plot {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
   }
-  .approval {
-    margin-top: 1rem;
-    font-size: var(--fs-sm);
-    color: var(--ink-2);
+  .sheet-body {
+    display: grid;
+    gap: 2rem;
+    margin-top: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   }
-  .lead {
-    padding: 1.5rem;
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    background: var(--surface);
+  .pitch {
+    max-width: 38rem;
   }
-  .lead h3 {
-    margin: 0.2rem 0 0.5rem;
+  .pitch-h {
+    font: 800 clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem) / 1.05 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    color: #fff;
+    margin-bottom: 0.8rem;
   }
-  .lead p {
-    color: var(--ink-2);
+  .pitch p:not(.pitch-h) {
+    color: var(--lc-text);
+    font-size: var(--fs-lg);
   }
-  .lead-role {
+  .pitch .btn-row {
+    margin-top: 1.5rem;
+  }
+  .sheet-photo {
     margin: 0;
-    font-size: var(--fs-sm);
-    font-weight: 600;
+    border: 3px solid #fff;
+    background: #fff;
+  }
+  .sheet-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .sheet-photo figcaption {
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+    padding: 0.35rem 0.5rem;
+  }
+  @media (min-width: 900px) {
+    .sheet-body {
+      grid-template-columns: 7fr 5fr;
+      align-items: start;
+    }
+    /* The photo is pinned across the grid line, over the end of the wordmark. */
+    .sheet-photo {
+      margin-top: clamp(-9rem, -8vw, -4rem);
+      transform: rotate(1.5deg);
+      position: relative;
+      z-index: 1;
+    }
+  }
+  /* Title block, as in the corner of a drawing. */
+  .title-block {
+    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    border-top: 2px solid #fff;
+    background: var(--blueprint-deep);
+  }
+  .title-block > div {
+    padding: 0.75rem 1rem 0.9rem;
+    border-right: 1px solid rgb(255 255 255 / 0.3);
+    border-bottom: 1px solid rgb(255 255 255 / 0.3);
+  }
+  .title-block dt {
+    font-size: var(--fs-xs);
+    color: var(--lc-muted);
+  }
+  .title-block dd {
+    margin: 0.2rem 0 0;
+    font: 800 1.5rem/1.05 var(--f-sans);
+    font-variation-settings: 'wdth' 75;
+    color: #fff;
+  }
+
+  /* The broken grid: a narrow side column for the heading, the content offset to the right. */
+  .offset {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 4vw, 4rem);
+  }
+  @media (min-width: 900px) {
+    .offset {
+      grid-template-columns: 4fr 8fr;
+    }
+    .offset .side {
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      align-self: start;
+    }
+    .offset--head {
+      align-items: end;
+      margin-bottom: 2.5rem;
+    }
+    .offset--head .side {
+      position: static;
+    }
+  }
+  .side h2 {
+    margin-bottom: 0.75rem;
+  }
+  .side p {
+    color: var(--ink-2);
+    max-width: 24rem;
+  }
+  .lead b {
+    color: var(--graphite);
+  }
+
+  .work {
+    display: grid;
+    gap: 1.5rem clamp(1.5rem, 3vw, 3rem);
+  }
+  .work figure {
+    margin: 0;
+  }
+  .work figcaption {
+    margin-top: 0.45rem;
+    font-size: var(--fs-xs);
     color: var(--ink-3);
   }
-  .aim h3 {
-    margin-top: 0;
+  @media (min-width: 900px) {
+    .work {
+      grid-template-columns: 5fr 3fr 4fr;
+    }
+    .work-copy {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      padding-top: 2rem;
+    }
+    .work-a {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+    .work .work-b {
+      grid-column: 3;
+      grid-row: 2;
+      margin-top: -6rem;
+    }
+  }
+
+  .outcomes {
+    background: var(--blueprint-deep);
+  }
+  .outcome-grid {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
   }
   @media (min-width: 800px) {
-    .routes li {
-      grid-template-columns: 15rem 1fr auto;
-      align-items: center;
+    .outcome-grid {
+      grid-template-columns: 1fr 1fr;
     }
   }
-  @media (max-width: 760px) {
-    .branches {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 1rem;
+  .outcome {
+    border-top: 3px solid var(--hivis);
+    padding-top: 1rem;
+  }
+  .big {
+    margin: 0;
+    font: 900 clamp(5rem, 3rem + 9vw, 10rem) / 0.85 var(--f-sans);
+    font-variation-settings: 'wdth' 62;
+    color: #fff;
+  }
+  .what {
+    font: 700 var(--fs-lg) / 1.3 var(--f-sans);
+    color: #fff;
+    max-width: 26rem;
+    margin: 0.75rem 0 0.5rem;
+  }
+  .who {
+    color: var(--lc-text);
+    font-size: var(--fs-sm);
+    max-width: 30rem;
+  }
+
+  .approval {
+    margin: 0 0 1rem;
+    border-top: 3px solid var(--graphite);
+  }
+  .approval > div {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 640px) {
+    .approval > div {
+      grid-template-columns: 10rem 1fr;
     }
+  }
+  .approval dt {
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  .approval dd {
+    margin: 0;
+    font-weight: 700;
   }
 </style>

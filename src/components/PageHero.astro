@@ -1,9 +1,9 @@
 ---
 /**
- * Compact navy hero for every page inside an institution or the group: one h1,
- * one sentence, a real photo if there is one. No photo means no picture:
- * never a drawing or a crest in its place. A stock photo (one with a srcset,
- * from samplePhotos.ts) is marked "Sample photo". BaseLayout puts the breadcrumbs above it.
+ * Inner-page hero: a blueprint sheet. The title is set large and condensed on
+ * graph paper; a real photo, if there is one, breaks out past the sheet's lower
+ * edge into the page (the broken grid). No photo means no picture.
+ * BaseLayout puts the breadcrumbs above it.
  */
 import CtaLinks from './CtaLinks.astro';
 import SampleTag from './SampleTag.astro';
@@ -17,20 +17,15 @@ interface Props {
   image?: string;
   imageAlt?: string;
   imageSrcset?: string;
-  /** CSS object-position for the photo. */
   imagePos?: string;
-  /** Optional wider framed view for landscape/documentary photographs. */
   imageFrame?: 'wide';
-  /** Visible context for dated or documentary images. */
   imageCaption?: string;
 }
-const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imagePos, imageFrame, imageCaption } = Astro.props;
+const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imagePos, imageCaption } = Astro.props;
 ---
 
-<section class="hero on-dark">
-  <svg class="hero-leaf" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M10 110C10 50 50 10 110 10c0 60-40 100-100 100Z" /></svg>
-  {!image && <svg class="hero-leaf hero-leaf--r" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M10 110C10 50 50 10 110 10c0 60-40 100-100 100Z" /></svg>}
-  <div class:list={['container', 'hero-grid', { 'has-photo': image }]}>
+<section class:list={['hero', 'graph', 'on-dark', { 'has-photo': image }]}>
+  <div class="container hero-grid">
     <div class="copy">
       <h1 set:html={accent(title)} />
       <p class="hero-lede">{lede}</p>
@@ -39,113 +34,89 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
     </div>
     {
       image && (
-        <div class:list={['hero-frame', { 'hero-frame--wide': imageFrame === 'wide' }]}>
-          <img class="hero-photo" src={image} srcset={imageSrcset} alt={imageAlt} sizes="(min-width: 900px) 45vw, 100vw" style={imagePos && `object-position:${imagePos}`} fetchpriority="high" decoding="async" />
+        <figure class="hero-frame">
+          <img class="hero-photo" src={image} srcset={imageSrcset} alt={imageAlt} sizes="(min-width: 900px) 42vw, 100vw" style={imagePos && `object-position:${imagePos}`} fetchpriority="high" decoding="async" />
           {imageSrcset && <SampleTag />}
-          {imageCaption && <p class="hero-caption">{imageCaption}</p>}
-        </div>
+          {imageCaption && <figcaption>{imageCaption}</figcaption>}
+        </figure>
       )
     }
   </div>
 </section>
+{image && <div class="hero-spill" aria-hidden="true" />}
 
 <style>
   .hero {
     position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    color: #fff;
-    background: radial-gradient(90% 90% at 0% 100%, var(--lc-ink-2) 0%, var(--lc-ink) 60%);
-    padding-block: clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(2.25rem, 1.5rem + 3vw, 4rem);
-  }
-  /* A faint leaf from the Nature homepage, in the palette's own light tone. */
-  .hero-leaf {
-    position: absolute;
-    z-index: -1;
-    width: clamp(160px, 22vw, 280px);
-    left: clamp(-90px, -5vw, -40px);
-    bottom: clamp(-120px, -8vw, -60px);
-    transform: rotate(18deg);
-    fill: var(--lc-text);
-    opacity: 0.07;
-    pointer-events: none;
-  }
-  .hero-leaf--r {
-    left: auto;
-    bottom: auto;
-    right: clamp(1rem, 8vw, 9rem);
-    top: 50%;
-    width: clamp(120px, 16vw, 220px);
-    transform: translateY(-50%) rotate(-12deg);
-    opacity: 0.08;
-  }
-  @media (max-width: 899px) {
-    .hero-leaf--r { display: none; }
+    padding-block: clamp(2rem, 1rem + 3vw, 3.75rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    border-bottom: 3px solid var(--graphite);
   }
   .hero-grid {
     display: grid;
-    gap: 2rem clamp(2rem, 5vw, 4rem);
-    align-items: center;
+    gap: 2rem clamp(2rem, 4vw, 4rem);
+    align-items: end;
   }
   .copy {
     min-width: 0;
   }
   h1 {
-    max-width: 24ch;
-    margin-bottom: 1rem;
-    font-size: clamp(2rem, 1.5rem + 2.1vw, 3rem);
-    font-weight: 650;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
     color: #fff;
+    font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.75rem);
+    font-variation-settings: 'wdth' 64;
+    font-weight: 850;
+    line-height: 0.94;
+    max-width: 16ch;
+    margin-bottom: 1.1rem;
     overflow-wrap: break-word;
   }
   .hero-lede {
-    max-width: 38rem;
-    margin: 0;
-    font-size: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
+    max-width: 36rem;
     color: var(--lc-text);
+    font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
+    margin: 0;
   }
   .copy > :global(.btn-row) {
     margin-top: 1.6rem;
   }
   .hero-frame {
+    margin: 0;
     position: relative;
     min-width: 0;
+    border: 3px solid #fff;
+    background: #fff;
   }
   .hero-photo {
-    display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: var(--r-lg);
   }
+  figcaption {
+    padding: 0.4rem 0.55rem;
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+    background: #fff;
+  }
+  /* On wide screens the photo sits in the right columns and drops below the sheet edge. */
   @media (min-width: 900px) {
+    .has-photo .hero-grid {
+      grid-template-columns: 7fr 5fr;
+    }
     .has-photo {
-      grid-template-columns: 1.1fr 0.9fr;
+      padding-bottom: clamp(2.5rem, 2rem + 2vw, 3.5rem);
     }
-    .hero-photo {
-      aspect-ratio: 5 / 4;
+    .hero-frame {
+      margin-bottom: calc(-1 * clamp(5rem, 3rem + 5vw, 8rem));
+      z-index: 2;
+      transform: rotate(-1.2deg);
+    }
+    .hero-spill {
+      height: clamp(4rem, 2rem + 5vw, 7rem);
     }
   }
-  /* Opt-in only: preserve the original compact hero for all other pages. */
-  .hero-frame--wide {
-    padding: 4px;
-    border: 1px solid rgb(255 255 255 / 22%);
-    border-radius: var(--r-lg);
-    background: rgb(255 255 255 / 5%);
-    box-shadow: 0 10px 24px rgb(0 0 0 / 16%);
-  }
-  .hero-frame--wide .hero-photo {
-    aspect-ratio: 16 / 10;
-    border-radius: calc(var(--r-lg) - 4px);
-  }
-  .hero-caption {
-    margin: 0;
-    padding: 0.45rem 0.5rem 0.3rem;
-    color: var(--lc-text);
-    font-size: var(--fs-sm);
-    line-height: 1.4;
+  @media (max-width: 899px) {
+    .hero-spill {
+      display: none;
+    }
   }
   @media (max-width: 560px) {
     .copy :global(.btn) {
