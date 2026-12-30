@@ -106,6 +106,18 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
           </svg>
           <p class="hero-tag">Centre lathe, Mechanical workshop</p>
         </div>
+        <script is:inline>
+          (function () {
+            var panel = document.currentScript.parentElement;
+            var img = panel.querySelector('.hero-bg');
+            if (!img || img.complete) return;
+            panel.setAttribute('data-draw', 'wait');
+            var go = function () { panel.removeAttribute('data-draw'); };
+            img.addEventListener('load', go, { once: true });
+            img.addEventListener('error', go, { once: true });
+            setTimeout(go, 2500);
+          })();
+        </script>
         <div class="hero-copy">
           <p class="where">Maruthi Polytechnic College, near Attur, since 1996</p>
           <h1 id="hero-h"><span>Learn engineering</span> <span class="tape">by building it.</span></h1>
@@ -567,6 +579,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
      sit on the real machine at every size. */
   .hero-media {
     position: relative;
+    overflow: hidden;
     aspect-ratio: 4 / 3;
     margin: calc(-1 * var(--hero-pad)) calc(-1 * var(--hero-pad)) 1.5rem;
   }
@@ -615,6 +628,25 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     font-weight: 600;
     color: #fff;
     background: rgb(10 24 44 / 0.55);
+  }
+  /* Phone: bring the lathe close, so the drawing reads at a small size. */
+  @media (max-width: 899px) {
+    .hero-bg,
+    .hero-draw {
+      transform: scale(1.7);
+      transform-origin: 60% 72%;
+    }
+    .hd-lines path {
+      stroke-width: 3;
+    }
+    .hd-labels text {
+      font-size: 21px;
+    }
+  }
+  /* Wait for the photo before drawing over it; without the script the drawing runs straight away. */
+  .hero-panel[data-draw='wait'] .hero-draw,
+  .hero-panel[data-draw='wait'] .hero-draw * {
+    animation-play-state: paused;
   }
   @media (prefers-reduced-motion: no-preference) {
     .hd-lines .hd {
@@ -734,7 +766,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       transform-origin: 23% 100%;
     }
     .hero-stats {
-      max-width: 33rem;
+      max-width: 36rem;
     }
     .hero-tag {
       left: auto;
