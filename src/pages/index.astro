@@ -1,38 +1,56 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
 import Faq from '../components/Faq.astro';
-import PartsList from '../components/PartsList.astro';
-import SemesterLine from '../components/SemesterLine.astro';
-import { photos, polyWork } from '../data/media';
+import { branchLabPhotos, branchPhotos, photos, polyWork, type Photo } from '../data/media';
 import { diplomaBranches } from '../data/programmes';
 import { faqJsonLd, marketingPolytechnicFaqs } from '../data/collegeFaqs';
 import { latestPlacement, topRecruiters } from '../lib/placements';
 import { v } from '../lib/verify';
 import { site } from '../data/site';
-import { aicteApproval, beProgression, beTotals, branchOffice, experience, staffIn, teachingStaff, totalIntake } from '../data/polytechnicOffice';
+import { hostel } from '../data/hostel';
+import { aicteApproval, beProgression, beTotals, branchCode, branchOffice, staffIn, teachingStaff, totalIntake, type BranchSlug } from '../data/polytechnicOffice';
 
 const principal = staffIn('principal')[0];
 const faqs = marketingPolytechnicFaqs.flatMap((f) => {
   const a = v(f.a);
   return a ? [{ q: f.q, a }] : [];
 });
-/** Four facts a parent checks first, set under the opening photo. */
-const facts = [
-  { v: 'AICTE', k: `Approved for ${aicteApproval.academicYear}` },
-  { v: aicteApproval.doteCode, k: 'DoTE college code' },
-  { v: String(totalIntake), k: `First-year seats, ${aicteApproval.academicYear}` },
-  ...(latestPlacement ? [{ v: String(latestPlacement.placedStudents), k: `Students placed in ${latestPlacement.academicYear}` }] : []),
+
+/** The three years, in order: what each year is for, with a photo from that year. */
+const years = [
+  {
+    n: 1,
+    title: 'Foundations',
+    text: 'Maths, science, English, drawing, workshop and computer skills. The first year is the same for every branch.',
+    photo: photos.polyChemistryLab,
+  },
+  {
+    n: 2,
+    title: 'Your branch',
+    text: 'The core subjects and labs of the branch you chose, and industrial visits to companies like Brakes India and Turbo Energy.',
+    photo: polyWork.visitSystech1,
+    join: 'Class 12 and ITI students join here',
+  },
+  {
+    n: 3,
+    title: 'Industry',
+    text: 'Two weeks of industrial training, subjects you choose, then a 540-hour internship or project in the last semester.',
+    photo: polyWork.internMech2,
+  },
 ];
-/** This year's final-year projects, with the photos the office sent. */
-const builds = [
-  { photo: polyWork.projectMech, branch: 'Mechanical', title: branchOffice['mechanical-engineering'].project.title, url: '/diploma/mechanical-engineering/' },
-  { photo: polyWork.projectAuto, branch: 'Automobile', title: branchOffice['automobile-engineering'].project.title, url: '/diploma/automobile-engineering/' },
-  { photo: polyWork.projectEee, branch: 'Electrical and Electronics', title: branchOffice['electrical-electronics-engineering'].project.title, url: '/diploma/electrical-electronics-engineering/' },
-  { photo: polyWork.projectEce, branch: 'Electronics and Communication', title: branchOffice['electronics-communication-engineering'].project.title, url: '/diploma/electronics-communication-engineering/' },
-];
-/** The three ways in, as the enquiry form offers them. */
-const routes = ['Class 10', 'Class 12', 'ITI'];
+
+/** The newest, closest photo of each branch at work: the 2026 photos where the office sent one. */
+const branchPhoto: Partial<Record<BranchSlug, Photo>> = {
+  'automobile-engineering': polyWork.internAuto2,
+  'computer-engineering': photos.polyComputerLab,
+  'civil-engineering': branchLabPhotos['civil-engineering'][0],
+};
+const branches = diplomaBranches.map((b) => {
+  const slug = b.slug as BranchSlug;
+  const o = branchOffice[slug];
+  return { url: b.url, name: b.officialName.replace('Diploma in ', ''), code: branchCode[slug], seats: o.intake, labs: o.labs.length, line: b.interest, photo: branchPhoto[slug] ?? branchPhotos[slug][0] };
+});
+
 /** Who hired the latest batch; anyone not in the report's top list goes under "Other companies". */
 const hires = (() => {
   if (!latestPlacement) return [];
@@ -40,51 +58,217 @@ const hires = (() => {
   const rest = latestPlacement.placedStudents - named.reduce((n, r) => n + r.placed, 0);
   return rest > 0 ? [...named, { name: 'Other companies', placed: rest }] : named;
 })();
+const topHire = hires[0];
 const beLatest = beTotals[beTotals.length - 1];
 const beBatch = beProgression.batches[beProgression.batches.length - 1];
+
+/** This year's final-year projects, with the photos the office sent. */
+const builds = [
+  { photo: polyWork.projectMech, branch: 'Mechanical', title: branchOffice['mechanical-engineering'].project.title, url: '/diploma/mechanical-engineering/' },
+  { photo: polyWork.projectAuto, branch: 'Automobile', title: branchOffice['automobile-engineering'].project.title, url: '/diploma/automobile-engineering/' },
+  { photo: polyWork.projectEee, branch: 'Electrical and Electronics', title: branchOffice['electrical-electronics-engineering'].project.title, url: '/diploma/electrical-electronics-engineering/' },
+  { photo: polyWork.projectEce, branch: 'Electronics and Communication', title: branchOffice['electronics-communication-engineering'].project.title, url: '/diploma/electronics-communication-engineering/' },
+];
+
+/** The three ways in, as the enquiry form offers them. */
+const routes = ['Class 10', 'Class 12', 'ITI'];
 ---
 
 <BaseLayout
   title={site.name}
-  seoTitle="Engineering Diploma after Class 10 | Maruthi Polytechnic College, Attur"
+  seoTitle="Diploma after Class 10 | Maruthi Polytechnic College, Attur"
   description="Maruthi Polytechnic College near Attur: AICTE-approved diplomas in Mechanical, EEE, ECE, Automobile, Computer and Civil Engineering. Join after Class 10, or the second year after Class 12 or ITI."
   jsonLd={faqJsonLd(marketingPolytechnicFaqs)}
 >
-  <section class="intro">
-    <div class="container">
-      <p class="where">Maruthi Polytechnic College, near Attur. Teaching engineering diplomas since 1996.</p>
-      <h1>Learn engineering by building it.</h1>
-      <div class="intro-row">
-        <p class="intro-lede">Six engineering diplomas, with lab work from your first semester. Start after Class 10, or join the second year after Class 12 or ITI.</p>
-        <div class="intro-act">
-          <a class="btn btn--primary btn--big" href="#ask">Ask about a seat</a>
-          <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-wrap">
+      <div class="hero-panel">
+        <div class="hero-media">
+          <img class="hero-bg" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
+          <svg class="hero-draw" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <g class="hd-lines">
+              <path class="hd-axis" d="M548 703L1000 678" />
+              <path class="hd d1" pathLength="1" d="M555 700a52 56 0 1 0 104 0a52 56 0 1 0 -104 0" />
+              <path class="hd d1b" pathLength="1" d="M582 700a30 34 0 1 0 60 0a30 34 0 1 0 -60 0" />
+              <path class="hd d2" pathLength="1" d="M714 692a36 62 0 1 0 72 0a36 62 0 1 0 -72 0" />
+              <path class="hd d2b" pathLength="1" d="M737 692a15 26 0 1 0 30 0a15 26 0 1 0 -30 0" />
+              <path class="hd d3" pathLength="1" d="M738 692h24M750 680v24" />
+              <path class="hd d4" pathLength="1" d="M800 628L872 622L876 690L804 696Z" />
+              <path class="hd d5" pathLength="1" d="M840 630L912 603" />
+              <path class="hd d6" pathLength="1" d="M555 652V598M785 632V598M555 612H785M555 612l14 -6v12zM785 612l-14 -6v12z" />
+              <path class="hd d7" pathLength="1" d="M812 626V556H884" />
+            </g>
+            <g class="hd-labels">
+              <text x="670" y="590" text-anchor="middle">Headstock</text>
+              <text x="818" y="548">Tool post</text>
+              <text x="905" y="732" text-anchor="middle">Spindle axis</text>
+            </g>
+          </svg>
+          <p class="hero-tag"><span>Mechanical workshop, drawing 01</span> <span>Centre lathe</span></p>
         </div>
+        <script is:inline>
+          (function () {
+            var panel = document.currentScript.parentElement;
+            var img = panel.querySelector('.hero-bg');
+            if (!img || img.complete) return;
+            panel.setAttribute('data-draw', 'wait');
+            var go = function () { panel.removeAttribute('data-draw'); };
+            img.addEventListener('load', go, { once: true });
+            img.addEventListener('error', go, { once: true });
+            setTimeout(go, 2500);
+          })();
+        </script>
+        <div class="hero-copy">
+          <p class="where">Maruthi Polytechnic College, near Attur, since 1996</p>
+          <h1 id="hero-h"><span>Learn engineering</span> <span class="tape">by building it.</span></h1>
+          <p class="hero-lede">Six AICTE-approved diplomas, with lab work from your first semester. Start after Class 10, or join the second year after Class 12 or ITI.</p>
+          <div class="hero-go">
+            <a class="btn btn--primary btn--big" href="#ask">Ask about a seat</a>
+            <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+          </div>
+        </div>
+        <dl class="hero-stats">
+          <div>
+            <dt>Pass needed to join, no entrance exam</dt>
+            <dd>Class 10</dd>
+          </div>
+          <div>
+            <dt>First-year seats, {aicteApproval.academicYear}</dt>
+            <dd>{totalIntake}</dd>
+          </div>
+          <div>
+            <dt>Engineering branches</dt>
+            <dd>{diplomaBranches.length}</dd>
+          </div>
+        </dl>
       </div>
-    </div>
-    <figure class="container lead">
-      <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" fetchpriority="high" decoding="async" sizes="(min-width: 1280px) 1200px, 100vw" />
-      <figcaption>Surveying practical on campus</figcaption>
-    </figure>
-    <div class="container">
-      <dl class="facts">
-        {
-          facts.map((f) => (
-            <div>
-              <dt>{f.k}</dt>
-              <dd>{f.v}</dd>
-            </div>
-          ))
-        }
-      </dl>
+      <p class="trust">
+        <span>AICTE approved for {aicteApproval.academicYear}</span>
+        <span>DoTE college code {aicteApproval.doteCode}</span>
+        <span>Affiliated to DoTE, Chennai</span>
+      </p>
     </div>
   </section>
 
-  <section class="section built">
+  <section class="section years-sec" aria-labelledby="years-h">
     <div class="container">
-      <div class="row-head">
-        <h2>Built by final-year students in 2026</h2>
-        <a class="link-arrow" href="/projects-industry/">All projects and industry visits</a>
+      <div class="sec-head">
+        <h2 id="years-h">Your three years here</h2>
+        <p>What you do in each year, and where it leads.</p>
+      </div>
+      <ol class="years">
+        {
+          years.map((y) => (
+            <li class="year">
+              <p class="year-n">
+                <span class="yn" aria-hidden="true">0{y.n}</span>Year {y.n}
+              </p>
+              <div class="y-photo">
+                <img src={y.photo.src} alt={y.photo.alt} width="640" height="480" loading="lazy" decoding="async" />
+                {y.join && <p class="join">{y.join}</p>}
+              </div>
+              <h3>{y.title}</h3>
+              <p>{y.text}</p>
+            </li>
+          ))
+        }
+        <li class="year year--after">
+          <p class="year-n">
+            <span class="yn" aria-hidden="true">04</span>After the diploma
+          </p>
+          <img src={photos.polyPlacementOffers.src} alt={photos.polyPlacementOffers.alt} width="640" height="480" loading="lazy" decoding="async" />
+          <h3>A job, or B.E.</h3>
+          <p>Work as a technician or supervisor through campus drives, or join the second year of B.E./B.Tech through lateral entry.</p>
+          <p class="after-links">
+            <a class="link-arrow" href="/placements/">Placement reports</a>
+            <a class="link-arrow" href="/diploma-to-engineering/">Diploma to engineering</a>
+          </p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  {
+    latestPlacement && topHire && (
+      <section class="section placed-sec" aria-labelledby="placed-h">
+        <div class="container placed-grid">
+          <figure class="placed-photo">
+            <img src={polyWork.visitBrakes1.src} alt={polyWork.visitBrakes1.alt} width="1280" height="720" loading="lazy" decoding="async" />
+            <figcaption>On a second-year visit to {topHire.name}, which hired {topHire.placed} of last year’s students.</figcaption>
+          </figure>
+          <div class="placed-copy">
+            <h2 id="placed-h">
+              <span class="big">{latestPlacement.placedStudents}</span> students placed in {latestPlacement.academicYear}
+            </h2>
+            <ol class="ledger">
+              {
+                hires.map((h) => (
+                  <li style={`--w:${Math.round((h.placed / topHire.placed) * 100)}%`}>
+                    <span class="l-name">{h.name}</span>
+                    <span class="l-num">{h.placed}</span>
+                    <span class="l-bar" aria-hidden="true" />
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="be">
+              And <b>{beLatest}</b> of the {beBatch} batch went on to B.E./B.Tech at Anna University, PSG Tech, VIT, CIT and Kumaraguru.
+            </p>
+            <a class="link-arrow" href="/placements/">Every year’s placement report</a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="branches" aria-labelledby="branches-h">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="branches-h">Pick your branch</h2>
+        <p>
+          Each has its own labs and its own final-year project. <a href="/programmes/">Compare all six</a>
+        </p>
+      </div>
+      <div class="branch-acc">
+        {
+          branches.map((b, i) => (
+            <details name="branch" open={i === 0}>
+              <summary>
+                <span class="ba-n" aria-hidden="true">0{i + 1}</span>
+                <span class="ba-name">{b.name}</span>
+                <span class="ba-code">{b.code}</span>
+              </summary>
+              <div class="ba-body">
+                <img src={b.photo.src} alt={b.photo.alt} width="800" height="600" loading="lazy" decoding="async" />
+                <div class="ba-text">
+                  <p class="ba-line">{b.line}</p>
+                  <p class="ba-nums">
+                    <span>
+                      <b>{b.seats}</b> first-year seats
+                    </span>
+                    <span>
+                      <b>{b.labs}</b> labs and workshops
+                    </span>
+                  </p>
+                  <a class="link-arrow" href={b.url}>
+                    About the {b.name} diploma
+                  </a>
+                </div>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section built" aria-labelledby="built-h">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="built-h">Built by final-year students in 2026</h2>
+        <p>
+          <a href="/projects-industry/">All projects and industry visits</a>
+        </p>
       </div>
       <ol class="builds">
         {
@@ -102,91 +286,99 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     </div>
   </section>
 
-  <section class="section section--alt" id="branches">
-    <div class="container">
-      <div class="row-head">
-        <h2>Six branches</h2>
-        <p>Each with its own labs and its own final-year project. <a href="/programmes/">Compare them side by side</a>.</p>
-      </div>
-      <PartsList />
-    </div>
-  </section>
-
-  <section class="section" id="routes">
-    <div class="container">
-      <div class="row-head">
-        <h2>Two ways in</h2>
-        <p>There is no entrance exam. A pass in Class 10 is enough to start, and Class 12 and ITI students skip the first year.</p>
-      </div>
-      <SemesterLine />
-    </div>
-  </section>
-
-  <section class="section section--navy outcomes">
-    <div class="container">
-      {
-        latestPlacement && (
-          <div class="placed">
-            <div class="placed-head">
-              <p class="big">{latestPlacement.placedStudents}</p>
-              <p class="what">students placed in {latestPlacement.academicYear}, by the companies that hired them</p>
-            </div>
-            <ol class="scale" aria-label={`Students placed in ${latestPlacement.academicYear}, by company`}>
-              {
-                hires.map((h) => (
-                  <li style={`flex-grow:${h.placed}`}>
-                    <b>{h.placed}</b>
-                    <span>{h.name}</span>
-                  </li>
-                ))
-              }
-            </ol>
-            <p class="placed-foot"><a class="link-arrow" href="/placements/">Every year’s placement report</a></p>
-          </div>
-        )
-      }
-      <div class="outcome be">
-        <p class="big">{beLatest}</p>
-        <p class="what">of the {beBatch} batch joined B.E./B.Tech at Anna University, PSG Tech, VIT, CIT and Kumaraguru</p>
-        <a class="link-arrow" href="/diploma-to-engineering/">Where our diploma holders went</a>
+  <section class="section campus" aria-labelledby="campus-h">
+    <div class="container campus-grid">
+    <figure class="campus-photo">
+      <img src={photos.entrance.src} alt="The Maruthi Polytechnic College gate on NH 79" width="1600" height="1067" loading="lazy" decoding="async" sizes="100vw" />
+    </figure>
+      <div class="campus-card">
+        <h2 id="campus-h">A campus on NH 79, near Attur</h2>
+        <ul class="campus-list">
+          <li>
+            <b>Hostel</b>
+            <span>{hostel.separate}</span>
+          </li>
+          <li>
+            <b>College buses</b>
+            <span>From the towns and villages around Attur, Thalaivasal and Chinnasalem. Routes are set each year.</span>
+          </li>
+          <li>
+            <b>Labs and library</b>
+            <span>Workshops and labs for all six branches, first-year science labs and a library.</span>
+          </li>
+        </ul>
+        <p class="campus-links">
+          <a class="link-arrow" href="/facilities/">Labs, hostel and buses</a>
+          <a class="link-arrow" href="/contact/">Directions</a>
+        </p>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container offset">
-      <div class="side">
-        <h2>Who teaches</h2>
+  <section class="section" aria-labelledby="teach-h">
+    <div class="container teach-grid">
+      <div>
+        <h2 id="teach-h">Who teaches</h2>
         {
           principal && (
             <p class="lead-p">
-              <b>{principal.name}, {principal.qualification}</b> is the Principal, with {experience(principal)} in technical education.
+              <b>
+                {principal.name}, {principal.qualification}
+              </b>{' '}
+              is the Principal, with over {principal.years} years in technical education. {teachingStaff.length} teaching staff work across the six branches and General Engineering.
             </p>
           )
         }
-        <p>{teachingStaff.length} teaching staff across six branches and General Engineering.</p>
-        <a class="link-arrow" href="/faculty/">Meet the faculty</a>
+        <p class="teach-links">
+          <a class="link-arrow" href="/faculty/">Meet the faculty</a>
+          <a class="link-arrow" href="/mandatory-disclosure/">Mandatory disclosure</a>
+        </p>
       </div>
-      <div class="main">
-        <dl class="approval">
-          <div><dt>Approved by</dt><dd>AICTE, Extension of Approval {aicteApproval.academicYear}, {aicteApproval.date}</dd></div>
-          <div><dt>AICTE permanent ID</dt><dd>{aicteApproval.permanentId}</dd></div>
-          <div><dt>Affiliated to</dt><dd>{aicteApproval.affiliation}</dd></div>
-          <div><dt>Run by</dt><dd>{aicteApproval.trust}, since 1996</dd></div>
-        </dl>
-        <p><a class="link-arrow" href="/mandatory-disclosure/">Mandatory disclosure</a></p>
-      </div>
+      <dl class="approval">
+        <div>
+          <dt>Approved by</dt>
+          <dd>AICTE, Extension of Approval {aicteApproval.academicYear}</dd>
+        </div>
+        <div>
+          <dt>DoTE college code</dt>
+          <dd>{aicteApproval.doteCode}</dd>
+        </div>
+        <div>
+          <dt>Affiliated to</dt>
+          <dd>{aicteApproval.affiliation}</dd>
+        </div>
+        <div>
+          <dt>Run by</dt>
+          <dd>{aicteApproval.trust}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
-  <Section id="faq" variant="alt" title="Questions students and parents ask">
-    <Faq items={faqs} name="poly-faq" openFirst />
-  </Section>
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="faq-h">Questions students and parents ask</h2>
+        <p>
+          Not answered here? Call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>.
+        </p>
+      </div>
+      <Faq items={faqs.slice(0, 5)} name="poly-faq" openFirst ruled />
+      {
+        faqs.length > 5 && (
+          <details class="more-q">
+            <summary>Show {faqs.length - 5} more questions</summary>
+            <Faq items={faqs.slice(5)} name="poly-faq-more" ruled />
+          </details>
+        )
+      }
+    </div>
+  </section>
 
-  <section class="section ask-sec" id="ask">
+  <section class="section ask-sec" id="ask" aria-labelledby="ask-h">
     <div class="container ask-grid">
       <div>
-        <h2>Ask about a seat for {aicteApproval.academicYear}</h2>
+        <h2 id="ask-h">Ask about a seat for {aicteApproval.academicYear}</h2>
         <p class="lede">Tell us what you have passed and the branch you like. WhatsApp opens with your question already written, so you only press send.</p>
         <form class="ask" action="/admissions/#enquire" data-ask data-wa={site.primaryPhone.whatsapp}>
           <fieldset class="routes">
@@ -210,11 +402,15 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
             </select>
           </label>
           <div class="ask-go">
-            <button type="submit" class="btn btn--primary btn--big">Ask on WhatsApp</button>
-            <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+            <button type="submit" class="btn btn--white btn--big btn--ask">Ask on WhatsApp</button>
+            <p>
+              or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
+            </p>
           </div>
         </form>
-        <p class="visit">You are welcome to see the workshops with your parents first. <a href="/contact/">Directions and contact</a></p>
+        <p class="visit">
+          You are welcome to see the labs with your parents first. <a href="/contact/">Directions and contact</a>
+        </p>
       </div>
       <figure class="ask-photo">
         <img src={photos.polyStudents.src} alt={photos.polyStudents.alt} width="1600" height="1068" loading="lazy" decoding="async" sizes="(min-width: 900px) 45vw, 100vw" />
@@ -241,344 +437,980 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
 </script>
 
 <style>
-  /* Opening: the promise, one action, then the photo at full width. */
-  .intro {
-    padding-top: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
-  }
-  .where {
-    color: var(--steel);
-    font-size: var(--fs-sm);
-    margin-bottom: 1.25rem;
-  }
-  .intro h1 {
-    font-size: clamp(2.75rem, 1rem + 6.4vw, 6.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    max-width: 15ch;
-    margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  }
-  .intro-row {
-    display: grid;
-    gap: 1.5rem 3rem;
-    align-items: end;
-  }
-  .intro-lede {
-    max-width: 34rem;
-    font-size: var(--fs-lg);
-    color: var(--ink-2);
-    margin: 0;
-  }
-  .intro-act {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-  }
-  .intro-act p,
-  .ask-go p {
-    margin: 0;
-    color: var(--steel);
-    font-size: var(--fs-sm);
-  }
-  .intro-act a:not(.btn),
-  .ask-go a {
-    color: var(--graphite);
-    font-weight: 700;
-  }
-  @media (min-width: 900px) {
-    .intro-row {
-      grid-template-columns: 1fr auto;
-    }
-  }
   :global(.btn.btn--big) {
     min-height: 56px;
     padding-inline: 1.75rem;
     font-size: var(--fs-base);
   }
-  .lead {
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-    margin-bottom: 0;
-  }
-  .lead img {
-    width: 100%;
-    aspect-ratio: 21 / 9;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
-  .lead figcaption {
-    margin-top: 0.6rem;
-    font-size: var(--fs-xs);
-    color: var(--steel);
-  }
-  @media (max-width: 640px) {
-    .lead {
-      padding-inline: 0;
-    }
-    .lead img {
-      aspect-ratio: 4 / 3;
-    }
-    .lead figcaption {
-      padding-inline: var(--gutter);
-    }
-  }
-  .facts {
-    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: 1.5rem 2rem;
-    align-items: end;
-    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
-    border-bottom: 1px solid var(--line);
-  }
-  @media (max-width: 640px) {
-    .facts {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .facts div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0.3rem;
-  }
-  .facts dd {
-    margin: 0;
-    font: 700 clamp(2rem, 1.5rem + 1.6vw, 2.75rem) / 1 var(--f-sans);
-    font-variation-settings: 'wdth' 86;
-    letter-spacing: -0.02em;
-    color: var(--graphite);
-  }
-  .facts dt {
-    font-size: var(--fs-sm);
-    color: var(--steel);
-    max-width: 16rem;
+  img {
+    border-radius: 10px;
   }
 
-  /* A heading on the left, its one line or link on the right. */
-  .row-head {
+  /* Section heads: the heading, and its one line beside it on wide screens. */
+  .sec-head {
     display: grid;
-    gap: 0.75rem 3rem;
-    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    gap: 0.6rem 3rem;
+    margin-bottom: clamp(2rem, 1.5rem + 2vw, 3rem);
     align-items: end;
   }
-  .row-head h2 {
+  .sec-head h2 {
     margin: 0;
-    max-width: 18ch;
+    max-width: 20ch;
   }
-  .row-head p {
+  .sec-head p {
     margin: 0;
     color: var(--ink-2);
     font-size: var(--fs-lg);
-    max-width: 34rem;
+    max-width: 30rem;
   }
   @media (min-width: 900px) {
-    .row-head {
-      grid-template-columns: 1fr 1fr;
-    }
-    .row-head > :last-child {
-      justify-self: end;
-    }
-    .row-head p {
-      justify-self: start;
+    .sec-head {
+      grid-template-columns: minmax(0, 1fr) auto;
     }
   }
 
-  /* The year's builds: photos first, the branch and the thing it made under each. */
+  /* Opening: the workshop floor in a rounded frame, the promise in white over it, a second photo of students at work
+     laid on top, and the three facts along the bottom of the photo. */
+  .hero {
+    padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+  .hero-wrap {
+    width: 100%;
+    max-width: calc(var(--max) + 4rem);
+    margin-inline: auto;
+    padding-inline: clamp(0.5rem, 0.25rem + 1vw, 1.25rem);
+  }
+  .hero-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: clamp(16px, 1rem + 1vw, 28px);
+    background: var(--blueprint-deep);
+    color: #fff;
+    display: grid;
+    align-content: end;
+    --hero-pad: clamp(1.25rem, 1rem + 2.5vw, 3.5rem);
+    padding: var(--hero-pad);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 50%;
+    border-radius: 0;
+    filter: contrast(1.08) saturate(0.92);
+  }
+  .hero-panel::before {
+    content: none;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero-panel::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--amber) 0 16px, var(--blueprint-deep) 16px 32px);
+  }
+  .hero-copy {
+    min-width: 0;
+    max-width: 40rem;
+  }
+  .where {
+    margin: 0 0 1rem;
+    color: #fff;
+    font-weight: 600;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
+  .hero h1 {
+    margin: 0 0 1.25rem;
+    color: #fff;
+    font-size: clamp(3rem, 1.4rem + 6.5vw, 6.75rem);
+    line-height: 0.9;
+    max-width: 11ch;
+  }
+  .hero h1 span {
+    display: block;
+  }
+  .tape {
+    display: inline-block !important;
+    margin-top: 0.12em;
+    padding: 0.02em 0.14em 0.06em;
+    background: var(--amber);
+    color: var(--graphite);
+    box-decoration-break: clone;
+  }
+  .hero-lede {
+    margin: 0 0 1.75rem;
+    max-width: 34rem;
+    font-size: var(--fs-lg);
+    color: #e8eef5;
+  }
+  .hero-go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .hero-go p {
+    margin: 0;
+    color: #e8eef5;
+  }
+  .hero-go a:not(.btn) {
+    color: #fff;
+    font-weight: 700;
+    text-decoration-color: var(--amber);
+  }
+
+  /* The signature moment: a thin engineering drawing traces the lathe in the photo, labels its parts, then settles
+     into the picture. The SVG shares the photo's 1280 x 960 grid, and both are cropped from the centre, so the lines
+     sit on the real machine at every size. */
+  .hero-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    margin: calc(-1 * var(--hero-pad)) calc(-1 * var(--hero-pad)) 1.5rem;
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 22%;
+    background: linear-gradient(180deg, transparent, var(--blueprint-deep));
+    pointer-events: none;
+  }
+  .hero-draw {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 2px rgb(5 14 28 / 0.75));
+  }
+  .hd-lines path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hd-lines .hd-axis {
+    stroke: var(--amber);
+    stroke-dasharray: 26 9 4 9;
+  }
+  .hd-labels text {
+    fill: #fff;
+    font: 700 34px/1 var(--f-sans);
+    letter-spacing: 0.01em;
+  }
+  /* The drawing's title block, the ruled box in the corner of every engineering drawing. */
+  .hero-tag {
+    position: absolute;
+    z-index: 1;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    margin: 0;
+    display: grid;
+    border: 1px solid rgb(255 255 255 / 0.85);
+    color: #fff;
+    background: rgb(10 24 44 / 0.35);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .hero-tag span {
+    display: block;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+  .hero-tag span + span {
+    border-top: 1px solid rgb(255 255 255 / 0.85);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 75;
+  }
+  /* Phone: bring the lathe close, so the drawing reads at a small size. */
+  @media (max-width: 899px) {
+    .hero-media {
+      aspect-ratio: 16 / 11;
+    }
+    .hero-bg,
+    .hero-draw {
+      transform: scale(1.4);
+      transform-origin: 60% 82%;
+    }
+    .hd-lines path {
+      stroke-width: 3.6;
+    }
+    .hd-labels text {
+      font-size: 26px;
+    }
+    .hero-tag {
+      top: 0.75rem;
+      bottom: auto;
+      left: 0.75rem;
+      right: auto;
+    }
+  }
+  /* Wait for the photo before drawing over it; without the script the drawing runs straight away. */
+  .hero-panel[data-draw='wait'] .hero-draw,
+  .hero-panel[data-draw='wait'] .hero-draw * {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hd-lines .hd {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: hd-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    .hd.d1 { animation-delay: 0.35s; }
+    .hd.d1b { animation-delay: 0.55s; animation-duration: 0.6s; }
+    .hd.d2b { animation-delay: 0.85s; animation-duration: 0.6s; }
+    .hd.d2 { animation-delay: 0.6s; }
+    .hd.d3 { animation-delay: 1s; animation-duration: 0.4s; }
+    .hd.d4 { animation-delay: 1.05s; }
+    .hd.d5 { animation-delay: 1.4s; animation-duration: 0.5s; }
+    .hd.d6 { animation-delay: 1.5s; }
+    .hd.d7 { animation-delay: 1.8s; animation-duration: 0.6s; }
+    .hd-axis {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: hd-axis 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+    }
+    .hd-labels text {
+      opacity: 0;
+      animation: hd-fade 0.5s ease-out forwards;
+    }
+    .hd-labels text:nth-child(1) { animation-delay: 2.1s; }
+    .hd-labels text:nth-child(2) { animation-delay: 2.3s; }
+    .hd-labels text:nth-child(3) { animation-delay: 2.5s; }
+    .hero-tag {
+      opacity: 0;
+      animation: hd-fade 0.5s ease-out 2.7s forwards;
+    }
+    .hero-panel[data-draw='wait'] .hero-tag {
+      animation-play-state: paused;
+    }
+    .hd-lines {
+      animation: hd-settle 1.2s ease-in-out 3.2s forwards;
+    }
+  }
+  @keyframes hd-draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes hd-axis {
+    to { transform: scaleX(1); }
+  }
+  @keyframes hd-fade {
+    to { opacity: 1; }
+  }
+  @keyframes hd-settle {
+    to { opacity: 0.92; }
+  }
+  .hero-stats {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.28);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 40rem;
+  }
+  .hero-stats > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.3rem;
+  }
+  .hero-stats dt {
+    font-size: var(--fs-sm);
+    color: #d5dde6;
+    line-height: 1.3;
+  }
+  .hero-stats dd {
+    margin: 0;
+    font: 800 clamp(1.7rem, 1.2rem + 2vw, 3rem) / 1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    font-variant-numeric: tabular-nums;
+    color: var(--amber);
+  }
+  .trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 1rem 0 0;
+    padding-inline: clamp(0.75rem, 0.5rem + 2vw, 3.5rem);
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .trust span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .trust span::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--amber);
+  }
+  @media (min-width: 900px) {
+    .hero-panel {
+      align-content: end;
+      min-height: min(48rem, calc(100svh - 6rem));
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      aspect-ratio: auto;
+    }
+    .hero-media::after {
+      content: none;
+    }
+    .hd-lines path {
+      stroke-width: 1.8;
+    }
+    .hd-labels text {
+      font-size: 11.5px;
+    }
+    /* Bring the lathe closer and to the right of the headline: photo and drawing scale together, so they stay matched. */
+    .hero-bg,
+    .hero-draw {
+      transform: scale(1.35);
+      transform-origin: 18% 96%;
+    }
+    .hero-stats {
+      max-width: 36rem;
+    }
+    .hero-tag {
+      right: clamp(1.25rem, 3vw, 3.5rem);
+      bottom: 1.75rem;
+    }
+    .hero-panel::before {
+      content: '';
+      background:
+        linear-gradient(90deg, rgb(10 24 44 / 0.9) 0%, rgb(10 24 44 / 0.7) 38%, rgb(10 24 44 / 0.1) 70%),
+        linear-gradient(0deg, rgb(10 24 44 / 0.55) 0%, transparent 35%);
+    }
+  }
+
+  /* The three years: one route from Class 10 to work, drawn as a line through the years. */
+  .years-sec {
+    padding-top: 0;
+  }
+  .years {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2.5rem 1.5rem;
+    position: relative;
+  }
+  .year {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding-top: 2rem;
+    border-top: 3px solid var(--amber);
+  }
+  .year::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 0;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 3px solid var(--amber);
+  }
+  .year-n {
+    margin: 0;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--blueprint);
+  }
+  .year-n {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .yn {
+    font: 800 clamp(2.6rem, 2rem + 2vw, 3.5rem) / 0.85 var(--f-sans);
+    font-variation-settings: 'wdth' 64;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .y-photo {
+    position: relative;
+  }
+  .join {
+    position: absolute;
+    top: 1.1rem;
+    left: 0.6rem;
+    right: 0.6rem;
+    justify-self: start;
+    width: fit-content;
+    margin: 0;
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.4);
+    padding: 0.35rem 0.7rem;
+    border-radius: 6px;
+    background: var(--amber);
+    color: var(--graphite);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .year img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    margin-block: 0.4rem 0.3rem;
+  }
+  .year h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-variation-settings: 'wdth' 90;
+  }
+  .year p {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .year--after {
+    background: var(--tint);
+    color: var(--ink);
+    border-radius: 14px;
+    border-top: 0;
+    padding: 0.75rem 0.75rem 1.5rem;
+    margin-top: 0;
+  }
+  .year--after > :not(img) {
+    padding-inline: 0.75rem;
+  }
+  .year--after img {
+    margin: 0 0 0.6rem;
+    border-radius: 8px;
+  }
+  .year--after::before {
+    display: none;
+  }
+  .year--after h3 {
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  }
+  .after-links {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.5rem !important;
+  }
+
+  @media (min-width: 760px) {
+    .years {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1100px) {
+    .years {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .year--after {
+      align-content: start;
+    }
+  }
+  /* Phones: the years hang from one line down the left edge. */
+  @media (max-width: 759px) {
+    .years {
+      gap: 0;
+      padding-left: 1.5rem;
+    }
+    .years::before {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 0.5rem;
+      bottom: 2rem;
+      width: 3px;
+      background: var(--amber);
+    }
+    .year {
+      border-top: 0;
+      padding: 0 0 2.5rem;
+    }
+    .year::before {
+      top: 0.3rem;
+      left: calc(-1.5rem - 0px);
+    }
+    .year--after {
+      padding: 0.75rem 0.75rem 1.5rem;
+      margin-left: -1.5rem;
+    }
+    .year img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+
+  /* Where it leads: the count on the navy band, the companies as amber bars, a photo from a company visit. */
+  .placed-sec {
+    background: var(--blueprint-deep);
+    color: var(--shop-text);
+  }
+  .placed-grid {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  @media (max-width: 999px) {
+    .placed-copy {
+      order: -1;
+    }
+  }
+  .placed-photo {
+    margin: 0;
+  }
+  .placed-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-position: 50% 60%;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+  .placed-photo figcaption {
+    margin-top: 0.6rem;
+    font-size: var(--fs-sm);
+    color: var(--shop-text);
+  }
+  .placed-copy h2 {
+    margin: 0 0 1.5rem;
+    max-width: 14ch;
+    color: #fff;
+  }
+  .big {
+    display: block;
+    font-size: clamp(5rem, 3rem + 8vw, 9rem);
+    line-height: 0.85;
+    color: var(--amber);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ledger li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .l-name {
+    font-weight: 600;
+    color: #fff;
+  }
+  .l-num {
+    font: 800 1.6rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+  .l-bar {
+    grid-column: 1 / -1;
+    height: 8px;
+    width: var(--w);
+    border-radius: 4px;
+    background: var(--amber);
+    transform-origin: left center;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .l-bar {
+        animation: grow linear both;
+        animation-timeline: view();
+        animation-range: entry 10% cover 40%;
+      }
+    }
+  }
+  @keyframes grow {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .be {
+    margin: 1.5rem 0 0.5rem;
+    max-width: 34rem;
+    color: var(--shop-text);
+  }
+  .be b {
+    color: #fff;
+  }
+  .placed-sec .link-arrow {
+    color: #fff;
+    text-decoration-color: var(--amber);
+  }
+  @media (min-width: 1000px) {
+    .placed-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      align-items: stretch;
+    }
+    .placed-photo {
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    .placed-photo img {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 28rem;
+    }
+  }
+
+  /* Six branches as a numbered list that opens one at a time: on wide screens the open branch's photo sits beside the list. */
+  .branch-acc {
+    position: relative;
+    border-top: 1px solid var(--line);
+  }
+  .branch-acc details {
+    border-bottom: 1px solid var(--line);
+  }
+  .branch-acc summary {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4.25rem;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .branch-acc summary::-webkit-details-marker {
+    display: none;
+  }
+  .branch-acc summary::after {
+    content: '+';
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .branch-acc details[open] summary::after {
+    content: '\2212';
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--graphite);
+  }
+  .branch-acc summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .ba-n {
+    font: 800 1.35rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    color: var(--steel);
+    font-variant-numeric: tabular-nums;
+  }
+  .branch-acc details[open] .ba-n {
+    color: var(--blueprint);
+  }
+  .ba-name {
+    font: 700 clamp(1.1rem, 0.95rem + 0.8vw, 1.6rem) / 1.15 var(--f-sans);
+  }
+  .ba-code {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--steel);
+  }
+  .ba-body {
+    display: grid;
+    gap: 1rem;
+    padding: 0 0 1.5rem 3.5rem;
+  }
+  .ba-body img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .ba-text {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .ba-text p {
+    margin: 0;
+  }
+  .ba-line {
+    font-size: var(--fs-lg);
+    color: var(--ink-2);
+  }
+  .ba-nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    color: var(--steel);
+  }
+  .ba-nums b {
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+  @media (max-width: 599px) {
+    .ba-body {
+      padding-left: 0;
+    }
+    .ba-code {
+      display: none;
+    }
+  }
+  @media (min-width: 1000px) {
+    .branch-acc {
+      padding-right: calc(46% + 3rem);
+      min-height: 30rem;
+    }
+    .ba-body img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 46%;
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: 18px;
+    }
+  }
+
+  /* Opening a branch brings its photo in with a short wipe, so the switch reads as one photo replacing the last. */
+  @media (prefers-reduced-motion: no-preference) {
+    .branch-acc details[open] .ba-body img {
+      animation: ba-photo 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .branch-acc details[open] .ba-text {
+      animation: ba-text 0.4s ease-out 0.08s both;
+    }
+  }
+  @keyframes ba-photo {
+    from {
+      clip-path: inset(0 0 0 100% round 18px);
+      transform: scale(1.04);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 18px);
+      transform: none;
+    }
+  }
+  @keyframes ba-text {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
+  /* Project cards: white cards with a soft lift. */
+  .builds a {
+    height: 100%;
+    display: grid;
+    align-content: start;
+    gap: 0.3rem;
+    padding: 0.5rem 0.5rem 1.1rem;
+    color: inherit;
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgb(19 33 43 / 0.05);
+    transition:
+      box-shadow 200ms var(--ease),
+      transform 200ms var(--ease);
+  }
+  .builds a > :not(img) {
+    padding-inline: 0.5rem;
+  }
+  .builds a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  @media (hover: hover) {
+    .builds a:hover {
+      box-shadow: 0 14px 30px -12px rgb(19 33 43 / 0.3);
+    }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .builds a:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  /* Final-year builds: a row that scrolls sideways on phones. */
   .builds {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 2rem 1.5rem;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
   }
-  .builds a {
-    display: grid;
-    gap: 0.35rem;
-    color: inherit;
-    text-decoration: none;
+  .builds::-webkit-scrollbar {
+    display: none;
+  }
+  .builds li {
+    scroll-snap-align: start;
+  }
+  .builds li {
+    padding-block: 0.25rem 0.5rem;
   }
   .builds img {
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    margin-bottom: 0.65rem;
-    background: var(--paper-2);
+    margin-bottom: 0.5rem;
+    border-radius: 9px;
   }
   .b-branch {
     font-size: var(--fs-sm);
-    color: var(--steel);
+    color: var(--blueprint);
+    font-weight: 600;
   }
   .b-title {
-    font: 700 1.2rem/1.2 var(--f-sans);
-    font-variation-settings: 'wdth' 88;
-    color: var(--graphite);
-  }
-  .builds a:hover .b-title {
-    color: var(--blueprint);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  @media (max-width: 1000px) {
-    .builds {
-      grid-template-columns: none;
-      grid-auto-flow: column;
-      grid-auto-columns: min(72%, 18rem);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-bottom: 0.75rem;
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      scroll-padding-inline: var(--gutter);
-    }
-    .builds li {
-      scroll-snap-align: start;
-    }
-  }
-
-  /* The broken grid: a narrow side column for the heading, the content offset to the right. */
-  .offset {
-    display: grid;
-    gap: 1.75rem clamp(2rem, 4vw, 4rem);
-  }
-  @media (min-width: 900px) {
-    .offset {
-      grid-template-columns: 4fr 8fr;
-    }
-    .offset .side {
-      position: sticky;
-      top: calc(var(--header-h) + 1.5rem);
-      align-self: start;
-    }
-    .offset--head {
-      align-items: end;
-      margin-bottom: 2.5rem;
-    }
-    .offset--head .side {
-      position: static;
-    }
-  }
-  .side h2 {
-    margin-bottom: 0.75rem;
-  }
-  .side p {
-    color: var(--ink-2);
-    max-width: 24rem;
-  }
-
-  .lead-p b {
-    color: var(--graphite);
-  }
-
-  .outcomes {
-    background: var(--blueprint-deep);
-  }
-  .outcomes .container {
-    display: grid;
-    gap: 3rem clamp(2rem, 5vw, 5rem);
+    font-weight: 700;
+    font-size: var(--fs-lg);
+    line-height: 1.25;
   }
   @media (min-width: 1000px) {
-    .outcomes .container {
-      grid-template-columns: 8fr 4fr;
-      align-items: end;
+    .builds {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
     }
-  }
-  .placed-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .placed-head .what {
-    margin: 0 0 0.6rem;
-  }
-  /* The batch drawn to scale: each company's width is the number it hired. */
-  .scale {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    border-top: 3px solid var(--hivis);
-    border-left: 1px solid rgb(255 255 255 / 0.5);
-  }
-  .scale li {
-    flex-basis: 0;
-    min-width: 0;
-    padding: 0.6rem 0.6rem 0.75rem;
-    border-right: 1px solid rgb(255 255 255 / 0.5);
-    background: rgb(255 255 255 / 0.06);
-  }
-  .scale li:first-child {
-    background: rgb(255 255 255 / 0.14);
-  }
-  .scale b {
-    display: block;
-    font: 700 1.75rem/1 var(--f-sans);
-    font-variation-settings: 'wdth' 86;
-    color: #fff;
-  }
-  .scale span {
-    display: block;
-    margin-top: 0.3rem;
-    font-size: var(--fs-sm);
-    line-height: 1.25;
-    color: var(--lc-text);
-  }
-  @media (max-width: 640px) {
-    .scale {
-      flex-direction: column;
-      border-left: 0;
-    }
-    .scale li {
-      display: grid;
-      grid-template-columns: 3.5rem 1fr;
-      align-items: baseline;
-      border-right: 0;
-      border-bottom: 1px solid rgb(255 255 255 / 0.3);
-      background: none;
-    }
-    .scale li:first-child {
-      background: none;
-    }
-    .scale span {
-      margin: 0;
-    }
-  }
-  .placed-foot {
-    margin: 1rem 0 0;
-  }
-  .outcome {
-    border-top: 3px solid var(--hivis);
-    padding-top: 1rem;
-  }
-  .big {
-    margin: 0;
-    font: 700 clamp(4.5rem, 3rem + 7vw, 8.5rem) / 0.9 var(--f-sans);
-    font-variation-settings: 'wdth' 86;
-    letter-spacing: -0.04em;
-    color: #fff;
-  }
-  .what {
-    font: 700 var(--fs-lg) / 1.3 var(--f-sans);
-    color: #fff;
-    max-width: 26rem;
-    margin: 0.75rem 0 0.5rem;
-  }
-  .who {
-    color: var(--lc-text);
-    font-size: var(--fs-sm);
-    max-width: 30rem;
   }
 
-  .approval {
+  /* The campus: the polytechnic's own gate on the highway, beside what families ask about. */
+  .campus {
+    padding-top: 0;
+  }
+  .campus-grid {
+    display: grid;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .campus-photo {
+    margin: 0;
+  }
+  .campus-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: 50% 40%;
+    border-radius: 14px;
+  }
+  .campus-card h2 {
+    margin: 0 0 1.25rem;
+  }
+  .campus-list {
+    list-style: none;
     margin: 0 0 1rem;
-    border-top: 1px solid var(--graphite);
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .campus-list li {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .campus-list span {
+    color: var(--ink-2);
+  }
+  .campus-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin: 0;
+  }
+  @media (min-width: 1000px) {
+    .campus-grid {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+
+  /* The rest of the questions, behind one control. */
+  .more-q > summary {
+    margin-top: 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .more-q > summary::-webkit-details-marker {
+    display: none;
+  }
+  .more-q[open] > summary {
+    display: none;
+  }
+  .more-q > summary:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  /* Who teaches, beside the approvals a parent checks. */
+  .teach-grid {
+    display: grid;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+  }
+  .teach-grid h2 {
+    margin-bottom: 1rem;
+  }
+  .lead-p {
+    color: var(--ink-2);
+    font-size: var(--fs-lg);
+    max-width: 34rem;
+  }
+  .lead-p b {
+    color: var(--ink);
+  }
+  .teach-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin: 0;
+  }
+  .approval {
+    margin: 0;
+    align-self: start;
   }
   .approval > div {
     display: grid;
-    gap: 0.25rem 1.5rem;
-    padding: 0.9rem 0;
+    gap: 0.2rem 1.5rem;
+    padding: 0.85rem 0;
     border-bottom: 1px solid var(--line);
+  }
+  .approval > div:first-child {
+    border-top: 1px solid var(--line);
   }
   @media (min-width: 640px) {
     .approval > div {
@@ -587,15 +1419,34 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   }
   .approval dt {
     font-size: var(--fs-sm);
-    color: var(--ink-3);
+    color: var(--steel);
     font-weight: 600;
   }
   .approval dd {
     margin: 0;
     font-weight: 700;
   }
+  @media (min-width: 900px) {
+    .teach-grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    }
+  }
 
-  /* The closing ask: the page's one action, with a photo of the students beside it. */
+  /* The close: the page's one action on the workshop amber, with the students beside it. */
+  .ask-sec {
+    position: relative;
+    background: var(--amber);
+    color: var(--graphite);
+  }
+  .ask-sec::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--graphite) 0 16px, var(--amber) 16px 32px);
+  }
   .ask-grid {
     display: grid;
     gap: 2.5rem clamp(2rem, 5vw, 5rem);
@@ -609,8 +1460,13 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
       grid-template-columns: 6fr 5fr;
     }
   }
-  .ask-grid h2 {
-    max-width: 16ch;
+  .ask-sec h2 {
+    color: var(--graphite);
+    max-width: 14ch;
+  }
+  .lede {
+    color: var(--graphite);
+    max-width: 34rem;
   }
   .ask {
     margin-top: 2rem;
@@ -631,11 +1487,12 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     margin-bottom: 0.5rem;
     font-size: var(--fs-sm);
     font-weight: 600;
-    color: var(--ink-2);
+    color: var(--graphite);
   }
   .seg {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
   }
   .seg label {
     position: relative;
@@ -652,25 +1509,22 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     display: grid;
     place-items: center;
     min-height: 3rem;
-    border: 1px solid var(--line-2);
-    margin-left: -1px;
-    background: var(--surface);
+    border-radius: 6px;
+    border: 2px solid var(--graphite);
+    color: var(--graphite);
     font-weight: 600;
-  }
-  .seg label:first-child span {
-    margin-left: 0;
+    transition:
+      background-color 140ms var(--ease),
+      color 140ms var(--ease);
   }
   .seg input:checked + span {
-    background: var(--graphite);
-    border-color: var(--graphite);
+    background: var(--blueprint-deep);
+    border-color: var(--blueprint-deep);
     color: #fff;
-    position: relative;
   }
   .seg input:focus-visible + span {
-    outline: 3px solid var(--blueprint);
-    outline-offset: 2px;
-    position: relative;
-    z-index: 1;
+    outline: 3px solid var(--graphite);
+    outline-offset: 3px;
   }
   .pick {
     display: block;
@@ -679,12 +1533,26 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     width: 100%;
     min-width: 0;
     min-height: 3rem;
-    border: 1px solid var(--line-2);
-    border-radius: 0;
-    background: var(--surface);
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
     padding: 0 0.75rem;
     font: inherit;
     color: var(--graphite);
+  }
+  .pick select:focus-visible {
+    outline: 3px solid var(--graphite);
+    outline-offset: 3px;
+  }
+  :global(.btn--white) {
+    --_bg: var(--graphite);
+    --_bd: var(--graphite);
+    --_fg: #fff;
+  }
+  :global(.btn--white:hover) {
+    --_bg: #000;
+    --_bd: #000;
+    --_fg: #fff;
   }
   .ask-go {
     display: flex;
@@ -693,9 +1561,18 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     gap: 0.75rem 1.25rem;
     margin-top: 0.25rem;
   }
+  .ask-go p {
+    margin: 0;
+    color: var(--graphite);
+  }
+  .ask-sec a:not(.btn) {
+    color: var(--graphite);
+    font-weight: 700;
+    text-decoration-color: currentColor;
+  }
   .visit {
     margin: 2rem 0 0;
-    color: var(--steel);
+    color: var(--graphite);
     font-size: var(--fs-sm);
   }
   .ask-photo {
@@ -705,10 +1582,12 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: 50% 75%;
+    border-radius: 14px;
   }
-  @media (max-width: 899px) {
-    .ask-photo img {
-      aspect-ratio: 3 / 2;
+  @media (max-width: 699px) {
+    .ask-photo {
+      display: none;
     }
   }
 </style>
