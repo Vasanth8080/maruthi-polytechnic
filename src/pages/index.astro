@@ -81,31 +81,23 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   jsonLd={faqJsonLd(marketingPolytechnicFaqs)}
 >
   <section class="hero" aria-labelledby="hero-h">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="where">Maruthi Polytechnic College, near Attur, since 1996</p>
-        <h1 id="hero-h">Start engineering right after Class 10.</h1>
-        <p class="hero-lede">Six AICTE-approved diplomas, with lab work from your first semester. Class 12 and ITI students join straight into the second year.</p>
-        <div class="hero-go">
-          <a class="btn btn--primary btn--big" href="#ask">Ask about a seat</a>
-          <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+    <div class="hero-wrap">
+      <div class="hero-panel">
+        <img class="hero-bg" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
+        <div class="hero-copy">
+          <p class="where">Maruthi Polytechnic College, near Attur, since 1996</p>
+          <h1 id="hero-h"><span>Learn engineering</span> <span class="tape">by building it.</span></h1>
+          <p class="hero-lede">Six AICTE-approved diplomas, with lab work from your first semester. Start after Class 10, or join the second year after Class 12 or ITI.</p>
+          <div class="hero-go">
+            <a class="btn btn--primary btn--big" href="#ask">Ask about a seat</a>
+            <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+          </div>
         </div>
-      </div>
-      <figure class="hero-photo">
-        <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" fetchpriority="high" decoding="async" sizes="(min-width: 1000px) 50vw, 100vw" />
-        <figcaption class="route-card">
-          <span class="rc-title">Your route here</span>
-          <ol class="rc-line">
-            <li><b>Class 10</b></li>
-            <li><b>Year 1</b></li>
-            <li class="rc-join"><b>Year 2</b><span>Class 12 and ITI join</span></li>
-            <li><b>Year 3</b></li>
-            <li class="rc-end"><b>Job or B.E.</b></li>
-          </ol>
-        </figcaption>
-      </figure>
-      <div class="hero-proof">
-        <dl class="facts">
+        <figure class="hero-inset">
+          <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" decoding="async" sizes="20rem" />
+          <figcaption>Surveying practice on campus. <a href="/facilities/">See the labs</a></figcaption>
+        </figure>
+        <dl class="hero-stats">
           <div>
             <dt>Pass needed to join, no entrance exam</dt>
             <dd>Class 10</dd>
@@ -119,12 +111,12 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
             <dd>{diplomaBranches.length}</dd>
           </div>
         </dl>
-        <p class="trust">
-          <span>AICTE approved for {aicteApproval.academicYear}</span>
-          <span>DoTE college code {aicteApproval.doteCode}</span>
-          <span>Affiliated to DoTE, Chennai</span>
-        </p>
       </div>
+      <p class="trust">
+        <span>AICTE approved for {aicteApproval.academicYear}</span>
+        <span>DoTE college code {aicteApproval.doteCode}</span>
+        <span>Affiliated to DoTE, Chennai</span>
+      </p>
     </div>
   </section>
 
@@ -139,7 +131,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
           years.map((y) => (
             <li class="year">
               <p class="year-n">
-                Year <b>{y.n}</b>
+                <span class="yn" aria-hidden="true">0{y.n}</span>Year {y.n}
               </p>
               {y.join && <p class="join">{y.join}</p>}
               <img src={y.photo.src} alt={y.photo.alt} width="640" height="480" loading="lazy" decoding="async" />
@@ -149,8 +141,10 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
           ))
         }
         <li class="year year--after">
+          <p class="year-n">
+            <span class="yn" aria-hidden="true">04</span>After the diploma
+          </p>
           <img src={photos.polyPlacementOffers.src} alt={photos.polyPlacementOffers.alt} width="640" height="480" loading="lazy" decoding="async" />
-          <p class="year-n">After</p>
           <h3>A job, or B.E.</h3>
           <p>Work as a technician or supervisor through campus drives, or join the second year of B.E./B.Tech through lateral entry.</p>
           <p class="after-links">
@@ -203,28 +197,36 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
           Each has its own labs and its own final-year project. <a href="/programmes/">Compare all six</a>
         </p>
       </div>
-      <ul class="branches">
+      <div class="branch-acc">
         {
-          branches.map((b) => (
-            <li>
-              <a href={b.url}>
-                <img src={b.photo.src} alt={b.photo.alt} width="640" height="480" loading="lazy" decoding="async" />
-                <span class="b-code">{b.code}</span>
-                <span class="b-name">{b.name}</span>
-                <span class="b-line">{b.line}</span>
-                <span class="b-nums">
-                  <span>
-                    <b>{b.seats}</b> seats
-                  </span>
-                  <span>
-                    <b>{b.labs}</b> labs
-                  </span>
-                </span>
-              </a>
-            </li>
+          branches.map((b, i) => (
+            <details name="branch" open={i === 0}>
+              <summary>
+                <span class="ba-n" aria-hidden="true">0{i + 1}</span>
+                <span class="ba-name">{b.name}</span>
+                <span class="ba-code">{b.code}</span>
+              </summary>
+              <div class="ba-body">
+                <img src={b.photo.src} alt={b.photo.alt} width="800" height="600" loading="lazy" decoding="async" />
+                <div class="ba-text">
+                  <p class="ba-line">{b.line}</p>
+                  <p class="ba-nums">
+                    <span>
+                      <b>{b.seats}</b> first-year seats
+                    </span>
+                    <span>
+                      <b>{b.labs}</b> labs and workshops
+                    </span>
+                  </p>
+                  <a class="link-arrow" href={b.url}>
+                    About the {b.name} diploma
+                  </a>
+                </div>
+              </div>
+            </details>
           ))
         }
-      </ul>
+      </div>
     </div>
   </section>
 
@@ -368,7 +370,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
             </select>
           </label>
           <div class="ask-go">
-            <button type="submit" class="btn btn--white btn--big">Ask on WhatsApp</button>
+            <button type="submit" class="btn btn--white btn--big btn--ask">Ask on WhatsApp</button>
             <p>
               or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
             </p>
@@ -435,36 +437,80 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     }
   }
 
-  /* Opening: the promise first, then two students surveying, with the route through the college laid over the photo.
-     On wide screens the photo runs to the right edge of the window. */
+  /* Opening: the workshop floor in a rounded frame, the promise in white over it, a second photo of students at work
+     laid on top, and the three facts along the bottom of the photo. */
   .hero {
-    padding-block: clamp(1.5rem, 1rem + 3vw, 3.5rem) clamp(3rem, 2rem + 3vw, 5rem);
+    padding-block: clamp(0.75rem, 0.5rem + 1vw, 1.5rem) clamp(2.5rem, 2rem + 3vw, 4.5rem);
   }
-  .hero-grid {
+  .hero-wrap {
+    width: 100%;
+    max-width: calc(var(--max) + 4rem);
+    margin-inline: auto;
+    padding-inline: clamp(0.5rem, 0.25rem + 1vw, 1.25rem);
+  }
+  .hero-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: clamp(16px, 1rem + 1vw, 28px);
+    background: var(--blueprint-deep);
+    color: #fff;
     display: grid;
-    gap: 1.75rem clamp(2rem, 5vw, 4.5rem);
+    align-content: end;
+    min-height: min(46rem, calc(100svh - 7rem));
+    padding: clamp(1.25rem, 1rem + 2.5vw, 3.5rem);
   }
-  .hero-copy,
-  .hero-proof {
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 40%;
+    border-radius: 0;
+  }
+  .hero-panel::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgb(10 24 44 / 0.15) 0%, rgb(10 24 44 / 0.55) 45%, rgb(10 24 44 / 0.92) 100%);
+  }
+  .hero-copy {
     min-width: 0;
+    max-width: 40rem;
   }
   .where {
     margin: 0 0 1rem;
-    color: var(--blueprint);
+    color: #fff;
     font-weight: 600;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
   }
   .hero h1 {
     margin: 0 0 1.25rem;
-    font-size: clamp(2.6rem, 1.2rem + 5vw, 5.25rem);
-    line-height: 0.98;
-    max-width: 12ch;
-    text-wrap: balance;
+    color: #fff;
+    font-size: clamp(3rem, 1.4rem + 6.5vw, 6.75rem);
+    line-height: 0.9;
+    max-width: 11ch;
+  }
+  .hero h1 span {
+    display: block;
+  }
+  .tape {
+    display: inline-block !important;
+    margin-top: 0.12em;
+    padding: 0.02em 0.14em 0.06em;
+    background: var(--amber);
+    color: var(--graphite);
+    box-decoration-break: clone;
   }
   .hero-lede {
     margin: 0 0 1.75rem;
     max-width: 34rem;
     font-size: var(--fs-lg);
-    color: var(--ink-2);
+    color: #e8eef5;
   }
   .hero-go {
     display: flex;
@@ -474,125 +520,49 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   }
   .hero-go p {
     margin: 0;
-    color: var(--steel);
+    color: #e8eef5;
   }
   .hero-go a:not(.btn) {
-    color: var(--ink);
+    color: #fff;
     font-weight: 700;
+    text-decoration-color: var(--amber);
   }
-  .hero-photo {
-    position: relative;
-    margin: 0 calc(-1 * var(--gutter));
+  .hero-inset {
+    display: none;
   }
-  .hero-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 40% 30%;
-    border-radius: 0;
-  }
-
-  /* The route card: Class 10 to a job or B.E. in five stops, in white over the photo. */
-  .route-card {
-    position: relative;
-    margin: -3.25rem var(--gutter) 0;
-    padding: 1rem 1.1rem 1.1rem;
-    background: var(--surface);
-    border-radius: 12px;
-    box-shadow:
-      0 1px 2px rgb(19 33 43 / 0.08),
-      0 12px 32px -8px rgb(19 33 43 / 0.28);
-  }
-  .rc-title {
-    display: block;
-    margin-bottom: 0.85rem;
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--blueprint);
-  }
-  .rc-line {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: 0.5rem;
-    position: relative;
-  }
-  .rc-line::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    right: 10%;
-    height: 3px;
-    background: var(--amber);
-  }
-  .rc-line li {
-    position: relative;
-    display: grid;
-    gap: 0.15rem;
-    padding-top: 1.3rem;
-    font-size: var(--fs-xs);
-    line-height: 1.25;
-  }
-  .rc-line li::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 15px;
-    height: 15px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 3px solid var(--amber);
-    box-sizing: border-box;
-  }
-  .rc-line .rc-end::before {
-    background: var(--amber);
-  }
-  .rc-line b {
-    font-size: var(--fs-sm);
-    color: var(--ink);
-  }
-  .rc-join span {
-    color: var(--blueprint);
-    font-weight: 600;
-  }
-
-  .facts {
-    margin: 0;
+  .hero-stats {
+    margin: 2rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.28);
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    max-width: 36rem;
+    max-width: 40rem;
   }
-  .facts > div {
+  .hero-stats > div {
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
     gap: 0.3rem;
-    padding-top: 0.75rem;
-    border-top: 3px solid var(--amber);
   }
-  .facts dt {
+  .hero-stats dt {
     font-size: var(--fs-sm);
-    color: var(--steel);
+    color: #d5dde6;
     line-height: 1.3;
   }
-  .facts dd {
+  .hero-stats dd {
     margin: 0;
-    font: 750 clamp(1.6rem, 1.2rem + 1.5vw, 2.4rem) / 1 var(--f-sans);
-    font-variation-settings: 'wdth' 104;
+    font: 800 clamp(1.7rem, 1.2rem + 2vw, 3rem) / 1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
     font-variant-numeric: tabular-nums;
-    color: var(--ink);
+    color: var(--amber);
   }
   .trust {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem 1.25rem;
-    margin: 1.5rem 0 0;
+    margin: 1rem 0 0;
+    padding-inline: clamp(0.75rem, 0.5rem + 2vw, 3.5rem);
     font-size: var(--fs-sm);
     color: var(--ink-2);
   }
@@ -605,47 +575,50 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     content: '';
     width: 0.5rem;
     height: 0.5rem;
-    border-radius: 50%;
     background: var(--amber);
   }
-  @media (min-width: 600px) and (max-width: 999px) {
-    .hero-photo img {
-      aspect-ratio: 16 / 9;
+  @media (min-width: 900px) {
+    .hero-panel {
+      min-height: min(48rem, calc(100svh - 6rem));
     }
-  }
-  @media (min-width: 1000px) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-areas:
-        'copy photo'
-        'proof photo';
-      align-items: start;
+    .hero-panel::before {
+      background:
+        linear-gradient(90deg, rgb(10 24 44 / 0.9) 0%, rgb(10 24 44 / 0.7) 38%, rgb(10 24 44 / 0.1) 70%),
+        linear-gradient(0deg, rgb(10 24 44 / 0.55) 0%, transparent 35%);
     }
-    .hero-copy {
-      grid-area: copy;
-      align-self: end;
+    .hero-bg {
+      object-position: 50% 45%;
     }
-    .hero-proof {
-      grid-area: proof;
-    }
-    .hero-photo {
-      grid-area: photo;
-      margin: 0 calc(-1 * (var(--gutter) + max(0px, (100vw - var(--max)) / 2))) 0 0;
-      align-self: center;
-    }
-    .hero-photo img {
-      aspect-ratio: 6 / 5;
-      max-height: 44rem;
-      object-position: 45% 35%;
-      border-radius: 28px 0 0 28px;
-    }
-    .route-card {
+    .hero-inset {
+      display: block;
       position: absolute;
-      left: clamp(-4rem, -4vw, -1.5rem);
-      bottom: clamp(1.5rem, 3vw, 2.5rem);
-      width: min(30rem, 92%);
+      right: clamp(1.25rem, 3vw, 3.5rem);
+      bottom: clamp(1.25rem, 3vw, 3.5rem);
+      width: clamp(15rem, 20vw, 19rem);
       margin: 0;
-      padding: 1.1rem 1.3rem 1.25rem;
+      padding: 0.5rem 0.5rem 0.85rem;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 14px;
+      box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.5);
+    }
+    .hero-inset img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      object-position: 40% 30%;
+      border-radius: 9px;
+    }
+    .hero-inset figcaption {
+      padding: 0.6rem 0.35rem 0;
+      font-size: var(--fs-sm);
+      line-height: 1.35;
+    }
+    .hero-inset a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration-color: var(--amber);
+      text-decoration-thickness: 2px;
     }
   }
 
@@ -686,10 +659,16 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     font-weight: 600;
     color: var(--blueprint);
   }
-  .year-n b {
-    font: 750 1.6rem/1 var(--f-sans);
-    font-variation-settings: 'wdth' 108;
-    margin-left: 0.15em;
+  .year-n {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .yn {
+    font: 800 clamp(2.6rem, 2rem + 2vw, 3.5rem) / 0.85 var(--f-sans);
+    font-variation-settings: 'wdth' 64;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
   .join {
     justify-self: start;
@@ -710,15 +689,15 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   .year h3 {
     margin: 0;
     font-size: 1.5rem;
-    font-variation-settings: 'wdth' 108;
+    font-variation-settings: 'wdth' 90;
   }
   .year p {
     margin: 0;
     color: var(--ink-2);
   }
   .year--after {
-    background: var(--blueprint-deep);
-    color: var(--shop-text);
+    background: var(--tint);
+    color: var(--ink);
     border-radius: 14px;
     border-top: 0;
     padding: 0.75rem 0.75rem 1.5rem;
@@ -734,23 +713,15 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   .year--after::before {
     display: none;
   }
-  .year--after .year-n,
-  .year--after p {
-    color: var(--shop-text);
-  }
   .year--after h3 {
-    color: #fff;
-    font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2rem);
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
   }
   .after-links {
     display: grid;
     gap: 0.25rem;
     margin-top: 0.5rem !important;
   }
-  .year--after .link-arrow {
-    color: #fff;
-    text-decoration-color: var(--hivis);
-  }
+
   @media (min-width: 760px) {
     .years {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -797,9 +768,10 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     }
   }
 
-  /* Where it leads: the count, the companies as bars, a photo from a company visit. */
+  /* Where it leads: the count on the navy band, the companies as amber bars, a photo from a company visit. */
   .placed-sec {
-    background: var(--tint);
+    background: var(--blueprint-deep);
+    color: var(--shop-text);
   }
   .placed-grid {
     display: grid;
@@ -813,22 +785,24 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    border-radius: 14px;
   }
   .placed-photo figcaption {
     margin-top: 0.6rem;
     font-size: var(--fs-sm);
-    color: var(--ink-2);
+    color: var(--shop-text);
   }
   .placed-copy h2 {
     margin: 0 0 1.5rem;
     max-width: 14ch;
+    color: #fff;
   }
   .big {
     display: block;
     font-size: clamp(5rem, 3rem + 8vw, 9rem);
     line-height: 0.85;
-    color: var(--blueprint);
-    letter-spacing: -0.04em;
+    color: var(--amber);
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
   .ledger {
@@ -842,14 +816,16 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     align-items: baseline;
     gap: 0.35rem 1rem;
     padding: 0.7rem 0;
-    border-bottom: 1px solid rgb(10 95 102 / 0.18);
+    border-bottom: 1px solid rgb(255 255 255 / 0.16);
   }
   .l-name {
     font-weight: 600;
+    color: #fff;
   }
   .l-num {
-    font: 750 1.5rem/1 var(--f-sans);
-    font-variation-settings: 'wdth' 108;
+    font: 800 1.6rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    color: #fff;
     font-variant-numeric: tabular-nums;
   }
   .l-bar {
@@ -877,10 +853,14 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   .be {
     margin: 1.5rem 0 0.5rem;
     max-width: 34rem;
-    color: var(--ink-2);
+    color: var(--shop-text);
   }
   .be b {
-    color: var(--ink);
+    color: #fff;
+  }
+  .placed-sec .link-arrow {
+    color: #fff;
+    text-decoration-color: var(--amber);
   }
   @media (min-width: 1000px) {
     .placed-grid {
@@ -888,16 +868,122 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     }
   }
 
-  /* Six branches as cards: the lab photo, the name, seats and labs. */
-  .branches {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 1rem;
+  /* Six branches as a numbered list that opens one at a time: on wide screens the open branch's photo sits beside the list. */
+  .branch-acc {
+    position: relative;
+    border-top: 1px solid var(--line);
   }
-  .branches a,
+  .branch-acc details {
+    border-bottom: 1px solid var(--line);
+  }
+  .branch-acc summary {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 4.25rem;
+    padding: 0.75rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .branch-acc summary::-webkit-details-marker {
+    display: none;
+  }
+  .branch-acc summary::after {
+    content: '+';
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-2);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .branch-acc details[open] summary::after {
+    content: '\2212';
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--graphite);
+  }
+  .branch-acc summary:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .ba-n {
+    font: 800 1.35rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    color: var(--steel);
+    font-variant-numeric: tabular-nums;
+  }
+  .branch-acc details[open] .ba-n {
+    color: var(--blueprint);
+  }
+  .ba-name {
+    font: 700 clamp(1.1rem, 0.95rem + 0.8vw, 1.6rem) / 1.15 var(--f-sans);
+  }
+  .ba-code {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--steel);
+  }
+  .ba-body {
+    display: grid;
+    gap: 1rem;
+    padding: 0 0 1.5rem 3.5rem;
+  }
+  .ba-body img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  .ba-text {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .ba-text p {
+    margin: 0;
+  }
+  .ba-line {
+    font-size: var(--fs-lg);
+    color: var(--ink-2);
+  }
+  .ba-nums {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    color: var(--steel);
+  }
+  .ba-nums b {
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+  @media (max-width: 599px) {
+    .ba-body {
+      padding-left: 0;
+    }
+    .ba-code {
+      display: none;
+    }
+  }
+  @media (min-width: 1000px) {
+    .branch-acc {
+      padding-right: calc(46% + 3rem);
+      min-height: 30rem;
+    }
+    .ba-body img {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 46%;
+      aspect-ratio: 4 / 3;
+      border-radius: 18px;
+    }
+  }
+
+  /* Project cards: white cards with a soft lift. */
   .builds a {
     height: 100%;
     display: grid;
@@ -914,68 +1000,21 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       box-shadow 200ms var(--ease),
       transform 200ms var(--ease);
   }
-  .branches a > :not(img),
   .builds a > :not(img) {
     padding-inline: 0.5rem;
   }
-  .branches img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    margin-bottom: 0.5rem;
-    border-radius: 9px;
-  }
-  .branches a:focus-visible,
   .builds a:focus-visible {
-    outline: 3px solid var(--amber);
+    outline: 3px solid var(--focus);
     outline-offset: 3px;
   }
-  .b-code {
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    color: var(--blueprint);
-  }
-  .b-name {
-    font: 700 clamp(1.05rem, 0.9rem + 0.6vw, 1.4rem) / 1.15 var(--f-sans);
-    font-variation-settings: 'wdth' 100;
-  }
-  .branches a:hover .b-name {
-    text-decoration: underline;
-    text-decoration-color: var(--amber);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-  }
-  .b-line {
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-  }
-  .b-nums {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 1rem;
-    font-size: var(--fs-sm);
-    color: var(--steel);
-  }
-  .b-nums b {
-    color: var(--ink);
-    font-size: 1.05rem;
-  }
   @media (hover: hover) {
-    .branches a:hover,
     .builds a:hover {
       box-shadow: 0 14px 30px -12px rgb(19 33 43 / 0.3);
     }
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .branches a:hover,
     .builds a:hover {
       transform: translateY(-3px);
-    }
-  }
-  @media (min-width: 900px) {
-    .branches {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2.5rem 1.75rem;
     }
   }
 
@@ -1160,10 +1199,10 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     }
   }
 
-  /* The close: the page's one action on the accent, with the students beside it. */
+  /* The close: the page's one action on the workshop amber, with the students beside it. */
   .ask-sec {
     background: var(--amber);
-    color: #fff;
+    color: var(--graphite);
   }
   .ask-grid {
     display: grid;
@@ -1179,12 +1218,11 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     }
   }
   .ask-sec h2 {
-    color: #fff;
+    color: var(--graphite);
     max-width: 14ch;
-    font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
   }
   .lede {
-    color: #e2f2f0;
+    color: var(--graphite);
     max-width: 34rem;
   }
   .ask {
@@ -1206,7 +1244,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     margin-bottom: 0.5rem;
     font-size: var(--fs-sm);
     font-weight: 600;
-    color: #fff;
+    color: var(--graphite);
   }
   .seg {
     display: grid;
@@ -1229,20 +1267,20 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     place-items: center;
     min-height: 3rem;
     border-radius: 6px;
-    border: 2px solid rgb(255 255 255 / 0.7);
-    color: #fff;
+    border: 2px solid var(--graphite);
+    color: var(--graphite);
     font-weight: 600;
     transition:
       background-color 140ms var(--ease),
       color 140ms var(--ease);
   }
   .seg input:checked + span {
-    background: #fff;
-    border-color: #fff;
-    color: var(--blueprint);
+    background: var(--graphite);
+    border-color: var(--graphite);
+    color: #fff;
   }
   .seg input:focus-visible + span {
-    outline: 3px solid #fff;
+    outline: 3px solid var(--graphite);
     outline-offset: 3px;
   }
   .pick {
@@ -1260,18 +1298,18 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     color: var(--graphite);
   }
   .pick select:focus-visible {
-    outline: 3px solid #fff;
+    outline: 3px solid var(--graphite);
     outline-offset: 3px;
   }
   :global(.btn--white) {
-    --_bg: #fff;
-    --_bd: #fff;
-    --_fg: var(--blueprint);
+    --_bg: var(--graphite);
+    --_bd: var(--graphite);
+    --_fg: #fff;
   }
   :global(.btn--white:hover) {
-    --_bg: var(--tint);
-    --_bd: var(--tint);
-    --_fg: var(--blueprint);
+    --_bg: #000;
+    --_bd: #000;
+    --_fg: #fff;
   }
   .ask-go {
     display: flex;
@@ -1282,15 +1320,16 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   }
   .ask-go p {
     margin: 0;
-    color: #e2f2f0;
+    color: var(--graphite);
   }
   .ask-sec a:not(.btn) {
-    color: #fff;
+    color: var(--graphite);
+    font-weight: 700;
     text-decoration-color: currentColor;
   }
   .visit {
     margin: 2rem 0 0;
-    color: #e2f2f0;
+    color: var(--graphite);
     font-size: var(--fs-sm);
   }
   .ask-photo {
