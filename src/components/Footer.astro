@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
         <Logo inverse />
         <p>{site.descriptor}</p>
         <p class="group-note">
-          Part of <a href={site.groupUrl} target="_blank" rel="noopener">Maruthi Group of Institutions</a> · Established {site.established} · DoTE Code {site.doteCode}
+          Part of <a href={site.groupUrl} target="_blank" rel="noopener">Maruthi Group of Institutions</a>.<br />Established in {site.established}, DoTE college code {site.doteCode}.
         </p>
         <ul class="social" aria-label="Social media">
           {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
@@ -46,7 +46,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="legal">
-      <p>© {year} Maruthi Polytechnic College · {site.trust}</p>
+      <p>© {year} Maruthi Polytechnic College, run by {site.trust}</p>
       <ul>
         <li><a href="/privacy/">Privacy</a></li>
         <li><a href="/terms/">Terms</a></li>

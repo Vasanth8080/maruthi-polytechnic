@@ -80,7 +80,7 @@ const rows = diplomaBranches.map((b) => {
     grid-template-columns: 4.5rem minmax(13rem, 1.5fr) 7.5rem 4.5rem minmax(0, 1.6fr);
     gap: 0 1rem;
     align-items: baseline;
-    padding: 0.85rem 0;
+    padding: 0.85rem 0.75rem;
   }
   .head {
     font-size: var(--fs-xs);
@@ -107,7 +107,6 @@ const rows = diplomaBranches.map((b) => {
     font: 600 0.9rem/1 var(--f-sans);
     font-variation-settings: 'wdth' 90;
     color: var(--steel);
-    padding-left: 0.35rem;
   }
   .name {
     font: 700 clamp(1.25rem, 1rem + 0.9vw, 1.65rem) / 1.1 var(--f-sans);
@@ -174,7 +173,7 @@ const rows = diplomaBranches.map((b) => {
       display: none;
     }
     .row {
-      grid-template-columns: 3.75rem 1fr 1fr;
+      grid-template-columns: 3.75rem minmax(0, 1fr) minmax(0, 1fr);
       grid-template-areas:
         'code name name'
         'photo photo photo'

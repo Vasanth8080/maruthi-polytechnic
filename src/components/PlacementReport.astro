@@ -30,14 +30,14 @@ const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
           <span class="lbl">companies recruited students in {latest.academicYear}</span>
         </div>
         <p class="ctx">
-          Academic year {latest.academicYear} · Maruthi Polytechnic College
+          Academic year {latest.academicYear}, Maruthi Polytechnic College.
           {latest.status === 'PENDING' && <span class="pending">Pending</span>}
           <br />
           Source: {latest.source}
           {latest.pdf && (
             <>
               {' '}
-              · <a href={latest.pdf}>View report (PDF)</a>
+              <a href={latest.pdf}>View the report (PDF)</a>
             </>
           )}
         </p>

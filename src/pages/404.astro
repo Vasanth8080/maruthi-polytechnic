@@ -5,7 +5,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout title="Page not found" description="This page could not be found on the Maruthi Polytechnic College website." noindex>
   <section class="nf">
     <div class="container">
-      <p class="code">404</p>
       <h1>Page not found</h1>
       <p class="why">This page may have moved when the college website was rebuilt, or the address has a typo.</p>
       <div class="btn-row">
@@ -30,12 +29,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .nf {
     padding-block: clamp(3rem, 2rem + 5vw, 6rem);
     border-bottom: 1px solid var(--line);
-  }
-  .code {
-    margin: 0;
-    font: 700 clamp(7rem, 4rem + 18vw, 16rem) / 0.8 var(--f-sans);
-    font-variation-settings: 'wdth' 86;
-    color: var(--paper-2);
   }
   h1 {
     margin: 0.5rem 0 1rem;

@@ -245,7 +245,7 @@ export const polytechnicPages: PageContent[] = [
         variant: 'alt',
         head: ['Branch', 'Second year: industrial visit', 'Third year: internship or training'],
         rows: office.map(([slug, o]) => {
-          const cell = (y: 'Second year' | 'Third year') => o.visits.filter((x) => x.year === y).map((x) => `${x.where}<br><small>${x.when} · ${x.duration}</small>`).join('<br>') || '–';
+          const cell = (y: 'Second year' | 'Third year') => o.visits.filter((x) => x.year === y).map((x) => `${x.where}<br><small>${x.when}, ${x.duration.toLowerCase()}</small>`).join('<br>') || '–';
           return [branchName(slug), cell('Second year'), cell('Third year')];
         }),
         note: 'Mechanical and Automobile students did their internship at vehicle dealerships and service workshops. Computer students took a 15-day course in AI tools and prompt engineering.',

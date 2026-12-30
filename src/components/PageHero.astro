@@ -87,7 +87,7 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
   }
   @media (min-width: 900px) {
     .has-photo .hero-grid {
-      grid-template-columns: 6fr 6fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
   @media (max-width: 560px) {

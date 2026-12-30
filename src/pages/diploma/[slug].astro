@@ -99,8 +99,8 @@ const example = learningExamples[b.slug];
     <div class:list={['grid', workCards > 2 ? 'grid-3' : 'grid-2']}>
       <div class="card">
         {work.project && <div class="work-img"><FramedPhoto photo={work.project} ratio="4 / 3" /></div>}
-        <p class="kicker">Final-year project</p>
         <h3>{office.project.title}</h3>
+        <p class="meta">Final-year project</p>
         <p>{office.project.text}</p>
       </div>
       {office.visits.map((x) => {
@@ -108,9 +108,8 @@ const example = learningExamples[b.slug];
         return (
           <div class="card">
             {ph && <div class="work-img"><FramedPhoto photo={ph} ratio="4 / 3" /></div>}
-            <p class="kicker">{x.kind}, {x.year.toLowerCase()}</p>
             <h3>{x.where}</h3>
-            <p class="exp">{x.when} · {x.duration}</p>
+            <p class="meta">{x.kind} in the {x.year.toLowerCase()}, on {x.when}, for {x.duration.toLowerCase()}</p>
           </div>
         );
       })}
@@ -175,18 +174,14 @@ const example = learningExamples[b.slug];
     border: 1px solid var(--line);
     font-size: var(--fs-sm);
   }
-  .exp {
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-  }
   .lab-photos {
     margin-top: 1.25rem;
   }
   .work-img {
     margin-bottom: 0.85rem;
   }
-  .kicker {
-    margin: 0 0 0.35rem;
+  .meta {
+    margin: 0.25rem 0 0.6rem;
     color: var(--ink-2);
     font-size: var(--fs-sm);
   }
