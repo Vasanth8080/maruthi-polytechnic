@@ -133,8 +133,10 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
               <p class="year-n">
                 <span class="yn" aria-hidden="true">0{y.n}</span>Year {y.n}
               </p>
-              {y.join && <p class="join">{y.join}</p>}
-              <img src={y.photo.src} alt={y.photo.alt} width="640" height="480" loading="lazy" decoding="async" />
+              <div class="y-photo">
+                <img src={y.photo.src} alt={y.photo.alt} width="640" height="480" loading="lazy" decoding="async" />
+                {y.join && <p class="join">{y.join}</p>}
+              </div>
               <h3>{y.title}</h3>
               <p>{y.text}</p>
             </li>
@@ -467,7 +469,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 60% 40%;
+    object-position: 70% 30%;
     border-radius: 0;
   }
   .hero-panel::before {
@@ -476,7 +478,16 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(180deg, rgb(10 24 44 / 0.15) 0%, rgb(10 24 44 / 0.55) 45%, rgb(10 24 44 / 0.92) 100%);
+      linear-gradient(180deg, rgb(10 24 44 / 0.05) 0%, rgb(10 24 44 / 0.4) 40%, rgb(10 24 44 / 0.88) 100%);
+  }
+  .hero-panel::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--amber) 0 16px, var(--blueprint-deep) 16px 32px);
   }
   .hero-copy {
     min-width: 0;
@@ -670,13 +681,22 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     color: var(--ink);
     font-variant-numeric: tabular-nums;
   }
+  .y-photo {
+    position: relative;
+  }
   .join {
+    position: absolute;
+    top: 1.1rem;
+    left: 0.6rem;
+    right: 0.6rem;
     justify-self: start;
+    width: fit-content;
     margin: 0;
+    box-shadow: 0 6px 16px -6px rgb(0 0 0 / 0.4);
     padding: 0.35rem 0.7rem;
     border-radius: 6px;
-    background: var(--tint);
-    color: var(--blueprint);
+    background: var(--amber);
+    color: var(--graphite);
     font-size: var(--fs-sm);
     font-weight: 700;
   }
@@ -776,7 +796,12 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   .placed-grid {
     display: grid;
     gap: 2.5rem clamp(2rem, 5vw, 5rem);
-    align-items: center;
+    align-items: start;
+  }
+  @media (max-width: 999px) {
+    .placed-copy {
+      order: -1;
+    }
   }
   .placed-photo {
     margin: 0;
@@ -784,6 +809,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   .placed-photo img {
     width: 100%;
     aspect-ratio: 16 / 10;
+    object-position: 50% 60%;
     object-fit: cover;
     border-radius: 14px;
   }
@@ -865,6 +891,16 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   @media (min-width: 1000px) {
     .placed-grid {
       grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      align-items: stretch;
+    }
+    .placed-photo {
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    .placed-photo img {
+      height: 100%;
+      aspect-ratio: auto;
+      min-height: 28rem;
     }
   }
 
@@ -978,7 +1014,8 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       top: 0;
       right: 0;
       width: 46%;
-      aspect-ratio: 4 / 3;
+      height: 100%;
+      aspect-ratio: auto;
       border-radius: 18px;
     }
   }
@@ -1201,8 +1238,18 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
 
   /* The close: the page's one action on the workshop amber, with the students beside it. */
   .ask-sec {
+    position: relative;
     background: var(--amber);
     color: var(--graphite);
+  }
+  .ask-sec::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 10px;
+    background: repeating-linear-gradient(-45deg, var(--graphite) 0 16px, var(--amber) 16px 32px);
   }
   .ask-grid {
     display: grid;
@@ -1275,8 +1322,8 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       color 140ms var(--ease);
   }
   .seg input:checked + span {
-    background: var(--graphite);
-    border-color: var(--graphite);
+    background: var(--blueprint-deep);
+    border-color: var(--blueprint-deep);
     color: #fff;
   }
   .seg input:focus-visible + span {
@@ -1339,6 +1386,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: 50% 75%;
     border-radius: 14px;
   }
   @media (max-width: 699px) {
