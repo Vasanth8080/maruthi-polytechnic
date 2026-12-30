@@ -91,6 +91,7 @@ const moreFaqs = faqs.filter((f) => !firstQs.includes(f.q));
 
 const routes = ['Class 10', 'Class 12', 'ITI'];
 const phone = site.primaryPhone;
+/** The college crest sits on the blue field in a small turning seal, the one mark that says Maruthi in the picture. */
 const cutout = {
   src: '/images/polytechnic/surveying-cutout.webp',
   alt: 'Two Maruthi Polytechnic Civil Engineering students with a surveying instrument on campus',
@@ -120,6 +121,13 @@ const cutout = {
         <div class="stage">
           <div class="field" aria-hidden="true"><span class="notch"></span></div>
           <img class="cut" src={cutout.src} alt={cutout.alt} width="1340" height="993" fetchpriority="high" decoding="async" />
+          <div class="seal" aria-hidden="true">
+            <svg class="seal-ring" viewBox="0 0 120 120">
+              <defs><path id="seal-path" d="M60 60m-49 0a49 49 0 1 1 98 0a49 49 0 1 1-98 0"></path></defs>
+              <text><textPath href="#seal-path" textLength="300">{site.name} · since {site.established} ·</textPath></text>
+            </svg>
+            <img src="/images/logos/polytechnic-200.webp" alt="" width="200" height="239" decoding="async" />
+          </div>
         </div>
         <ul class="facts" aria-label="At a glance">
           {
@@ -544,12 +552,12 @@ const cutout = {
    * top edge can be set to cross the students at the chest, about 35% of the way down the cut-out.
    */
   .hero-art {
-    --top: 4.5rem;
-    --iw: 116cqw;
+    --top: 0rem;
+    --iw: 100cqw;
     --ih: calc(var(--iw) * 0.741);
     position: relative;
     container-type: inline-size;
-    margin: 1.5rem calc(-1 * var(--pad)) 0;
+    margin: 1.25rem calc(-1 * var(--pad)) 0;
   }
   .stage {
     position: relative;
@@ -567,22 +575,68 @@ const cutout = {
   .notch {
     display: none;
   }
-  /* On phones the cut-out is a little wider than the screen, so both students run off its sides. */
+  /* On phones the cut-out is the screen's width, nudged right so the seal fits beside the first student's head. */
   .cut {
     position: relative;
     z-index: 1;
     width: var(--iw);
     max-width: none;
     height: auto;
-    margin-left: calc((100cqw - var(--iw)) / 2);
+    margin-left: 8cqw;
+  }
+  /* The seal: the crest on a white disc, with the college's name and year turning slowly round it. */
+  .seal {
+    position: absolute;
+    z-index: 2;
+    top: 0.25rem;
+    left: 1.5cqw;
+    width: min(4.75rem, 17cqw);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+      0 0 0 3px var(--sun),
+      0 16px 32px -18px rgb(13 27 76 / 0.55);
+  }
+  .seal img {
+    width: 52%;
+    height: auto;
+    position: relative;
+  }
+  .seal-ring {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .seal-ring text {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    fill: var(--navy);
   }
   .facts {
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  .fact {
+  /* Phones: the three cards stand in a row along the foot of the blue field. */
+  .facts {
     position: absolute;
+    z-index: 2;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: 0.75rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .fact {
+    position: relative;
     z-index: 2;
     display: grid;
     gap: 0.2rem;
@@ -613,18 +667,16 @@ const cutout = {
   .nowrap {
     white-space: nowrap;
   }
-  /* Phones: one card above the first student's head, two over the bottom corners. */
-  .fact-jobs {
-    left: var(--pad);
-    top: 0;
-  }
   .fact-aicte {
-    left: var(--pad);
-    bottom: 1rem;
+    order: 1;
   }
   .fact-seats {
-    right: var(--pad);
-    bottom: 1rem;
+    order: 2;
+  }
+  @media (max-width: 599px) {
+    .fact {
+      padding: 0.55rem 0.7rem 0.6rem;
+    }
   }
 
   @media (min-width: 600px) {
@@ -635,7 +687,24 @@ const cutout = {
     .cut {
       margin-left: calc(96cqw - var(--iw));
     }
+    .seal {
+      top: auto;
+      bottom: 1.5rem;
+      left: var(--pad);
+      width: 6.5rem;
+    }
+    .seal img {
+      width: 44%;
+    }
+    .seal-ring {
+      display: block;
+    }
+    .facts {
+      position: static;
+      display: block;
+    }
     .fact {
+      position: absolute;
       font-size: 0.875rem;
       padding: 0.75rem 1rem 0.85rem;
     }
@@ -646,13 +715,15 @@ const cutout = {
       font-size: 1.4rem;
     }
     .fact-jobs {
+      left: var(--pad);
       top: calc(var(--top) + var(--ih) * 0.08);
     }
     .fact-aicte {
-      bottom: auto;
+      left: var(--pad);
       top: calc(var(--top) + var(--ih) * 0.35 + 0.9rem);
     }
     .fact-seats {
+      right: var(--pad);
       bottom: 12%;
     }
   }
@@ -723,6 +794,11 @@ const cutout = {
       right: 1.25rem;
       bottom: 14%;
     }
+    .seal {
+      left: 1.25rem;
+      bottom: 1.75rem;
+      width: 7rem;
+    }
   }
 
   /* One moment on arrival: the field rises, the students step up onto it, and the cards land. */
@@ -745,6 +821,17 @@ const cutout = {
     }
     .fact-aicte {
       animation-delay: 720ms;
+    }
+    .seal {
+      animation: land 500ms 820ms var(--ease) both;
+    }
+    .seal-ring {
+      animation: turn 40s linear infinite;
+    }
+    @keyframes turn {
+      to {
+        transform: rotate(1turn);
+      }
     }
     @keyframes rise {
       from {
@@ -802,7 +889,7 @@ const cutout = {
     font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.6rem);
     line-height: 1.05;
     letter-spacing: -0.02em;
-    color: #5b6380;
+    color: var(--navy);
   }
   .firm-n {
     margin: 0;
