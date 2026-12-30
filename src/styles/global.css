@@ -11,7 +11,8 @@
  */
 :root {
   /* Core palette */
-  --blueprint: #1f5ea8;
+  /* The accent, in two strengths: amber fills (buttons, the tape, bars) and its dark bronze for text and lines on paper. */
+  --blueprint: #9a5800;
   --blueprint-deep: #143f73;
   --blueprint-line: rgb(255 255 255 / 0.13);
   --concrete: #f5f5f2;
@@ -20,15 +21,15 @@
   --steel: #5d6670; /* body-secondary on concrete: 5.4:1 */
   --steel-2: #7e8892;
   /* The workshop floor (home page): dark field, and the amber of the walkway lines painted on Maruthi's workshop floors. */
-  --shop: #0c1724;
+  --shop: var(--blueprint-deep);
   --shop-2: #132234;
   --shop-line: rgb(255 255 255 / 0.16);
   --shop-text: #d5dde6;
   --shop-muted: #a3b1c0;
   --amber: #f4a51c;
   --amber-hover: #ffbb45;
-  --hivis: #a9c8ee; /* the blue lifted for dark backgrounds */
-  --hivis-hover: #c6dbf5;
+  --hivis: #f4a51c; /* the accent on dark backgrounds: amber */
+  --hivis-hover: #ffbb45;
 
   --ink: var(--graphite);
   --ink-2: #39414a;
@@ -158,7 +159,7 @@ a {
   text-decoration-thickness: 1px;
 }
 a:hover {
-  color: var(--blueprint-deep);
+  color: var(--ink);
   text-decoration-thickness: 2px;
 }
 h1,
@@ -353,26 +354,36 @@ p {
   transform: translateY(1px);
 }
 .btn--primary {
-  --_bg: var(--blueprint);
-  --_bd: var(--blueprint);
-  --_fg: #fff;
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--ink);
 }
 .btn--primary:hover {
-  --_bg: var(--blueprint-deep);
-  --_bd: var(--blueprint-deep);
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--ink);
+}
+.btn--ink {
+  --_bg: var(--ink);
+  --_bd: var(--ink);
+  --_fg: #fff;
+}
+.btn--ink:hover {
+  --_bg: #000;
+  --_bd: #000;
   --_fg: #fff;
 }
 .section--navy .btn--primary,
 .on-dark .btn--primary {
-  --_bg: #fff;
-  --_bd: #fff;
-  --_fg: var(--blueprint-deep);
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--ink);
 }
 .section--navy .btn--primary:hover,
 .on-dark .btn--primary:hover {
-  --_bg: var(--hivis-hover);
-  --_bd: var(--hivis-hover);
-  --_fg: var(--blueprint-deep);
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--ink);
 }
 /* Outlined buttons stay square: a cut corner would also cut the outline. */
 .btn--amber {
