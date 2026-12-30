@@ -87,24 +87,24 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
           <img class="hero-bg" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
           <svg class="hero-draw" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
             <g class="hd-lines">
-              <path class="hd-axis" d="M520 705L1000 678" />
+              <path class="hd-axis" d="M548 703L1000 678" />
               <path class="hd d1" pathLength="1" d="M555 700a52 56 0 1 0 104 0a52 56 0 1 0 -104 0" />
               <path class="hd d1b" pathLength="1" d="M582 700a30 34 0 1 0 60 0a30 34 0 1 0 -60 0" />
               <path class="hd d2" pathLength="1" d="M714 692a36 62 0 1 0 72 0a36 62 0 1 0 -72 0" />
               <path class="hd d2b" pathLength="1" d="M737 692a15 26 0 1 0 30 0a15 26 0 1 0 -30 0" />
               <path class="hd d3" pathLength="1" d="M738 692h24M750 680v24" />
-              <path class="hd d4" pathLength="1" d="M790 640L880 632L884 705L796 712Z" />
+              <path class="hd d4" pathLength="1" d="M800 628L872 622L876 690L804 696Z" />
               <path class="hd d5" pathLength="1" d="M840 630L912 603" />
               <path class="hd d6" pathLength="1" d="M555 652V598M785 632V598M555 612H785M555 612l14 -6v12zM785 612l-14 -6v12z" />
-              <path class="hd d7" pathLength="1" d="M806 637V556H878" />
+              <path class="hd d7" pathLength="1" d="M812 626V556H884" />
             </g>
             <g class="hd-labels">
               <text x="670" y="590" text-anchor="middle">Headstock</text>
-              <text x="812" y="548">Tool post</text>
-              <text x="1000" y="668" text-anchor="end">Spindle axis</text>
+              <text x="818" y="548">Tool post</text>
+              <text x="905" y="732" text-anchor="middle">Spindle axis</text>
             </g>
           </svg>
-          <p class="hero-tag">Centre lathe, Mechanical workshop</p>
+          <p class="hero-tag"><span>Mechanical workshop, drawing 01</span> <span>Centre lathe</span></p>
         </div>
         <script is:inline>
           (function () {
@@ -127,10 +127,6 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
             <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
           </div>
         </div>
-        <figure class="hero-inset">
-          <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" decoding="async" sizes="20rem" />
-          <figcaption>Surveying practice on campus. <a href="/facilities/">See the labs</a></figcaption>
-        </figure>
         <dl class="hero-stats">
           <div>
             <dt>Pass needed to join, no entrance exam</dt>
@@ -505,6 +501,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     object-fit: cover;
     object-position: 50% 50%;
     border-radius: 0;
+    filter: contrast(1.08) saturate(0.92);
   }
   .hero-panel::before {
     content: none;
@@ -570,9 +567,6 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     font-weight: 700;
     text-decoration-color: var(--amber);
   }
-  .hero-inset {
-    display: none;
-  }
 
   /* The signature moment: a thin engineering drawing traces the lathe in the photo, labels its parts, then settles
      into the picture. The SVG shares the photo's 1280 x 960 grid, and both are cropped from the centre, so the lines
@@ -616,31 +610,47 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     font: 700 34px/1 var(--f-sans);
     letter-spacing: 0.01em;
   }
+  /* The drawing's title block, the ruled box in the corner of every engineering drawing. */
   .hero-tag {
     position: absolute;
     z-index: 1;
-    left: var(--hero-pad);
-    bottom: 0.5rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
     margin: 0;
-    padding: 0.2rem 0.5rem;
-    border: 1px solid rgb(255 255 255 / 0.6);
-    font-size: 0.75rem;
-    font-weight: 600;
+    display: grid;
+    border: 1px solid rgb(255 255 255 / 0.85);
     color: #fff;
-    background: rgb(10 24 44 / 0.55);
+    background: rgb(10 24 44 / 0.35);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .hero-tag span {
+    display: block;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+  }
+  .hero-tag span + span {
+    border-top: 1px solid rgb(255 255 255 / 0.85);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    font-variation-settings: 'wdth' 75;
   }
   /* Phone: bring the lathe close, so the drawing reads at a small size. */
   @media (max-width: 899px) {
+    .hero-media {
+      aspect-ratio: 16 / 11;
+    }
     .hero-bg,
     .hero-draw {
-      transform: scale(1.7);
-      transform-origin: 60% 72%;
+      transform: scale(1.4);
+      transform-origin: 60% 82%;
     }
     .hd-lines path {
-      stroke-width: 3;
+      stroke-width: 3.6;
     }
     .hd-labels text {
-      font-size: 21px;
+      font-size: 26px;
     }
   }
   /* Wait for the photo before drawing over it; without the script the drawing runs straight away. */
@@ -676,6 +686,13 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     .hd-labels text:nth-child(1) { animation-delay: 2.1s; }
     .hd-labels text:nth-child(2) { animation-delay: 2.3s; }
     .hd-labels text:nth-child(3) { animation-delay: 2.5s; }
+    .hero-tag {
+      opacity: 0;
+      animation: hd-fade 0.5s ease-out 2.7s forwards;
+    }
+    .hero-panel[data-draw='wait'] .hero-tag {
+      animation-play-state: paused;
+    }
     .hd-lines {
       animation: hd-settle 1.2s ease-in-out 3.2s forwards;
     }
@@ -690,7 +707,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     to { opacity: 1; }
   }
   @keyframes hd-settle {
-    to { opacity: 0.72; }
+    to { opacity: 0.92; }
   }
   .hero-stats {
     margin: 2rem 0 0;
@@ -754,61 +771,29 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       content: none;
     }
     .hd-lines path {
-      stroke-width: 1.6;
+      stroke-width: 1.8;
     }
     .hd-labels text {
-      font-size: 11px;
+      font-size: 11.5px;
     }
     /* Bring the lathe closer and to the right of the headline: photo and drawing scale together, so they stay matched. */
     .hero-bg,
     .hero-draw {
-      transform: scale(1.25);
-      transform-origin: 23% 100%;
+      transform: scale(1.35);
+      transform-origin: 18% 96%;
     }
     .hero-stats {
       max-width: 36rem;
     }
     .hero-tag {
-      left: auto;
       right: clamp(1.25rem, 3vw, 3.5rem);
-      bottom: 1.5rem;
+      bottom: 1.75rem;
     }
     .hero-panel::before {
       content: '';
       background:
         linear-gradient(90deg, rgb(10 24 44 / 0.9) 0%, rgb(10 24 44 / 0.7) 38%, rgb(10 24 44 / 0.1) 70%),
         linear-gradient(0deg, rgb(10 24 44 / 0.55) 0%, transparent 35%);
-    }
-    .hero-inset {
-      display: block;
-      position: absolute;
-      right: clamp(1.25rem, 3vw, 3.5rem);
-      top: clamp(1.25rem, 3vw, 3.5rem);
-      width: clamp(15rem, 20vw, 19rem);
-      margin: 0;
-      padding: 0.5rem 0.5rem 0.85rem;
-      background: #fff;
-      color: var(--ink);
-      border-radius: 14px;
-      box-shadow: 0 20px 40px -12px rgb(0 0 0 / 0.5);
-    }
-    .hero-inset img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      object-position: 40% 30%;
-      border-radius: 9px;
-    }
-    .hero-inset figcaption {
-      padding: 0.6rem 0.35rem 0;
-      font-size: var(--fs-sm);
-      line-height: 1.35;
-    }
-    .hero-inset a {
-      color: var(--ink);
-      font-weight: 700;
-      text-decoration-color: var(--amber);
-      text-decoration-thickness: 2px;
     }
   }
 
