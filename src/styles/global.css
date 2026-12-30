@@ -55,7 +55,7 @@
   --c-hotel: #a64b26;
   --accent: var(--blueprint);
 
-  --lc-ink: var(--blueprint-deep);
+  --lc-ink: var(--ink);
   --lc-ink-2: var(--blueprint);
   --lc-ink-3: #0e2e55;
   --lc-gold: var(--hivis);
