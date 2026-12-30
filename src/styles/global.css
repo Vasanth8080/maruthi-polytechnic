@@ -11,7 +11,8 @@
  */
 :root {
   /* Core palette */
-  --blueprint: #1f5ea8;
+  /* The accent, in two strengths: amber fills (buttons, the tape, bars) and its dark bronze for text and lines on paper. */
+  --blueprint: #9a5800;
   --blueprint-deep: #143f73;
   --blueprint-line: rgb(255 255 255 / 0.13);
   --concrete: #f5f5f2;
@@ -19,8 +20,16 @@
   --graphite: #16191e;
   --steel: #5d6670; /* body-secondary on concrete: 5.4:1 */
   --steel-2: #7e8892;
-  --hivis: #a9c8ee; /* the blue lifted for dark backgrounds */
-  --hivis-hover: #c6dbf5;
+  /* The workshop floor (home page): dark field, and the amber of the walkway lines painted on Maruthi's workshop floors. */
+  --shop: var(--blueprint-deep);
+  --shop-2: #132234;
+  --shop-line: rgb(255 255 255 / 0.16);
+  --shop-text: #d5dde6;
+  --shop-muted: #a3b1c0;
+  --amber: #f4a51c;
+  --amber-hover: #ffbb45;
+  --hivis: #f4a51c; /* the accent on dark backgrounds: amber */
+  --hivis-hover: #ffbb45;
 
   --ink: var(--graphite);
   --ink-2: #39414a;
@@ -46,7 +55,7 @@
   --c-hotel: #a64b26;
   --accent: var(--blueprint);
 
-  --lc-ink: var(--blueprint-deep);
+  --lc-ink: var(--ink);
   --lc-ink-2: var(--blueprint);
   --lc-ink-3: #0e2e55;
   --lc-gold: var(--hivis);
@@ -145,13 +154,14 @@ img {
   height: auto;
 }
 a {
-  color: var(--blueprint);
+  color: var(--ink);
+  text-decoration-color: var(--amber);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
 }
 a:hover {
-  color: var(--blueprint-deep);
-  text-decoration-thickness: 2px;
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 h1,
 h2,
@@ -166,11 +176,19 @@ h4 {
   color: var(--graphite);
   text-wrap: balance;
 }
+/* Display headings: Archivo at its narrowest and heaviest, like stencilled lettering on a machine. */
+h1,
+h2 {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 64;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
 h1 {
-  font-size: var(--fs-3xl);
+  font-size: calc(var(--fs-3xl) * 1.15);
 }
 h2 {
-  font-size: var(--fs-2xl);
+  font-size: calc(var(--fs-2xl) * 1.2);
 }
 h3 {
   font-size: 1.3rem;
@@ -325,7 +343,8 @@ p {
   transition:
     background-color 140ms var(--ease),
     border-color 140ms var(--ease),
-    color 140ms var(--ease);
+    color 140ms var(--ease),
+    transform 160ms var(--ease);
 }
 .btn:hover {
   --_bg: var(--blueprint-deep);
@@ -334,31 +353,51 @@ p {
   text-decoration: none;
 }
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(0.97);
 }
 .btn--primary {
-  --_bg: var(--blueprint);
-  --_bd: var(--blueprint);
-  --_fg: #fff;
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--ink);
 }
 .btn--primary:hover {
-  --_bg: var(--blueprint-deep);
-  --_bd: var(--blueprint-deep);
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--ink);
+}
+.btn--ink {
+  --_bg: var(--ink);
+  --_bd: var(--ink);
+  --_fg: #fff;
+}
+.btn--ink:hover {
+  --_bg: #000;
+  --_bd: #000;
   --_fg: #fff;
 }
 .section--navy .btn--primary,
 .on-dark .btn--primary {
-  --_bg: #fff;
-  --_bd: #fff;
-  --_fg: var(--blueprint-deep);
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--ink);
 }
 .section--navy .btn--primary:hover,
 .on-dark .btn--primary:hover {
-  --_bg: var(--hivis-hover);
-  --_bd: var(--hivis-hover);
-  --_fg: var(--blueprint-deep);
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--ink);
 }
 /* Outlined buttons stay square: a cut corner would also cut the outline. */
+.btn--amber {
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--graphite);
+}
+.btn--amber:hover {
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--graphite);
+}
 .btn--secondary {
   clip-path: none;
   --_bg: transparent;
@@ -399,7 +438,11 @@ p {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.35em;
-  color: var(--blueprint);
+  text-decoration-color: var(--amber);
+  color: var(--ink);
+}
+.link-arrow:hover {
+  text-decoration-color: currentColor;
 }
 .on-dark .link-arrow,
 .section--navy .link-arrow {

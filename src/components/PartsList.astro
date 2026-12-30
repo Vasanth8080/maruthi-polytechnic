@@ -21,7 +21,7 @@ const rows = diplomaBranches.map((b) => {
 });
 ---
 
-<div class="parts" data-parts>
+<div class:list={["parts", `parts--${detail}`]} data-parts>
   <ol class="rows">
     <li class="head" aria-hidden="true">
       <span>Code</span><span>Branch</span><span>Seats</span><span>Labs</span><span>{detail === 'project' ? 'Final-year project, 2026' : 'Pick it if'}</span>
@@ -31,7 +31,7 @@ const rows = diplomaBranches.map((b) => {
         <li class="row" data-photo={r.photo.src} data-alt={r.photo.alt} data-active={i === 0 ? '' : undefined}>
           <span class="code">{r.code}</span>
           <a class="name" href={r.b.url}>{r.b.officialName.replace('Diploma in ', '')}</a>
-          <span class="num seats"><b>{r.o.intake}</b><small>+{r.o.lateral} direct second year</small></span>
+          <span class="num seats"><b>{r.o.intake}</b><small>+{r.o.lateral} join in year 2</small></span>
           <span class="num labs"><b>{r.o.labs.length}</b><small>labs</small></span>
           <span class="what">{detail === 'project' ? r.o.project.title : r.b.interest}</span>
           <img class="row-photo" src={r.photo.src} alt="" loading="lazy" decoding="async" width="640" height="480" />
@@ -172,15 +172,20 @@ const rows = diplomaBranches.map((b) => {
     .head {
       display: none;
     }
+    /* Phones: one ruled row per branch, a small lab photo at its left edge. */
     .row {
-      grid-template-columns: 3.75rem minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1fr);
       grid-template-areas:
-        'code name name'
-        'photo photo photo'
-        'seats labs labs'
-        'what what what';
-      gap: 0.5rem 0.75rem;
-      padding: 1rem 0 1.1rem;
+        'photo code code'
+        'photo name name'
+        'photo seats labs'
+        'photo what what';
+      gap: 0.3rem 0.9rem;
+      align-items: start;
+      padding: 0.9rem 0;
+    }
+    .parts--project .what {
+      display: none;
     }
     .code {
       grid-area: code;
@@ -201,8 +206,9 @@ const rows = diplomaBranches.map((b) => {
       grid-area: photo;
       display: block;
       width: 100%;
-      aspect-ratio: 2 / 1;
+      aspect-ratio: 1;
       object-fit: cover;
+      align-self: start;
     }
     .row[data-active] {
       background: none;
