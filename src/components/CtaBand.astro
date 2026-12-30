@@ -10,7 +10,7 @@ interface Props {
 const { headline, text, primary, secondary } = Astro.props;
 ---
 
-<section class="cta-band on-dark">
+<section class="cta-band">
   <div class="container inner">
     <div>
       <h2>{headline}</h2>
@@ -21,9 +21,10 @@ const { headline, text, primary, secondary } = Astro.props;
 </section>
 
 <style>
+  /* Every page closes on the same teal band as the home page. */
   .cta-band {
-    background: var(--blueprint-deep);
-    color: var(--lc-text);
+    background: var(--amber);
+    color: #fff;
     padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   }
   .inner {
@@ -35,6 +36,25 @@ const { headline, text, primary, secondary } = Astro.props;
     .inner {
       grid-template-columns: 1fr auto;
     }
+  }
+  .cta-band :global(.btn--primary),
+  .cta-band :global(.btn--primary:hover) {
+    --_bg: #fff;
+    --_bd: #fff;
+    --_fg: var(--blueprint);
+  }
+  .cta-band :global(.btn--secondary) {
+    --_bg: transparent;
+    --_bd: #fff;
+    --_fg: #fff;
+  }
+  .cta-band :global(.btn--secondary:hover) {
+    --_bg: #fff;
+    --_fg: var(--blueprint);
+  }
+  .cta-band :global(a:not(.btn)) {
+    color: #fff;
+    text-decoration-color: currentColor;
   }
   h2 {
     color: #fff;
