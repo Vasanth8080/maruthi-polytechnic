@@ -109,7 +109,7 @@ const example = learningExamples[b.slug];
           <div class="card">
             {ph && <div class="work-img"><FramedPhoto photo={ph} ratio="4 / 3" /></div>}
             <h3>{x.where}</h3>
-            <p class="meta">{x.kind} in the {x.year.toLowerCase()}, on {x.when}, for {x.duration.toLowerCase()}</p>
+            <p class="meta">{x.kind} in the {x.year.toLowerCase()}: {x.when}, {x.duration.toLowerCase()}</p>
           </div>
         );
       })}
