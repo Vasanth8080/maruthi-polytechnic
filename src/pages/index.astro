@@ -15,7 +15,8 @@ import { aicteApproval, branchOffice, firstYearLabs, totalIntake, type BranchSlu
  * The opening is a choice a 15-year-old can make in one tap. Each choice is one of the six diplomas, and swaps
  * the photo, the end of the headline and that branch's seats and labs. The swap is CSS (:has on the checked
  * radio), so it works without JavaScript; the script only warms the other photos, tells screen readers what
- * changed and carries the choice down to the WhatsApp question.
+ * changed and carries the choice down to the WhatsApp question. The words sit on white tape, like a label stuck on
+ * a workshop drawer; the same tape comes back on the last heading.
  */
 
 /** The six choices, in the order a student sees them. The first shows before any tap. */
@@ -42,9 +43,9 @@ const picks: { slug: BranchSlug; chip: string; word: string; photo: Photo; capti
     slug: 'automobile-engineering',
     chip: 'Cars and bikes',
     word: 'cars and bikes',
-    photo: polyWork.internAuto2,
-    caption: 'May 2026 internship, Automobile',
-    focus: '38% 45%',
+    photo: photos.polyAutoServicing,
+    caption: 'Working on motorcycles, Automobile workshop',
+    focus: '46% 50%',
     icon: 'M3 16v-4l2.5-5h13l2.5 5v4h-2.5M3 16h2.5M8.5 16h7M3 12h18M7 18.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5zM17 18.5a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5z',
   },
   {
@@ -106,14 +107,17 @@ const report = placementReports.find((r) => r.year === latestPlacement?.academic
 const years = [
   {
     when: 'Year 1',
-    join: 'Start here after Class 10',
+    join: [{ label: 'After Class 10', href: '/after-10th/' }],
     title: 'The same first year for every branch',
     text: `Physics, chemistry, English, drawing and workshop practice, in ${firstYearLabs.length} first-year labs.`,
     photo: photos.polyChemistryLab,
   },
   {
     when: 'Year 2',
-    join: 'Start here after Class 12 or ITI',
+    join: [
+      { label: 'After Class 12', href: '/after-12th/' },
+      { label: 'After ITI', href: '/after-iti/' },
+    ],
     title: 'Your branch, in its own labs',
     text: 'The subjects and labs of the branch you chose, and a one-day industrial visit to places such as Brakes India, Turbo Energy or Sathanoor Dam.',
     photo: polyWork.visitSystech1,
@@ -174,7 +178,7 @@ const phone = site.primaryPhone;
       <div class="facts">
         {
           heroBranches.map((b) => (
-            <div class="fact" data-b={b.slug}>
+            <div class="fact swap" data-b={b.slug}>
               <p class="fact-name">{b.name}</p>
               <p class="fact-line">{b.descriptor}</p>
               <dl class="fact-nums">
@@ -201,47 +205,63 @@ const phone = site.primaryPhone;
 
     <div class="panel">
       <h1 id="hero-h">
-        <span class="h-lead">I want to build</span>{' '}
+        <span class="h-lead"><span>I want</span> <span>to build</span></span>{' '}
         <span class="slot">
           {
             heroBranches.map((b) => (
-              <span class="word" data-b={b.slug}>
-                <span>{b.word}</span>{' '}
+              <span class="word swap" data-b={b.slug}>
+                <span class="tape">{b.word}</span>{' '}
               </span>
             ))
           }
         </span>
       </h1>
-      <fieldset class="pick">
-        <legend>Tap the one you like. Each one is a diploma here.</legend>
-        <div class="chips">
+      <div class="panel-foot">
+        <fieldset class="pick" aria-describedby="pick-hint pick-live">
+          <legend>Tap the one you like. Each one is a diploma here.</legend>
+          <div class="chips">
+            {
+              heroBranches.map((b) => (
+                <label class="chip">
+                  <input type="radio" name="build" id={b.id} value={b.slug} checked={b.first} data-name={b.official} />
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d={b.icon} />
+                  </svg>
+                  <span class="chip-word">{b.chip}</span>
+                  <span class="chip-sub">{b.short}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <ul class="pick-plain" aria-label="The six diplomas">
           {
             heroBranches.map((b) => (
-              <label class="chip">
-                <input type="radio" name="build" id={b.id} value={b.slug} checked={b.first} data-name={b.official} />
-                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                  <path d={b.icon} />
-                </svg>
-                <span class="chip-word">{b.chip}</span>
-                <span class="chip-sub">{b.short}</span>
-              </label>
+              <li>
+                <a href={b.url}>
+                  {b.chip}: {b.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        {/* On phones the photo stays clear: the picked branch's numbers sit in one line under the chips. */}
+        <div class="brief">
+          {
+            heroBranches.map((b) => (
+              <p class="brief-row swap" data-b={b.slug}>
+                <span>
+                  <b>{b.seats}</b> seats, <b>{b.labs}</b> labs
+                </span>
+                <a href={b.url}>See {b.short}</a>
+              </p>
             ))
           }
         </div>
-      </fieldset>
-      <ul class="pick-plain" aria-label="The six diplomas">
-        {
-          heroBranches.map((b) => (
-            <li>
-              <a href={b.url}>
-                {b.chip}: {b.name}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="lede">Three-year diplomas at Maruthi Polytechnic College, near Attur. Join after Class 10, or start in Year 2 after Class 12 or ITI.</p>
-      <p class="sr-only" aria-live="polite" data-live></p>
+        <p class="lede">Three-year diplomas at Maruthi Polytechnic College, near Attur. Join after Class 10, or start in Year 2 after Class 12 or ITI.</p>
+        <p class="sr-only" id="pick-hint">Each choice changes the end of the heading above and shows that diploma's seats and labs.</p>
+        <p class="sr-only" id="pick-live" aria-live="polite" data-live></p>
+      </div>
     </div>
   </section>
 
@@ -303,7 +323,14 @@ const phone = site.primaryPhone;
         {
           years.map((y) => (
             <li class:list={['year', { 'has-join': y.join }]}>
-              {y.join && <p class="join">{y.join}</p>}
+              {y.join && (
+                <p class="join">
+                  <span class="sr-only">Start here: </span>
+                  {y.join.map((j) => (
+                    <a href={j.href}>{j.label}</a>
+                  ))}
+                </p>
+              )}
               <img src={y.photo.src} alt={y.photo.alt} width="640" height="480" loading="lazy" decoding="async" />
               <p class="when">{y.when}</p>
               <h3>{y.title}</h3>
@@ -312,11 +339,6 @@ const phone = site.primaryPhone;
           ))
         }
       </ol>
-      <p class="links">
-        <a href="/after-10th/">After Class 10</a>
-        <a href="/after-12th/">After Class 12</a>
-        <a href="/after-iti/">After ITI</a>
-      </p>
     </div>
   </section>
 
@@ -377,7 +399,7 @@ const phone = site.primaryPhone;
   <section class="ask" id="ask" aria-labelledby="ask-h">
     <div class="wrap ask-grid">
       <div>
-        <h2 id="ask-h">Ask us about a seat for {aicteApproval.academicYear}</h2>
+        <h2 id="ask-h"><span class="tape">Ask us about a seat for {aicteApproval.academicYear}</span></h2>
         <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens with your question already written, so you only press send.</p>
         <p class="ask-call">
           Or call <a href={`tel:${phone.tel}`}>{phone.display}</a>
@@ -572,6 +594,7 @@ const phone = site.primaryPhone;
     position: absolute;
     top: 0.75rem;
     right: 0.75rem;
+    max-width: calc(100% - 1.5rem);
     padding: 0.3rem 0.7rem;
     background: rgb(255 255 255 / 0.94);
     color: var(--ink);
@@ -579,37 +602,23 @@ const phone = site.primaryPhone;
     font-weight: 600;
     border-radius: 999px;
   }
+
+  /* The picked branch's card. On phones it would cover the photo, so it waits for 560px; .brief stands in below that. */
   .facts {
+    display: none;
     position: absolute;
-    left: 0.75rem;
-    bottom: 0.75rem;
+    left: 1rem;
+    bottom: 1rem;
     z-index: 2;
-    display: grid;
-    width: min(23rem, calc(100% - 1.5rem));
+    width: min(23rem, calc(100% - 2rem));
   }
-  /* On phones the card is one compact row along the foot of the photo: name and link, then the two numbers. */
   .fact {
     grid-area: 1 / 1;
     align-self: end;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    column-gap: 1rem;
     background: #fff;
-    border-radius: 16px;
-    padding: 0.6rem 0.9rem;
+    border-radius: 18px;
+    padding: 0.85rem 1.1rem 0.95rem;
     box-shadow: 0 12px 32px -14px rgb(27 25 90 / 0.55);
-  }
-  .fact-name,
-  .fact-go {
-    grid-column: 1;
-  }
-  .fact-nums {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
-  .fact-go a:last-child {
-    display: none;
   }
   .fact-name {
     margin: 0;
@@ -620,7 +629,6 @@ const phone = site.primaryPhone;
     color: var(--coat);
   }
   .fact-line {
-    display: none;
     margin: 0.2rem 0 0;
     color: var(--ink-2);
     font-size: var(--fs-sm);
@@ -628,8 +636,8 @@ const phone = site.primaryPhone;
   }
   .fact-nums {
     display: flex;
-    gap: 1rem;
-    margin: 0;
+    gap: 1.5rem;
+    margin: 0.45rem 0 0.55rem;
   }
   .fact-nums div {
     display: flex;
@@ -638,8 +646,8 @@ const phone = site.primaryPhone;
   .fact-nums dd {
     margin: 0;
     font-weight: 850;
-    font-variation-settings: 'wdth' 116;
-    font-size: 1.5rem;
+    font-variation-settings: var(--wide);
+    font-size: 1.8rem;
     line-height: 1;
     color: var(--coat);
   }
@@ -658,9 +666,6 @@ const phone = site.primaryPhone;
     color: var(--wa);
     text-decoration-color: rgb(15 122 62 / 0.4);
   }
-  .fact-name {
-    font-size: 1rem;
-  }
 
   .panel {
     padding: 1.5rem var(--pad) 2.1rem;
@@ -669,8 +674,8 @@ const phone = site.primaryPhone;
     margin: 0 0 1.35rem;
     font-weight: 850;
     font-variation-settings: var(--wide);
-    font-size: min(8.8vw, 3.75rem);
-    line-height: 1;
+    font-size: clamp(2.25rem, 10vw, 4.6rem);
+    line-height: 0.95;
     letter-spacing: -0.035em;
     color: var(--coat);
     text-wrap: initial;
@@ -678,20 +683,25 @@ const phone = site.primaryPhone;
   .h-lead {
     display: block;
   }
-  /* Every word sits in the same cell, so the tallest sets the height and nothing below moves on a tap. */
+  /*
+   * Every phrase sits in the same cell, so the tallest sets the height and nothing below moves on a tap. The cell
+   * leans left by the tape's own padding, so the letters line up with "I want" and a phrase that wraps gets a
+   * second strip of tape, with a gap between the strips.
+   */
   .slot {
     display: grid;
-    margin-top: 0.1em;
+    margin: 0.12em 0 0 -0.16em;
+    line-height: 1.16;
   }
   .word {
     grid-area: 1 / 1;
     align-self: start;
   }
-  .word > span {
+  .tape {
     background: #fff;
-    padding: 0 0.16em 0.05em;
-    margin-left: -0.06em;
-    border-radius: 0.14em;
+    color: var(--coat);
+    padding: 0 0.16em;
+    border-radius: 0.1em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
@@ -699,7 +709,7 @@ const phone = site.primaryPhone;
   .pick {
     border: 0;
     padding: 0;
-    margin: 0 0 1.25rem;
+    margin: 0 0 1rem;
     min-width: 0;
   }
   .pick legend {
@@ -714,19 +724,20 @@ const phone = site.primaryPhone;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
   }
+  /* One line each, so every chip is the same height. Archivo's narrower cut keeps "Cars and bikes" whole. */
   .chip {
     position: relative;
     display: grid;
-    grid-template-columns: 1.55rem minmax(0, 1fr);
-    column-gap: 0.6rem;
+    grid-template-columns: 1.3rem minmax(0, 1fr);
+    column-gap: 0.5rem;
     align-items: center;
     min-height: 58px;
-    padding: 0.5rem 0.75rem;
+    padding: 0.5rem 0.6rem;
     background: #fff;
     color: var(--coat);
     border-radius: 14px;
     cursor: pointer;
-    box-shadow: inset 0 0 0 1.5px rgb(43 40 132 / 0.55);
+    box-shadow: inset 0 0 0 2px var(--coat);
     transition:
       background-color 180ms var(--ease),
       color 180ms var(--ease),
@@ -744,19 +755,24 @@ const phone = site.primaryPhone;
   }
   .chip svg {
     grid-row: span 2;
-    width: 1.55rem;
-    height: 1.55rem;
+    width: 1.3rem;
+    height: 1.3rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.9;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
+  .chip-word,
+  .chip-sub {
+    white-space: nowrap;
+    overflow: hidden;
+  }
   .chip-word {
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 0.9375rem;
     line-height: 1.15;
-    font-variation-settings: 'wdth' 104;
+    font-variation-settings: 'wdth' 92;
   }
   .chip-sub {
     font-size: var(--fs-xs);
@@ -764,12 +780,11 @@ const phone = site.primaryPhone;
     color: var(--ink-2);
   }
   .chip:hover {
-    box-shadow: inset 0 0 0 2px var(--coat);
+    background: var(--sky);
   }
   .chip:has(input:checked) {
     background: var(--coat);
     color: #fff;
-    box-shadow: none;
   }
   .chip:has(input:checked) .chip-sub {
     color: #dcdfff;
@@ -784,6 +799,14 @@ const phone = site.primaryPhone;
   .chip:active {
     transform: scale(0.97);
   }
+  @media (max-width: 359px) {
+    .chip {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .chip svg {
+      display: none;
+    }
+  }
 
   /* Without :has the picker can't swap anything, so the six diplomas show as plain links instead. */
   .pick-plain {
@@ -795,6 +818,41 @@ const phone = site.primaryPhone;
     color: var(--coat);
     font-weight: 700;
   }
+
+  /* Phones: the picked branch in one line under the chips. */
+  .brief {
+    display: grid;
+    margin: 0 0 1.25rem;
+  }
+  .brief-row {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    min-height: 48px;
+    background: #fff;
+    border-radius: 12px;
+    white-space: nowrap;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .brief-row b {
+    font-weight: 850;
+    font-variation-settings: var(--wide);
+    font-size: 1.05rem;
+    color: var(--coat);
+  }
+  .brief-row a {
+    font-weight: 700;
+    color: var(--coat);
+    text-decoration-color: var(--sun-deep);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 5px;
+    padding-block: 0.4rem;
+  }
   .lede {
     margin: 0;
     max-width: 40ch;
@@ -802,28 +860,33 @@ const phone = site.primaryPhone;
   }
 
   /*
-   * Which choice shows. Before any tap, and where :has is missing, the first one (Civil) does.
-   * --vis-wait lets a hidden word or fact fade out before it leaves the accessibility tree.
+   * Which choice shows. Before any tap, and where :has is missing, the first one (Civil) does. Hidden ones use
+   * visibility, so only the shown phrase is read as part of the heading. --vis-wait lets a card fade out before it
+   * leaves the accessibility tree; --wipe is how long a phrase takes to come in (going out is instant).
    */
-  .word,
-  .fact {
+  .swap {
     visibility: hidden;
     opacity: 0;
-    transform: translateY(0.3em);
     --vis-wait: 260ms;
+    --wipe: 0ms;
+    --lift: 0.3em;
+    --clip: inset(-0.3em calc(100% + 0.3em) -0.3em -0.3em);
   }
   .shot[data-b='civil-engineering'] {
     display: block;
     opacity: 1;
   }
-  :is(.word, .fact)[data-b='civil-engineering'] {
+  .swap[data-b='civil-engineering'] {
     visibility: visible;
     opacity: 1;
-    transform: none;
     --vis-wait: 0s;
+    --wipe: 420ms;
+    --lift: 0;
+    --clip: inset(-0.3em);
   }
   @supports not selector(:has(*)) {
-    .pick {
+    .pick,
+    .brief {
       display: none;
     }
     .pick-plain {
@@ -835,21 +898,25 @@ const phone = site.primaryPhone;
       display: none;
       opacity: 0;
     }
-    .hero:not(:has(#pick-civil-engineering:checked)) :is(.word, .fact)[data-b='civil-engineering'] {
+    .hero:not(:has(#pick-civil-engineering:checked)) .swap[data-b='civil-engineering'] {
       visibility: hidden;
       opacity: 0;
-      transform: translateY(0.3em);
       --vis-wait: 260ms;
+      --wipe: 0ms;
+      --lift: 0.3em;
+      --clip: inset(-0.3em calc(100% + 0.3em) -0.3em -0.3em);
     }
-    .hero:has(#pick-mechanical-engineering:checked) :is(.word, .fact)[data-b='mechanical-engineering'],
-    .hero:has(#pick-automobile-engineering:checked) :is(.word, .fact)[data-b='automobile-engineering'],
-    .hero:has(#pick-electrical-electronics-engineering:checked) :is(.word, .fact)[data-b='electrical-electronics-engineering'],
-    .hero:has(#pick-electronics-communication-engineering:checked) :is(.word, .fact)[data-b='electronics-communication-engineering'],
-    .hero:has(#pick-computer-engineering:checked) :is(.word, .fact)[data-b='computer-engineering'] {
+    .hero:has(#pick-mechanical-engineering:checked) .swap[data-b='mechanical-engineering'],
+    .hero:has(#pick-automobile-engineering:checked) .swap[data-b='automobile-engineering'],
+    .hero:has(#pick-electrical-electronics-engineering:checked) .swap[data-b='electrical-electronics-engineering'],
+    .hero:has(#pick-electronics-communication-engineering:checked) .swap[data-b='electronics-communication-engineering'],
+    .hero:has(#pick-computer-engineering:checked) .swap[data-b='computer-engineering'] {
       visibility: visible;
       opacity: 1;
-      transform: none;
       --vis-wait: 0s;
+      --wipe: 420ms;
+      --lift: 0;
+      --clip: inset(-0.3em);
     }
     .hero:has(#pick-mechanical-engineering:checked) .shot[data-b='mechanical-engineering'],
     .hero:has(#pick-automobile-engineering:checked) .shot[data-b='automobile-engineering'],
@@ -861,15 +928,24 @@ const phone = site.primaryPhone;
     }
   }
 
-  /* The one moving moment: a tap brings in the new photo, word and facts together. */
+  /*
+   * The one moving moment. A tap wipes the new phrase in from the left, tape and letters together, as if the label
+   * were being pressed down; a beat later the new photo settles into place. Reduced motion swaps at once.
+   */
   @media (prefers-reduced-motion: no-preference) {
+    .word {
+      clip-path: var(--clip);
+      transition:
+        clip-path var(--wipe) cubic-bezier(0.65, 0, 0.35, 1),
+        visibility 0s;
+    }
     .shot {
       transition:
-        opacity 450ms var(--ease),
-        display 450ms allow-discrete;
+        opacity 320ms var(--ease),
+        display 320ms allow-discrete;
     }
     .shot img {
-      transition: transform 1100ms var(--ease);
+      transition: transform 900ms var(--ease) 140ms;
     }
     @starting-style {
       .shot {
@@ -879,8 +955,9 @@ const phone = site.primaryPhone;
         transform: scale(1.07);
       }
     }
-    .word,
-    .fact {
+    .fact,
+    .brief-row {
+      transform: translateY(var(--lift));
       transition:
         opacity 260ms var(--ease),
         transform 420ms var(--ease),
@@ -892,32 +969,17 @@ const phone = site.primaryPhone;
     .chips {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .fact-line {
-      display: block;
+    .facts {
+      display: grid;
     }
-    .fact {
-      display: block;
-      padding: 0.85rem 1.1rem 0.95rem;
-      border-radius: 18px;
-    }
-    .fact-name {
-      font-size: 1.1rem;
-    }
-    .fact-nums {
-      gap: 1.5rem;
-      margin: 0.45rem 0 0.55rem;
-    }
-    .fact-nums dd {
-      font-size: 1.8rem;
-    }
-    .fact-go a:last-child {
-      display: inline;
+    .brief {
+      display: none;
     }
   }
 
   @media (min-width: 1024px) {
     .hero {
-      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       min-height: min(calc(100svh - var(--header-h) - 3.4rem), 880px);
     }
     .shots {
@@ -928,29 +990,43 @@ const phone = site.primaryPhone;
       height: 100%;
       border-radius: 0 0 0 40px;
     }
+    /* Headline at the top, the chips at the foot, level with the bottom of the photo: no loose yellow. */
     .panel {
       grid-column: 1;
       grid-row: 1;
-      z-index: 3;
-      align-self: center;
-      padding: 3rem clamp(2rem, 3.5vw, 4rem) 3.5rem max(var(--pad), calc((100vw - 84rem) / 2 + var(--pad)));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(2.25rem, 5svh, 3.5rem) clamp(2rem, 3.5vw, 4rem) clamp(2.25rem, 5svh, 3.5rem) max(var(--pad), calc((100vw - 84rem) / 2 + var(--pad)));
     }
+    /*
+     * Sized so the longest word ("machines", on its tape) always fits the panel: every phrase stays inside the
+     * yellow on one or two strips.
+     */
     h1 {
-      font-size: clamp(2.6rem, 4.1vw, 4.75rem);
+      margin: 0;
+      font-size: clamp(3.4rem, 6.4vw, 5.85rem);
     }
-    /* The word on its white tape may run past the panel and onto the photo, like a label stuck across the edge. */
-    .slot {
-      width: max-content;
-      max-width: calc(100% + 14vw);
+    .h-lead > span {
+      display: block;
+    }
+    .chips {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .facts {
       left: 1.5rem;
       bottom: 1.5rem;
     }
     .shot figcaption {
-      top: auto;
-      bottom: 1.5rem;
+      top: 1.5rem;
       right: 1.5rem;
+      max-width: calc(100% - 3rem);
+    }
+  }
+  @media (min-width: 1180px) {
+    .chips {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -1120,16 +1196,33 @@ const phone = site.primaryPhone;
   .year > :not(img, .join) {
     grid-column: 2;
   }
+  /* The ways in are the yellow tags on their year, and each tag opens that route's page. */
   .join {
     grid-column: 1 / -1;
     justify-self: start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
     margin: 0 0 0.75rem;
-    padding: 0.3rem 0.8rem;
+  }
+  .join a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.25rem 0.75rem;
     background: var(--sun);
     color: var(--coat);
     font-weight: 700;
     font-size: var(--fs-sm);
     border-radius: 999px;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    transition: background-color 160ms var(--ease);
+  }
+  .join a:hover {
+    background: var(--sun-deep);
   }
   .when {
     margin: 0;
@@ -1171,15 +1264,25 @@ const phone = site.primaryPhone;
       position: absolute;
       bottom: calc(100% + 0.8rem);
       left: 0.75rem;
+      flex-wrap: nowrap;
+      gap: 0.35rem;
       margin: 0;
     }
-    .join::after {
+    .join a {
+      padding-inline: 0.6rem;
+      white-space: nowrap;
+    }
+    .join a::after {
       content: '';
       position: absolute;
-      left: 1.25rem;
+      left: 1.1rem;
       top: 100%;
       border: 7px solid transparent;
       border-top-color: var(--sun);
+      transition: border-color 160ms var(--ease);
+    }
+    .join a:hover::after {
+      border-top-color: var(--sun-deep);
     }
   }
 
@@ -1227,17 +1330,25 @@ const phone = site.primaryPhone;
   @media (min-width: 1024px) {
     .campus-grid {
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: 2rem 4rem;
-      align-items: start;
+      grid-template-rows: auto auto;
+      gap: 2.5rem 4rem;
     }
+    /* The aerial photo runs the full height of the text and the walking photo, so neither column ends early. */
     .campus-big {
       grid-row: 1 / span 2;
+      position: relative;
+      min-height: 32rem;
     }
     .campus-big img {
-      aspect-ratio: 4 / 3.3;
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
+      object-position: 46% 70%;
     }
     .campus-small {
-      max-width: 25rem;
+      grid-column: 2;
+      align-self: end;
     }
   }
 
@@ -1290,8 +1401,10 @@ const phone = site.primaryPhone;
     display: grid;
     gap: 2rem;
   }
+  /* The opening's white tape comes back on the last heading. */
   .ask h2 {
-    margin: 0 0 1rem;
+    margin: 0 0 1.25rem -0.16em;
+    line-height: 1.16;
   }
   .ask-lede {
     font-size: var(--fs-lg);
@@ -1350,7 +1463,7 @@ const phone = site.primaryPhone;
     place-items: center;
     min-height: 50px;
     border-radius: 12px;
-    box-shadow: inset 0 0 0 1.5px rgb(43 40 132 / 0.55);
+    box-shadow: inset 0 0 0 2px var(--coat);
     font-weight: 700;
     color: var(--coat);
     cursor: pointer;
