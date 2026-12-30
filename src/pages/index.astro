@@ -87,19 +87,21 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
           <img class="hero-bg" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
           <svg class="hero-draw" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
             <g class="hd-lines">
-              <path class="hd-axis" d="M540 704L1075 674" />
+              <path class="hd-axis" d="M520 705L1000 678" />
               <path class="hd d1" pathLength="1" d="M555 700a52 56 0 1 0 104 0a52 56 0 1 0 -104 0" />
+              <path class="hd d1b" pathLength="1" d="M582 700a30 34 0 1 0 60 0a30 34 0 1 0 -60 0" />
               <path class="hd d2" pathLength="1" d="M714 692a36 62 0 1 0 72 0a36 62 0 1 0 -72 0" />
+              <path class="hd d2b" pathLength="1" d="M737 692a15 26 0 1 0 30 0a15 26 0 1 0 -30 0" />
               <path class="hd d3" pathLength="1" d="M738 692h24M750 680v24" />
               <path class="hd d4" pathLength="1" d="M790 640L880 632L884 705L796 712Z" />
               <path class="hd d5" pathLength="1" d="M840 630L912 603" />
               <path class="hd d6" pathLength="1" d="M555 652V598M785 632V598M555 612H785M555 612l14 -6v12zM785 612l-14 -6v12z" />
-              <path class="hd d7" pathLength="1" d="M884 640L948 576H1040" />
+              <path class="hd d7" pathLength="1" d="M806 637V556H878" />
             </g>
             <g class="hd-labels">
               <text x="670" y="590" text-anchor="middle">Headstock</text>
-              <text x="954" y="566">Tool post</text>
-              <text x="1068" y="662" text-anchor="end">Spindle axis</text>
+              <text x="812" y="548">Tool post</text>
+              <text x="1000" y="668" text-anchor="end">Spindle axis</text>
             </g>
           </svg>
           <p class="hero-tag">Centre lathe, Mechanical workshop</p>
@@ -621,6 +623,8 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       animation: hd-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
     }
     .hd.d1 { animation-delay: 0.35s; }
+    .hd.d1b { animation-delay: 0.55s; animation-duration: 0.6s; }
+    .hd.d2b { animation-delay: 0.85s; animation-duration: 0.6s; }
     .hd.d2 { animation-delay: 0.6s; }
     .hd.d3 { animation-delay: 1s; animation-duration: 0.4s; }
     .hd.d4 { animation-delay: 1.05s; }
@@ -721,7 +725,16 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       stroke-width: 1.6;
     }
     .hd-labels text {
-      font-size: 12.5px;
+      font-size: 11px;
+    }
+    /* Bring the lathe closer and to the right of the headline: photo and drawing scale together, so they stay matched. */
+    .hero-bg,
+    .hero-draw {
+      transform: scale(1.25);
+      transform-origin: 23% 100%;
+    }
+    .hero-stats {
+      max-width: 33rem;
     }
     .hero-tag {
       left: auto;
