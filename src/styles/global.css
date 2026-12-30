@@ -12,32 +12,33 @@
 :root {
   /* Core palette */
   /* The accent, in two strengths: amber fills (buttons, the tape, bars) and its dark bronze for text and lines on paper. */
-  --blueprint: #9a5800;
-  --blueprint-deep: #143f73;
+  --blueprint: #0a5f66; /* teal for text and lines on paper: 6.9:1 */
+  --blueprint-deep: #0e3b43; /* the one deep band */
   --blueprint-line: rgb(255 255 255 / 0.13);
-  --concrete: #f5f5f2;
-  --concrete-2: #eaebe6;
-  --graphite: #16191e;
-  --steel: #5d6670; /* body-secondary on concrete: 5.4:1 */
+  --concrete: #f7f8f6;
+  --concrete-2: #ecf1ef;
+  --graphite: #13212b;
+  --steel: #5b6872; /* body-secondary on concrete: 5.4:1 */
   --steel-2: #7e8892;
   /* The workshop floor (home page): dark field, and the amber of the walkway lines painted on Maruthi's workshop floors. */
   --shop: var(--blueprint-deep);
   --shop-2: #132234;
   --shop-line: rgb(255 255 255 / 0.16);
-  --shop-text: #d5dde6;
-  --shop-muted: #a3b1c0;
-  --amber: #f4a51c;
-  --amber-hover: #ffbb45;
-  --hivis: #f4a51c; /* the accent on dark backgrounds: amber */
-  --hivis-hover: #ffbb45;
+  --shop-text: #d6e6e4;
+  --shop-muted: #a9c3c0;
+  --amber: #0b6e75; /* the one accent: teal (white text 6.0:1). Name kept so older components follow. */
+  --amber-hover: #095a60;
+  --hivis: #9fe0da; /* the accent on the deep band: pale teal, 8.2:1 */
+  --hivis-hover: #c4efea;
 
   --ink: var(--graphite);
-  --ink-2: #39414a;
+  --ink-2: #3a4852;
   --ink-3: var(--steel);
   --paper: var(--concrete);
   --paper-2: var(--concrete-2);
   --surface: #ffffff;
-  --line: #d6d9d3;
+  --tint: #ddf0ee;
+  --line: #d3dcd9;
   --line-2: #9aa1a3;
   --line-input: #6b747c;
   --focus: var(--blueprint);
@@ -68,7 +69,7 @@
   --brand-green: #2fa866;
   --brand-green-ink: var(--blueprint);
   --brand-green-on-dark: var(--hivis);
-  --brand-green-tint: #dbe6f3;
+  --brand-green-tint: #ddf0ee;
   --c-poly-on-dark: #a9c8ee;
 
   --pending-bg: #fff4c2;
@@ -179,16 +180,16 @@ h4 {
 /* Display headings: Archivo at its narrowest and heaviest, like stencilled lettering on a machine. */
 h1,
 h2 {
-  font-weight: 800;
-  font-variation-settings: 'wdth' 64;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
+  font-weight: 750;
+  font-variation-settings: 'wdth' 108;
+  line-height: 1;
+  letter-spacing: -0.025em;
 }
 h1 {
-  font-size: calc(var(--fs-3xl) * 1.15);
+  font-size: var(--fs-3xl);
 }
 h2 {
-  font-size: calc(var(--fs-2xl) * 1.2);
+  font-size: var(--fs-2xl);
 }
 h3 {
   font-size: 1.3rem;
@@ -339,7 +340,7 @@ p {
   font-variation-settings: 'wdth' 90;
   text-decoration: none;
   cursor: pointer;
-  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
+  border-radius: 6px;
   transition:
     background-color 140ms var(--ease),
     border-color 140ms var(--ease),
@@ -358,12 +359,12 @@ p {
 .btn--primary {
   --_bg: var(--amber);
   --_bd: var(--amber);
-  --_fg: var(--ink);
+  --_fg: #fff;
 }
 .btn--primary:hover {
   --_bg: var(--amber-hover);
   --_bd: var(--amber-hover);
-  --_fg: var(--ink);
+  --_fg: #fff;
 }
 .btn--ink {
   --_bg: var(--ink);
@@ -377,26 +378,26 @@ p {
 }
 .section--navy .btn--primary,
 .on-dark .btn--primary {
-  --_bg: var(--amber);
-  --_bd: var(--amber);
-  --_fg: var(--ink);
+  --_bg: var(--hivis);
+  --_bd: var(--hivis);
+  --_fg: var(--blueprint-deep);
 }
 .section--navy .btn--primary:hover,
 .on-dark .btn--primary:hover {
-  --_bg: var(--amber-hover);
-  --_bd: var(--amber-hover);
-  --_fg: var(--ink);
+  --_bg: var(--hivis-hover);
+  --_bd: var(--hivis-hover);
+  --_fg: var(--blueprint-deep);
 }
 /* Outlined buttons stay square: a cut corner would also cut the outline. */
 .btn--amber {
   --_bg: var(--amber);
   --_bd: var(--amber);
-  --_fg: var(--graphite);
+  --_fg: #fff;
 }
 .btn--amber:hover {
   --_bg: var(--amber-hover);
   --_bd: var(--amber-hover);
-  --_fg: var(--graphite);
+  --_fg: #fff;
 }
 .btn--secondary {
   clip-path: none;

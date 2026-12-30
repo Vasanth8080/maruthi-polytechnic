@@ -21,10 +21,10 @@ const { headline, text, primary, secondary } = Astro.props;
 </section>
 
 <style>
-  /* Every page closes on the same amber band as the home page. */
+  /* Every page closes on the same teal band as the home page. */
   .cta-band {
     background: var(--amber);
-    color: var(--ink);
+    color: #fff;
     padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
   }
   .inner {
@@ -37,26 +37,27 @@ const { headline, text, primary, secondary } = Astro.props;
       grid-template-columns: 1fr auto;
     }
   }
-  .cta-band :global(.btn--primary) {
-    --_bg: var(--ink);
-    --_bd: var(--ink);
-    --_fg: #fff;
+  .cta-band :global(.btn--primary),
+  .cta-band :global(.btn--primary:hover) {
+    --_bg: #fff;
+    --_bd: #fff;
+    --_fg: var(--blueprint);
   }
   .cta-band :global(.btn--secondary) {
     --_bg: transparent;
-    --_bd: var(--ink);
-    --_fg: var(--ink);
-  }
-  .cta-band :global(.btn--secondary:hover) {
-    --_bg: var(--ink);
+    --_bd: #fff;
     --_fg: #fff;
   }
+  .cta-band :global(.btn--secondary:hover) {
+    --_bg: #fff;
+    --_fg: var(--blueprint);
+  }
   .cta-band :global(a:not(.btn)) {
-    color: var(--ink);
+    color: #fff;
     text-decoration-color: currentColor;
   }
   h2 {
-    color: var(--ink);
+    color: #fff;
     font-size: var(--fs-2xl);
     max-width: 18ch;
     margin-bottom: 0.6rem;
