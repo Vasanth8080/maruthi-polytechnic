@@ -31,6 +31,20 @@
   --hivis: #f4a51c; /* the accent on dark backgrounds: amber */
   --hivis-hover: #ffbb45;
 
+  /*
+   * Colour guide (docs/colour-guide.md). One flood colour, one partner, neutrals.
+   * The home page uses these now; other pages still read the older tokens above and below.
+   */
+  --crest: #183f96; /* Crest blue: flood bands, links and buttons on light grounds. White on it 9.6:1 */
+  --crest-hover: #13347d;
+  --crest-sky: #d6e0f5; /* Crest sky: photo frames only. Crest blue on it 7.2:1 */
+  --gold: #f4a51c; /* Wheat gold: primary buttons, the AICTE card, seat badges, dots. Night on it 8.4:1 */
+  --gold-hover: #ffbb45;
+  --night: #0e1a33; /* Night: headings and text on paper, white, sky and gold. 15.8:1 on paper */
+  --slate: #39414a; /* Slate: body text on paper and white. 9.5:1 on paper */
+  --on-crest: #ffffff;
+  --on-crest-2: #dbe3f4; /* Soft white: sublines on crest blue. 7.4:1 */
+
   --ink: var(--graphite);
   --ink-2: #39414a;
   --ink-3: var(--steel);
