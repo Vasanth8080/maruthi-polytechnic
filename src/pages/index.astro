@@ -253,8 +253,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.25rem);
     align-items: stretch;
     border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--ink);
-    padding-block: 1rem;
+    padding-block: 1rem 0;
   }
   .row-head h2 {
     margin: 0;
@@ -270,15 +269,19 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     .row-head {
       grid-template-columns: 1fr 1fr;
       padding-block: 0;
+      border-bottom: 1px solid var(--ink);
     }
     .row-head > * {
       padding-block: 1.1rem;
+    }
+    .row-head > :first-child {
+      max-width: none;
       align-self: stretch;
+      padding-right: 1.5rem;
+      border-right: 1px solid var(--ink);
     }
     .row-head > :last-child {
-      display: flex;
-      align-items: flex-end;
-      border-left: 1px solid var(--ink);
+      align-self: end;
       padding-left: 1.5rem;
     }
   }
@@ -525,13 +528,13 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   }
   .hero-media img {
     width: 100%;
-    height: clamp(26rem, 72vh, 46rem);
+    height: clamp(22rem, 58vh, 40rem);
     object-fit: cover;
     object-position: 60% 40%;
   }
   .sheet {
     position: relative;
-    margin-top: clamp(-20rem, -14vw, -6rem);
+    margin-top: clamp(-16rem, -12vw, -6rem);
     max-width: 52rem;
     padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(1.25rem, 1rem + 2vw, 2.75rem) 0;
     background: var(--paper);
