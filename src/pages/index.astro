@@ -92,7 +92,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
         </div>
       </div>
       <figure class="hero-photo">
-        <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" fetchpriority="high" decoding="async" sizes="(min-width: 760px) 50vw, 100vw" />
+        <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" fetchpriority="high" decoding="async" sizes="(min-width: 1000px) 50vw, 100vw" />
         <figcaption class="route-card">
           <span class="rc-title">Your route here</span>
           <ol class="rc-line">
@@ -517,6 +517,7 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     padding: 0;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 0.5rem;
     position: relative;
   }
   .rc-line::before {
@@ -586,7 +587,6 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     font-variation-settings: 'wdth' 104;
     font-variant-numeric: tabular-nums;
     color: var(--ink);
-    white-space: nowrap;
   }
   .trust {
     display: flex;
@@ -608,7 +608,12 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     border-radius: 50%;
     background: var(--amber);
   }
-  @media (min-width: 760px) {
+  @media (min-width: 600px) and (max-width: 999px) {
+    .hero-photo img {
+      aspect-ratio: 16 / 9;
+    }
+  }
+  @media (min-width: 1000px) {
     .hero-grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-areas:
