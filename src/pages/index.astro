@@ -83,7 +83,27 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-wrap">
       <div class="hero-panel">
-        <img class="hero-bg" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
+        <div class="hero-media">
+          <img class="hero-bg" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
+          <svg class="hero-draw" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <g class="hd-lines">
+              <path class="hd-axis" d="M540 704L1075 674" />
+              <path class="hd d1" pathLength="1" d="M555 700a52 56 0 1 0 104 0a52 56 0 1 0 -104 0" />
+              <path class="hd d2" pathLength="1" d="M714 692a36 62 0 1 0 72 0a36 62 0 1 0 -72 0" />
+              <path class="hd d3" pathLength="1" d="M738 692h24M750 680v24" />
+              <path class="hd d4" pathLength="1" d="M790 640L880 632L884 705L796 712Z" />
+              <path class="hd d5" pathLength="1" d="M840 630L912 603" />
+              <path class="hd d6" pathLength="1" d="M555 652V598M785 632V598M555 612H785M555 612l14 -6v12zM785 612l-14 -6v12z" />
+              <path class="hd d7" pathLength="1" d="M884 640L948 576H1040" />
+            </g>
+            <g class="hd-labels">
+              <text x="670" y="590" text-anchor="middle">Headstock</text>
+              <text x="954" y="566">Tool post</text>
+              <text x="1068" y="662" text-anchor="end">Spindle axis</text>
+            </g>
+          </svg>
+          <p class="hero-tag">Centre lathe, Mechanical workshop</p>
+        </div>
         <div class="hero-copy">
           <p class="where">Maruthi Polytechnic College, near Attur, since 1996</p>
           <h1 id="hero-h"><span>Learn engineering</span> <span class="tape">by building it.</span></h1>
@@ -459,8 +479,8 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     color: #fff;
     display: grid;
     align-content: end;
-    min-height: min(46rem, calc(100svh - 7rem));
-    padding: clamp(1.25rem, 1rem + 2.5vw, 3.5rem);
+    --hero-pad: clamp(1.25rem, 1rem + 2.5vw, 3.5rem);
+    padding: var(--hero-pad);
   }
   .hero-bg {
     position: absolute;
@@ -469,16 +489,14 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 70% 30%;
+    object-position: 50% 50%;
     border-radius: 0;
   }
   .hero-panel::before {
-    content: '';
+    content: none;
     position: absolute;
     inset: 0;
     z-index: -1;
-    background:
-      linear-gradient(180deg, rgb(10 24 44 / 0.05) 0%, rgb(10 24 44 / 0.4) 40%, rgb(10 24 44 / 0.88) 100%);
   }
   .hero-panel::after {
     content: '';
@@ -541,6 +559,103 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   .hero-inset {
     display: none;
   }
+
+  /* The signature moment: a thin engineering drawing traces the lathe in the photo, labels its parts, then settles
+     into the picture. The SVG shares the photo's 1280 x 960 grid, and both are cropped from the centre, so the lines
+     sit on the real machine at every size. */
+  .hero-media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    margin: calc(-1 * var(--hero-pad)) calc(-1 * var(--hero-pad)) 1.5rem;
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 22%;
+    background: linear-gradient(180deg, transparent, var(--blueprint-deep));
+    pointer-events: none;
+  }
+  .hero-draw {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 0 2px rgb(5 14 28 / 0.75));
+  }
+  .hd-lines path {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .hd-lines .hd-axis {
+    stroke: var(--amber);
+    stroke-dasharray: 26 9 4 9;
+  }
+  .hd-labels text {
+    fill: #fff;
+    font: 700 34px/1 var(--f-sans);
+    letter-spacing: 0.01em;
+  }
+  .hero-tag {
+    position: absolute;
+    z-index: 1;
+    left: var(--hero-pad);
+    bottom: 0.5rem;
+    margin: 0;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.6);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgb(10 24 44 / 0.55);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hd-lines .hd {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: hd-draw 0.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+    }
+    .hd.d1 { animation-delay: 0.35s; }
+    .hd.d2 { animation-delay: 0.6s; }
+    .hd.d3 { animation-delay: 1s; animation-duration: 0.4s; }
+    .hd.d4 { animation-delay: 1.05s; }
+    .hd.d5 { animation-delay: 1.4s; animation-duration: 0.5s; }
+    .hd.d6 { animation-delay: 1.5s; }
+    .hd.d7 { animation-delay: 1.8s; animation-duration: 0.6s; }
+    .hd-axis {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: hd-axis 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+    }
+    .hd-labels text {
+      opacity: 0;
+      animation: hd-fade 0.5s ease-out forwards;
+    }
+    .hd-labels text:nth-child(1) { animation-delay: 2.1s; }
+    .hd-labels text:nth-child(2) { animation-delay: 2.3s; }
+    .hd-labels text:nth-child(3) { animation-delay: 2.5s; }
+    .hd-lines {
+      animation: hd-settle 1.2s ease-in-out 3.2s forwards;
+    }
+  }
+  @keyframes hd-draw {
+    to { stroke-dashoffset: 0; }
+  }
+  @keyframes hd-axis {
+    to { transform: scaleX(1); }
+  }
+  @keyframes hd-fade {
+    to { opacity: 1; }
+  }
+  @keyframes hd-settle {
+    to { opacity: 0.72; }
+  }
   .hero-stats {
     margin: 2rem 0 0;
     padding-top: 1.25rem;
@@ -590,21 +705,40 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
   }
   @media (min-width: 900px) {
     .hero-panel {
+      align-content: end;
       min-height: min(48rem, calc(100svh - 6rem));
     }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      aspect-ratio: auto;
+    }
+    .hero-media::after {
+      content: none;
+    }
+    .hd-lines path {
+      stroke-width: 1.6;
+    }
+    .hd-labels text {
+      font-size: 12.5px;
+    }
+    .hero-tag {
+      left: auto;
+      right: clamp(1.25rem, 3vw, 3.5rem);
+      bottom: 1.5rem;
+    }
     .hero-panel::before {
+      content: '';
       background:
         linear-gradient(90deg, rgb(10 24 44 / 0.9) 0%, rgb(10 24 44 / 0.7) 38%, rgb(10 24 44 / 0.1) 70%),
         linear-gradient(0deg, rgb(10 24 44 / 0.55) 0%, transparent 35%);
-    }
-    .hero-bg {
-      object-position: 50% 45%;
     }
     .hero-inset {
       display: block;
       position: absolute;
       right: clamp(1.25rem, 3vw, 3.5rem);
-      bottom: clamp(1.25rem, 3vw, 3.5rem);
+      top: clamp(1.25rem, 3vw, 3.5rem);
       width: clamp(15rem, 20vw, 19rem);
       margin: 0;
       padding: 0.5rem 0.5rem 0.85rem;
@@ -1017,6 +1151,32 @@ const routes = ['Class 10', 'Class 12', 'ITI'];
       height: 100%;
       aspect-ratio: auto;
       border-radius: 18px;
+    }
+  }
+
+  /* Opening a branch brings its photo in with a short wipe, so the switch reads as one photo replacing the last. */
+  @media (prefers-reduced-motion: no-preference) {
+    .branch-acc details[open] .ba-body img {
+      animation: ba-photo 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .branch-acc details[open] .ba-text {
+      animation: ba-text 0.4s ease-out 0.08s both;
+    }
+  }
+  @keyframes ba-photo {
+    from {
+      clip-path: inset(0 0 0 100% round 18px);
+      transform: scale(1.04);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 18px);
+      transform: none;
+    }
+  }
+  @keyframes ba-text {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
     }
   }
 
