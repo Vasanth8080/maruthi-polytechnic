@@ -49,36 +49,70 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   seoTitle="Engineering Diploma after Class 10 | Maruthi Polytechnic College, Attur"
   description="Maruthi Polytechnic College near Attur: AICTE-approved diplomas in Mechanical, EEE, ECE, Automobile, Computer and Civil Engineering. Join after Class 10, or the second year after Class 12 or ITI."
   jsonLd={faqJsonLd(marketingPolytechnicFaqs)}
+  overlayHeader
 >
-  <section class="intro">
-    <div class="container">
-      <p class="where">Maruthi Polytechnic College, near Attur. Teaching engineering diplomas since 1996.</p>
-      <h1>Learn engineering by building it.</h1>
-      <div class="intro-row">
-        <p class="intro-lede">Six engineering diplomas, with lab work from your first semester. Start after Class 10, or join the second year after Class 12 or ITI.</p>
-        <div class="intro-act">
-          <a class="btn btn--primary btn--big" href="#ask">Ask about a seat</a>
-          <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+  <section class="shop hero" aria-labelledby="hero-h">
+    <img class="hero-photo" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <svg class="marks" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
+      <path d="M2 6 V2 H6 M94 2 H98 V6 M98 94 V98 H94 M6 98 H2 V94" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="container hero-inner">
+      <p class="where">Maruthi Polytechnic College, near Attur. Engineering diplomas since 1996.</p>
+      <h1 id="hero-h"><span>Learn engineering</span> <span>by building it.</span></h1>
+      <div class="hero-foot">
+        <div class="hero-act">
+          <p class="hero-lede">Six diplomas, with lab work from your first semester. Start after Class 10, or join the second year after Class 12 or ITI.</p>
+          <div class="hero-go">
+            <a class="btn btn--amber btn--big" href="#ask">Ask about a seat</a>
+            <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
+          </div>
         </div>
+        <dl class="titleblock" aria-label="The college in four facts">
+          {
+            facts.map((f) => (
+              <div>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
     </div>
-    <figure class="container lead">
-      <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" fetchpriority="high" decoding="async" sizes="(min-width: 1280px) 1200px, 100vw" />
-      <figcaption>Surveying practical on campus</figcaption>
-    </figure>
-    <div class="container">
-      <dl class="facts">
-        {
-          facts.map((f) => (
-            <div>
-              <dt>{f.k}</dt>
-              <dd>{f.v}</dd>
-            </div>
-          ))
-        }
-      </dl>
-    </div>
   </section>
+
+  {
+    latestPlacement && (
+      <section class="shop placed-band" aria-labelledby="placed-h">
+        <div class="container placed-grid">
+          <div class="placed-count">
+            <p class="giant" aria-hidden="true">{latestPlacement.placedStudents}</p>
+            <h2 id="placed-h">{latestPlacement.placedStudents} students placed in {latestPlacement.academicYear}</h2>
+            <p class="placed-sub">The companies that hired them, and how many students each one took.</p>
+          </div>
+          <div class="ledger-wrap">
+            <ol class="ledger">
+              {
+                hires.map((h) => (
+                  <li style={`--w:${Math.round((h.placed / hires[0].placed) * 100)}%`}>
+                    <span class="l-name">{h.name}</span>
+                    <span class="l-num">{h.placed}</span>
+                    <span class="l-bar" aria-hidden="true"></span>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="be"><b>{beLatest}</b> of the {beBatch} batch went on to B.E./B.Tech at Anna University, PSG Tech, VIT, CIT and Kumaraguru.</p>
+            <p class="placed-links">
+              <a class="link-arrow" href="/placements/">Every year’s placement report</a>
+              <a class="link-arrow" href="/diploma-to-engineering/">Diploma to engineering</a>
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="section built">
     <div class="container">
@@ -122,37 +156,6 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     </div>
   </section>
 
-  <section class="section section--navy outcomes">
-    <div class="container">
-      {
-        latestPlacement && (
-          <div class="placed">
-            <div class="placed-head">
-              <p class="big">{latestPlacement.placedStudents}</p>
-              <p class="what">students placed in {latestPlacement.academicYear}, by the companies that hired them</p>
-            </div>
-            <ol class="scale" aria-label={`Students placed in ${latestPlacement.academicYear}, by company`}>
-              {
-                hires.map((h) => (
-                  <li style={`flex-grow:${h.placed}`}>
-                    <b>{h.placed}</b>
-                    <span>{h.name}</span>
-                  </li>
-                ))
-              }
-            </ol>
-            <p class="placed-foot"><a class="link-arrow" href="/placements/">Every year’s placement report</a></p>
-          </div>
-        )
-      }
-      <div class="outcome be">
-        <p class="big">{beLatest}</p>
-        <p class="what">of the {beBatch} batch joined B.E./B.Tech at Anna University, PSG Tech, VIT, CIT and Kumaraguru</p>
-        <a class="link-arrow" href="/diploma-to-engineering/">Where our diploma holders went</a>
-      </div>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container offset">
       <div class="side">
@@ -183,7 +186,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     <Faq items={faqs} name="poly-faq" openFirst />
   </Section>
 
-  <section class="section ask-sec" id="ask">
+  <section class="section shop ask-sec" id="ask">
     <div class="container ask-grid">
       <div>
         <h2>Ask about a seat for {aicteApproval.academicYear}</h2>
@@ -210,7 +213,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
             </select>
           </label>
           <div class="ask-go">
-            <button type="submit" class="btn btn--primary btn--big">Ask on WhatsApp</button>
+            <button type="submit" class="btn btn--amber btn--big">Ask on WhatsApp</button>
             <p>or call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a></p>
           </div>
         </form>
@@ -241,116 +244,10 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
 </script>
 
 <style>
-  /* Opening: the promise, one action, then the photo at full width. */
-  .intro {
-    padding-top: clamp(2.5rem, 1.5rem + 4vw, 5.5rem);
-  }
-  .where {
-    color: var(--steel);
-    font-size: var(--fs-sm);
-    margin-bottom: 1.25rem;
-  }
-  .intro h1 {
-    font-size: clamp(2.75rem, 1rem + 6.4vw, 6.75rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
-    max-width: 15ch;
-    margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  }
-  .intro-row {
-    display: grid;
-    gap: 1.5rem 3rem;
-    align-items: end;
-  }
-  .intro-lede {
-    max-width: 34rem;
-    font-size: var(--fs-lg);
-    color: var(--ink-2);
-    margin: 0;
-  }
-  .intro-act {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.25rem;
-  }
-  .intro-act p,
-  .ask-go p {
-    margin: 0;
-    color: var(--steel);
-    font-size: var(--fs-sm);
-  }
-  .intro-act a:not(.btn),
-  .ask-go a {
-    color: var(--graphite);
-    font-weight: 700;
-  }
-  @media (min-width: 900px) {
-    .intro-row {
-      grid-template-columns: 1fr auto;
-    }
-  }
   :global(.btn.btn--big) {
     min-height: 56px;
     padding-inline: 1.75rem;
     font-size: var(--fs-base);
-  }
-  .lead {
-    margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-    margin-bottom: 0;
-  }
-  .lead img {
-    width: 100%;
-    aspect-ratio: 21 / 9;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
-  .lead figcaption {
-    margin-top: 0.6rem;
-    font-size: var(--fs-xs);
-    color: var(--steel);
-  }
-  @media (max-width: 640px) {
-    .lead {
-      padding-inline: 0;
-    }
-    .lead img {
-      aspect-ratio: 4 / 3;
-    }
-    .lead figcaption {
-      padding-inline: var(--gutter);
-    }
-  }
-  .facts {
-    margin: clamp(2rem, 1.5rem + 2vw, 3rem) 0 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: 1.5rem 2rem;
-    align-items: end;
-    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
-    border-bottom: 1px solid var(--line);
-  }
-  @media (max-width: 640px) {
-    .facts {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
-  .facts div {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: 0.3rem;
-  }
-  .facts dd {
-    margin: 0;
-    font: 700 clamp(2rem, 1.5rem + 1.6vw, 2.75rem) / 1 var(--f-sans);
-    font-variation-settings: 'wdth' 86;
-    letter-spacing: -0.02em;
-    color: var(--graphite);
-  }
-  .facts dt {
-    font-size: var(--fs-sm);
-    color: var(--steel);
-    max-width: 16rem;
   }
 
   /* A heading on the left, its one line or link on the right. */
@@ -467,107 +364,6 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
 
   .lead-p b {
     color: var(--graphite);
-  }
-
-  .outcomes {
-    background: var(--blueprint-deep);
-  }
-  .outcomes .container {
-    display: grid;
-    gap: 3rem clamp(2rem, 5vw, 5rem);
-  }
-  @media (min-width: 1000px) {
-    .outcomes .container {
-      grid-template-columns: 8fr 4fr;
-      align-items: end;
-    }
-  }
-  .placed-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    gap: 0.5rem 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  .placed-head .what {
-    margin: 0 0 0.6rem;
-  }
-  /* The batch drawn to scale: each company's width is the number it hired. */
-  .scale {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    border-top: 3px solid var(--hivis);
-    border-left: 1px solid rgb(255 255 255 / 0.5);
-  }
-  .scale li {
-    flex-basis: 0;
-    min-width: 0;
-    padding: 0.6rem 0.6rem 0.75rem;
-    border-right: 1px solid rgb(255 255 255 / 0.5);
-    background: rgb(255 255 255 / 0.06);
-  }
-  .scale li:first-child {
-    background: rgb(255 255 255 / 0.14);
-  }
-  .scale b {
-    display: block;
-    font: 700 1.75rem/1 var(--f-sans);
-    font-variation-settings: 'wdth' 86;
-    color: #fff;
-  }
-  .scale span {
-    display: block;
-    margin-top: 0.3rem;
-    font-size: var(--fs-sm);
-    line-height: 1.25;
-    color: var(--lc-text);
-  }
-  @media (max-width: 640px) {
-    .scale {
-      flex-direction: column;
-      border-left: 0;
-    }
-    .scale li {
-      display: grid;
-      grid-template-columns: 3.5rem 1fr;
-      align-items: baseline;
-      border-right: 0;
-      border-bottom: 1px solid rgb(255 255 255 / 0.3);
-      background: none;
-    }
-    .scale li:first-child {
-      background: none;
-    }
-    .scale span {
-      margin: 0;
-    }
-  }
-  .placed-foot {
-    margin: 1rem 0 0;
-  }
-  .outcome {
-    border-top: 3px solid var(--hivis);
-    padding-top: 1rem;
-  }
-  .big {
-    margin: 0;
-    font: 700 clamp(4.5rem, 3rem + 7vw, 8.5rem) / 0.9 var(--f-sans);
-    font-variation-settings: 'wdth' 86;
-    letter-spacing: -0.04em;
-    color: #fff;
-  }
-  .what {
-    font: 700 var(--fs-lg) / 1.3 var(--f-sans);
-    color: #fff;
-    max-width: 26rem;
-    margin: 0.75rem 0 0.5rem;
-  }
-  .who {
-    color: var(--lc-text);
-    font-size: var(--fs-sm);
-    max-width: 30rem;
   }
 
   .approval {
@@ -710,5 +506,300 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     .ask-photo img {
       aspect-ratio: 3 / 2;
     }
+  }
+  /* The workshop floor: a dark field, the lathes photo full width, the facts in a drawing's title block. */
+  .shop {
+    background: var(--shop);
+    color: var(--shop-text);
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    min-height: min(100svh, 60rem);
+    display: grid;
+    align-items: end;
+    padding: calc(var(--header-h) + 3rem) 0 clamp(2rem, 1rem + 3vw, 3.5rem);
+    overflow: hidden;
+  }
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% 40%;
+    filter: saturate(0.85) contrast(1.05);
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(12 23 36 / 0.94) 0%, rgb(12 23 36 / 0.78) 42%, rgb(12 23 36 / 0.25) 75%, rgb(12 23 36 / 0.1) 100%),
+      linear-gradient(0deg, rgb(12 23 36 / 0.95) 0%, rgb(12 23 36 / 0) 45%),
+      linear-gradient(180deg, rgb(12 23 36 / 0.7) 0%, rgb(12 23 36 / 0) 22%);
+  }
+  .marks {
+    position: absolute;
+    inset: calc(var(--header-h) + 0.5rem) clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 2vw, 1.5rem);
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .marks path {
+    fill: none;
+    stroke: var(--amber);
+    stroke-width: 1.5;
+  }
+  .hero-inner {
+    width: 100%;
+  }
+  .where {
+    margin: 0 0 1.25rem;
+    color: var(--shop-muted);
+    font-size: var(--fs-sm);
+  }
+  .hero h1 {
+    margin: 0 0 clamp(1.75rem, 1rem + 2vw, 3rem);
+    color: #fff;
+    font: 800 clamp(3.5rem, 1rem + 10.5vw, 11rem) / 0.86 var(--f-sans);
+    font-variation-settings: 'wdth' 62;
+    letter-spacing: -0.015em;
+    max-width: none;
+    text-wrap: balance;
+  }
+  .hero h1 span {
+    display: block;
+  }
+  .hero h1 span + span {
+    color: var(--amber);
+  }
+  .hero-foot {
+    display: grid;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .hero-lede {
+    max-width: 30rem;
+    margin: 0 0 1.5rem;
+    font-size: var(--fs-lg);
+    color: var(--shop-text);
+  }
+  .hero-go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .hero-go p {
+    margin: 0;
+    color: var(--shop-muted);
+    font-size: var(--fs-sm);
+  }
+  .hero-go a:not(.btn) {
+    color: #fff;
+    font-weight: 700;
+  }
+  /* Title block: the ruled box in the corner of every engineering drawing. */
+  .titleblock {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--amber);
+    border-left: 1px solid var(--amber);
+    background: rgb(12 23 36 / 0.72);
+    backdrop-filter: blur(6px);
+  }
+  .titleblock > div {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem 0.95rem;
+    border-right: 1px solid var(--amber);
+    border-bottom: 1px solid var(--amber);
+  }
+  .titleblock dt {
+    font-size: var(--fs-xs);
+    color: var(--shop-muted);
+  }
+  .titleblock dd {
+    margin: 0;
+    color: #fff;
+    font: 800 clamp(1.9rem, 1.4rem + 1.4vw, 2.75rem) / 1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+  }
+  @media (min-width: 1000px) {
+    .hero-foot {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
+    }
+  }
+  @media (max-width: 640px) {
+    .hero {
+      min-height: auto;
+      padding-top: calc(var(--header-h) + 12rem);
+    }
+    .hero-photo {
+      height: 62%;
+      object-position: 60% 30%;
+    }
+    .hero-shade {
+      background: linear-gradient(0deg, var(--shop) 38%, rgb(12 23 36 / 0.55) 62%, rgb(12 23 36 / 0.35) 80%, rgb(12 23 36 / 0.7) 100%);
+    }
+    .marks {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero h1 span {
+      animation: rise 700ms var(--ease) both;
+    }
+    .hero h1 span + span {
+      animation-delay: 120ms;
+    }
+    .marks path {
+      stroke-dasharray: 8;
+      animation: draw 900ms 200ms var(--ease) both;
+    }
+    .titleblock {
+      animation: block 900ms 350ms var(--ease) both;
+    }
+    .titleblock > div {
+      animation: fade 500ms var(--ease) both;
+    }
+    .titleblock > div:nth-child(1) { animation-delay: 700ms; }
+    .titleblock > div:nth-child(2) { animation-delay: 800ms; }
+    .titleblock > div:nth-child(3) { animation-delay: 900ms; }
+    .titleblock > div:nth-child(4) { animation-delay: 1000ms; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(0.35em); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 8; }
+  }
+  @keyframes block {
+    from { clip-path: inset(0 100% 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+  }
+
+  /* 179 at the size of the room: the number first, the companies as a ledger beside it. */
+  .placed-band {
+    padding-block: clamp(4rem, 3rem + 5vw, 8rem);
+    border-top: 1px solid var(--shop-line);
+  }
+  .placed-grid {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
+  }
+  @media (min-width: 1000px) {
+    .placed-grid {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    }
+  }
+  .giant {
+    margin: 0 0 0.5rem -0.04em;
+    color: var(--amber);
+    font: 800 clamp(9rem, 4rem + 22vw, 22rem) / 0.8 var(--f-sans);
+    font-variation-settings: 'wdth' 62;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .placed-count h2 {
+    color: #fff;
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+    max-width: 18ch;
+  }
+  .placed-sub {
+    margin: 0;
+    color: var(--shop-muted);
+    max-width: 28rem;
+  }
+  .ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--shop-text);
+  }
+  .ledger li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    padding: 1rem 0 0.9rem;
+    border-bottom: 1px solid var(--shop-line);
+  }
+  .l-name {
+    color: #fff;
+    font-size: var(--fs-lg);
+    font-weight: 600;
+  }
+  .l-num {
+    color: #fff;
+    font: 800 2.25rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+    font-variant-numeric: tabular-nums;
+  }
+  .l-bar {
+    grid-column: 1 / -1;
+    height: 6px;
+    width: var(--w);
+    background: var(--amber);
+  }
+  .be {
+    margin: 1.75rem 0 1rem;
+    color: var(--shop-text);
+    max-width: 34rem;
+  }
+  .be b {
+    color: #fff;
+    font: 800 1.6rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 70;
+  }
+  .placed-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    margin: 0;
+  }
+  .shop .link-arrow {
+    color: var(--amber);
+  }
+  .shop .link-arrow:hover {
+    color: #fff;
+  }
+  .ask-sec h2 {
+    color: #fff;
+    font: 800 clamp(2.75rem, 1.5rem + 4vw, 5rem) / 0.9 var(--f-sans);
+    font-variation-settings: 'wdth' 62;
+  }
+  .ask-sec .lede,
+  .ask-sec .routes legend,
+  .ask-sec .pick > span,
+  .ask-sec .visit,
+  .ask-sec .ask-go p {
+    color: var(--shop-muted);
+  }
+  .ask-sec .ask-go a,
+  .ask-sec .visit a {
+    color: #fff;
+  }
+  .ask-sec .seg input:checked + span {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--graphite);
+  }
+  .ask-sec .seg input:focus-visible + span {
+    outline-color: var(--amber);
+  }
+  .ask-sec .ask-photo img {
+    border: 1px solid var(--amber);
   }
 </style>

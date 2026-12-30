@@ -19,6 +19,14 @@
   --graphite: #16191e;
   --steel: #5d6670; /* body-secondary on concrete: 5.4:1 */
   --steel-2: #7e8892;
+  /* The workshop floor (home page): dark field, and the amber of the walkway lines painted on Maruthi's workshop floors. */
+  --shop: #0c1724;
+  --shop-2: #132234;
+  --shop-line: rgb(255 255 255 / 0.16);
+  --shop-text: #d5dde6;
+  --shop-muted: #a3b1c0;
+  --amber: #f4a51c;
+  --amber-hover: #ffbb45;
   --hivis: #a9c8ee; /* the blue lifted for dark backgrounds */
   --hivis-hover: #c6dbf5;
 
@@ -359,6 +367,16 @@ p {
   --_fg: var(--blueprint-deep);
 }
 /* Outlined buttons stay square: a cut corner would also cut the outline. */
+.btn--amber {
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--graphite);
+}
+.btn--amber:hover {
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--graphite);
+}
 .btn--secondary {
   clip-path: none;
   --_bg: transparent;

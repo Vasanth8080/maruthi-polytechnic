@@ -146,6 +146,11 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     color: #fff;
     text-shadow: 0 1px 8px rgba(10, 12, 40, 0.65);
   }
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :is(.header-cta, .header-cta:hover) {
+    --_bg: var(--amber);
+    --_bd: var(--amber);
+    --_fg: var(--graphite);
+  }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo-sub) {
     color: var(--lc-text);
   }
