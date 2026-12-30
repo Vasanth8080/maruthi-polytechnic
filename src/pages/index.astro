@@ -55,7 +55,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     <img class="hero-photo" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
     <div class="hero-shade" aria-hidden="true"></div>
     <svg class="marks" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
-      <path d="M2 6 V2 H6 M94 2 H98 V6 M98 94 V98 H94 M6 98 H2 V94" vector-effect="non-scaling-stroke" />
+      <path d="M2 6 V2 H6 M94 2 H98 V6 M98 94 V98 H94 M6 98 H2 V94" vector-effect="non-scaling-stroke" pathLength="1" />
     </svg>
     <div class="container hero-inner">
       <p class="where">Maruthi Polytechnic College, near Attur. Engineering diplomas since 1996.</p>
@@ -519,7 +519,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     min-height: min(100svh, 60rem);
     display: grid;
     align-items: end;
-    padding: calc(var(--header-h) + 3rem) 0 clamp(2rem, 1rem + 3vw, 3.5rem);
+    padding: calc(var(--header-h) + 2rem) 0 clamp(2rem, 1rem + 2.5vw, 3rem);
     overflow: hidden;
   }
   .hero-photo {
@@ -565,7 +565,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   .hero h1 {
     margin: 0 0 clamp(1.75rem, 1rem + 2vw, 3rem);
     color: #fff;
-    font: 800 clamp(3.5rem, 1rem + 10.5vw, 11rem) / 0.86 var(--f-sans);
+    font: 800 clamp(3.5rem, 1rem + 9vw, 9.5rem) / 0.86 var(--f-sans);
     font-variation-settings: 'wdth' 62;
     letter-spacing: -0.015em;
     max-width: none;
@@ -661,7 +661,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
       animation-delay: 120ms;
     }
     .marks path {
-      stroke-dasharray: 8;
+      stroke-dasharray: 1;
       animation: draw 900ms 200ms var(--ease) both;
     }
     .titleblock {
@@ -679,7 +679,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     from { opacity: 0; transform: translateY(0.35em); }
   }
   @keyframes draw {
-    from { stroke-dashoffset: 8; }
+    from { stroke-dashoffset: 1; }
   }
   @keyframes block {
     from { clip-path: inset(0 100% 100% 0); }

@@ -174,11 +174,19 @@ h4 {
   color: var(--graphite);
   text-wrap: balance;
 }
+/* Display headings: Archivo at its narrowest and heaviest, like stencilled lettering on a machine. */
+h1,
+h2 {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 64;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
 h1 {
-  font-size: var(--fs-3xl);
+  font-size: calc(var(--fs-3xl) * 1.15);
 }
 h2 {
-  font-size: var(--fs-2xl);
+  font-size: calc(var(--fs-2xl) * 1.2);
 }
 h3 {
   font-size: 1.3rem;
