@@ -20,7 +20,7 @@ const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
     <div class="quick">
       {quals.map((q) => <button type="button" class="chip" data-fill={q}>{q}</button>)}
     </div>
-    <input id="enq-qual" name="qualification" placeholder="e.g. Class 10, Class 12, ITI" />
+    <input id="enq-qual" name="qualification" placeholder="Class 10, Class 12 or ITI…" autocomplete="off" />
   </div>
 
   <div class="pair">
@@ -31,19 +31,19 @@ const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
     </div>
     <div class="field">
       <label for="enq-phone">Phone number</label>
-      <input id="enq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number" required />
+      <input id="enq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile number…" required />
       <p class="err" data-err="phone" hidden>Please enter a valid 10-digit phone number.</p>
     </div>
   </div>
 
   <div class="field">
     <label for="enq-area">Town or village <span class="opt">(optional, for bus route info)</span></label>
-    <input id="enq-area" name="area" placeholder="e.g. Attur, Thalaivasal, Kallakurichi" autocomplete="address-level2" />
+    <input id="enq-area" name="area" placeholder="Attur, Thalaivasal, Kallakurichi…" autocomplete="address-level2" />
   </div>
 
   <div class="field">
     <label for="enq-msg">Your question <span class="opt">(optional)</span></label>
-    <textarea id="enq-msg" name="message" rows="3" placeholder="Ask about eligibility, branch seats, hostel or campus visit"></textarea>
+    <textarea id="enq-msg" name="message" rows="3" placeholder="Ask about eligibility, seats, hostel or a campus visit…" autocomplete="off"></textarea>
   </div>
 
   <div class="actions">

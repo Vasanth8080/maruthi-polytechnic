@@ -101,6 +101,20 @@ html,
 body {
   overflow-x: clip;
 }
+a,
+button,
+summary,
+label,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(31 94 168 / 0.15);
+}
+select {
+  background-color: var(--surface);
+  color: var(--ink);
+}
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);

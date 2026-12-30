@@ -24,6 +24,8 @@ npm run build
 npx impeccable detect dist/
 ```
 
+Vercel's Web Interface Guidelines are in `.claude/skills/web-design-guidelines` (from github.com/vercel-labs/agent-skills); ask Claude Code to review a file against them.
+
 Known false alarms: hover contrast in the footer (its own hover colour wins), and the mobile menu divider and table wrapper "cramped padding" (the cells and links inside carry the padding).
 
 ## Architecture

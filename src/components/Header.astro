@@ -325,6 +325,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     inset: var(--header-h) 0 0 0;
     background: var(--paper);
     overflow-y: auto;
+    overscroll-behavior: contain;
     border-top: 1px solid var(--line);
     padding-bottom: 6rem;
     animation: drawer-in 260ms var(--ease);
