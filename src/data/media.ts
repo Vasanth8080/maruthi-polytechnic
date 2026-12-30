@@ -95,7 +95,7 @@ export const photos = {
 
 /** Each diploma branch in its own lab or workshop: the first is the lead photo. Keyed by branch slug. */
 export const branchPhotos: Record<string, [Photo, Photo]> = {
-  'mechanical-engineering': [photos.polyLathes, photos.polyMilling],
+  'mechanical-engineering': [photos.polyMilling, photos.polyLathes],
   'electrical-electronics-engineering': [photos.polyElectricalMachines, photos.polyElectricalMachines2],
   'electronics-communication-engineering': [photos.polyElectronicsBench, photos.polyElectronicsLab],
   'automobile-engineering': [photos.polyAutoServicing, photos.polyAutoEngines],

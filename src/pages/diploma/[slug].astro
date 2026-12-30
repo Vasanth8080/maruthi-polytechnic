@@ -60,7 +60,7 @@ const example = learningExamples[b.slug];
 ---
 
 <BaseLayout title={b.officialName} description={`${b.officialName} at Maruthi Polytechnic College: what you'll learn, labs and workshops, and career routes.`} crumbs={[{ label: 'Diploma Programmes', href: '/programmes/' }, { label: b.shortName }]}>
-  <PageHero title={b.interest} lede={`The ${b.officialName}: ${b.descriptor.charAt(0).toLowerCase()}${b.descriptor.slice(1)} Join after Class 10. Eligible Class 12 and ITI candidates can apply for direct second-year admission.`} primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} />
+  <PageHero title={b.interest} lede={`The ${b.officialName}: ${b.descriptor.charAt(0).toLowerCase()}${b.descriptor.slice(1)} Join after Class 10. Eligible Class 12 and ITI candidates can apply for direct second-year admission.`} primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} />
 
   <Section tight variant="alt">
     <dl class="facts-row">
@@ -143,7 +143,7 @@ const example = learningExamples[b.slug];
     <ul class="chips">{others.map((o) => <li><a href={o.url}>{o.shortName}</a></li>)}</ul>
   </Section>
 
-  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Admission Enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Placement results', href: '/placements/' }} />
+  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Placement results', href: '/placements/' }} />
 </BaseLayout>
 
 <style>

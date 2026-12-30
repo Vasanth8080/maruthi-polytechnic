@@ -30,7 +30,7 @@ const phone = site.primaryPhone;
     )
   }
   <a href={onAdmissions ? '#enquire' : admissionsHref} class="primary">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8l4 4v14H4V3h4zM8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
     {onAdmissions ? 'Enquire' : 'Admissions'}
   </a>
 </nav>
@@ -68,8 +68,8 @@ const phone = site.primaryPhone;
     background: var(--paper);
   }
   .bottom-bar .primary {
-    background: var(--blueprint);
-    color: #fff;
+    background: var(--amber);
+    color: var(--ink);
   }
   @media (min-width: 900px) {
     .bottom-bar {
