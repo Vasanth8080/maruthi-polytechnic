@@ -574,17 +574,6 @@ tr:last-child td {
   font-size: var(--fs-sm);
 }
 
-/* Headings may mark a phrase with *asterisks* (lib/accent.ts). Here it stays in the heading's own weight and colour. */
-em.acc {
-  font-style: normal;
-  color: inherit;
-}
-.on-dark em.acc,
-.section--navy em.acc,
-.graph em.acc {
-  color: inherit;
-}
-
 /* Motion */
 /* Sections are visible by default. The fade only applies once the page's
    script has started (html.js), so a slow phone never shows blank space. */
