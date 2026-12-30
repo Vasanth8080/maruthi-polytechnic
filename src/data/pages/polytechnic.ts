@@ -14,7 +14,7 @@ import { diplomaBranches } from '../programmes';
 import { branchOffice, firstYearLabs, type BranchSlug } from '../polytechnicOffice';
 
 const inst = 'polytechnic' as const;
-const enquiry = { label: 'Admission Enquiry', href: '/admissions/#enquire' };
+const enquiry = { label: 'Ask about a seat', href: '/admissions/#enquire' };
 const eligibility = { label: 'Check eligibility', href: '/admissions/#eligibility' };
 const visit = { label: 'Visit campus', href: '/contact/' };
 const dote = { label: 'Directorate of Technical Education, Tamil Nadu', href: 'https://dte.tn.gov.in/' };

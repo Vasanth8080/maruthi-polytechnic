@@ -24,6 +24,8 @@ const sems = [1, 2, 3, 4, 5, 6];
         ))
       }
       <div class="fill" aria-hidden="true"></div>
+      <span class="bar bar--10" aria-hidden="true"></span>
+      <span class="bar bar--12" aria-hidden="true"></span>
     </div>
 
     <div class="dim dim--10">
@@ -127,12 +129,21 @@ const sems = [1, 2, 3, 4, 5, 6];
     margin-left: calc(100% / 3);
     width: calc(100% * 2 / 3);
   }
+  .dim {
+    --route: var(--ink);
+  }
+  .dim--12 {
+    --route: var(--amber);
+  }
   .dim-line {
     display: block;
     height: 12px;
-    border-left: 2px solid var(--blueprint);
-    border-right: 2px solid var(--blueprint);
-    background: linear-gradient(var(--blueprint), var(--blueprint)) center / 100% 2px no-repeat;
+    border-left: 3px solid var(--route);
+    border-right: 3px solid var(--route);
+    background: linear-gradient(var(--route), var(--route)) center / 100% 3px no-repeat;
+  }
+  .bar {
+    display: none;
   }
   .dim-label {
     display: block;
@@ -155,7 +166,7 @@ const sems = [1, 2, 3, 4, 5, 6];
     }
   }
   .exit {
-    border-top: 3px solid var(--blueprint);
+    border-top: 3px solid var(--ink);
     padding-top: 0.9rem;
   }
   .exit h3 {
@@ -207,6 +218,40 @@ const sems = [1, 2, 3, 4, 5, 6];
     }
     .dim-line {
       display: none;
+    }
+    /* Each route drawn as a bar down the right edge, from the semester it joins to the end. */
+    .sem {
+      padding-right: 3.75rem;
+    }
+    .bar {
+      display: block;
+      position: absolute;
+      z-index: 2;
+      bottom: 0.5rem;
+      width: 8px;
+      background: var(--route);
+    }
+    .bar--10 {
+      --route: var(--ink);
+      top: 0.5rem;
+      right: 2.1rem;
+    }
+    .bar--12 {
+      --route: var(--amber);
+      top: calc(100% / 3 + 0.5rem);
+      right: 0.9rem;
+    }
+    .dim-label {
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+    }
+    .dim-label::before {
+      content: '';
+      flex: none;
+      width: 8px;
+      height: 0.9em;
+      background: var(--route);
     }
   }
 </style>

@@ -29,7 +29,7 @@ import {
 import { aicteHistoricalApprovals, disclosureSummary, statutoryCommittees } from '../disclosures';
 import { hostel } from '../hostel';
 
-const enquiry = { label: 'Admission Enquiry', href: '/admissions/#enquire' };
+const enquiry = { label: 'Ask about a seat', href: '/admissions/#enquire' };
 const visit = { label: 'Visit campus', href: '/contact/' };
 const about = { label: 'About', href: '/about/' };
 const disclosures = { label: 'Mandatory Disclosure', href: '/mandatory-disclosure/' };

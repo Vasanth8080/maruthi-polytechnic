@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
 import Faq from '../components/Faq.astro';
 import PartsList from '../components/PartsList.astro';
 import SemesterLine from '../components/SemesterLine.astro';
@@ -10,7 +9,7 @@ import { faqJsonLd, marketingPolytechnicFaqs } from '../data/collegeFaqs';
 import { latestPlacement, topRecruiters } from '../lib/placements';
 import { v } from '../lib/verify';
 import { site } from '../data/site';
-import { aicteApproval, beProgression, beTotals, branchOffice, experience, staffIn, teachingStaff, totalIntake } from '../data/polytechnicOffice';
+import { aicteApproval, beProgression, beTotals, branchOffice, staffIn, teachingStaff, totalIntake } from '../data/polytechnicOffice';
 
 const principal = staffIn('principal')[0];
 const faqs = marketingPolytechnicFaqs.flatMap((f) => {
@@ -152,16 +151,20 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   </section>
 
   <section class="section">
-    <div class="container offset">
-      <div class="side">
+    <div class="container">
+      <div class="row-head">
         <h2>Who teaches</h2>
         {
           principal && (
-            <p class="lead-p">
-              <b>{principal.name}, {principal.qualification}</b> is the Principal, with {experience(principal)} in technical education.
+            <p>
+              <b>{principal.name}, {principal.qualification}</b> is the Principal, with over {principal.years} years in technical education.
             </p>
           )
         }
+      </div>
+    </div>
+    <div class="container offset">
+      <div class="side">
         <p>{teachingStaff.length} teaching staff across six branches and General Engineering.</p>
         <a class="link-arrow" href="/faculty/">Meet the faculty</a>
       </div>
@@ -177,9 +180,15 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     </div>
   </section>
 
-  <Section id="faq" variant="alt" title="Questions students and parents ask">
-    <Faq items={faqs} name="poly-faq" openFirst />
-  </Section>
+  <section class="section section--alt" id="faq">
+    <div class="container">
+      <div class="row-head">
+        <h2>Questions students and parents ask</h2>
+        <p>Not answered here? Call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a> and the office will tell you.</p>
+      </div>
+      <Faq items={faqs} name="poly-faq" openFirst ruled />
+    </div>
+  </section>
 
   <section class="section ask-sec" id="ask">
     <div class="container ask-grid">
@@ -651,6 +660,34 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
       border-top: 1px solid var(--ink);
     }
   }
+  /* Wide screens: the sheet spans the page, the title block stands in its right-hand column. */
+  @media (min-width: 1100px) {
+    .sheet {
+      max-width: none;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.75rem);
+    }
+    .sheet > :not(.titleblock) {
+      grid-column: 1;
+    }
+    .titleblock {
+      grid-column: 2;
+      grid-row: 2 / span 3;
+      align-self: end;
+      margin: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .titleblock > div:first-child,
+    .titleblock > div:nth-child(3) {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .titleblock > div:nth-child(n + 3) {
+      border-top: 1px solid var(--ink);
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .hero h1 span {
       animation: rise 700ms var(--ease) both;
@@ -764,6 +801,9 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   }
   .shop .link-arrow:hover {
     color: #fff;
+  }
+  .ask-sec a:not(.btn) {
+    text-decoration-color: currentColor;
   }
   /* The close: an amber band, the one place the accent fills a whole section. */
   .ask-sec {
