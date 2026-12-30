@@ -22,7 +22,7 @@ const facts = [
   { v: 'AICTE', k: `Approved for ${aicteApproval.academicYear}` },
   { v: aicteApproval.doteCode, k: 'DoTE college code' },
   { v: String(totalIntake), k: `First-year seats, ${aicteApproval.academicYear}` },
-  ...(latestPlacement ? [{ v: String(latestPlacement.placedStudents), k: `Students placed in ${latestPlacement.academicYear}` }] : []),
+  { v: String(diplomaBranches.length), k: 'Engineering diploma branches' },
 ];
 /** This year's final-year projects, with the photos the office sent. */
 const builds = [
@@ -55,7 +55,7 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     <img class="hero-photo" src={photos.polyLathes.src} alt={photos.polyLathes.alt} width="1280" height="960" fetchpriority="high" decoding="async" sizes="100vw" />
     <div class="hero-shade" aria-hidden="true"></div>
     <svg class="marks" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100">
-      <path d="M2 6 V2 H6 M94 2 H98 V6 M98 94 V98 H94 M6 98 H2 V94" vector-effect="non-scaling-stroke" pathLength="1" />
+      <path d="M2 6 V2 H6 M94 2 H98 V6 M98 94 V98 H94 M6 98 H2 V94" vector-effect="non-scaling-stroke" />
     </svg>
     <div class="container hero-inner">
       <p class="where">Maruthi Polytechnic College, near Attur. Engineering diplomas since 1996.</p>
@@ -660,10 +660,6 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
     .hero h1 span + span {
       animation-delay: 120ms;
     }
-    .marks path {
-      stroke-dasharray: 1;
-      animation: draw 900ms 200ms var(--ease) both;
-    }
     .titleblock {
       animation: block 900ms 350ms var(--ease) both;
     }
@@ -677,9 +673,6 @@ const beBatch = beProgression.batches[beProgression.batches.length - 1];
   }
   @keyframes rise {
     from { opacity: 0; transform: translateY(0.35em); }
-  }
-  @keyframes draw {
-    from { stroke-dashoffset: 1; }
   }
   @keyframes block {
     from { clip-path: inset(0 100% 100% 0); }
