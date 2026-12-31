@@ -22,7 +22,7 @@ import { site, whatsappUrl } from '../data/site';
         </figure>
       </div>
       <div class="card">
-        <h3>Admissions</h3>
+        <h3>Call us</h3>
         <ul class="plain">
           {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
         </ul>
@@ -31,7 +31,7 @@ import { site, whatsappUrl } from '../data/site';
       <div class="card">
         <h3>Message</h3>
         <ul class="plain">
-          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp the admissions office</a></li>
+          <li><a href={whatsappUrl()} target="_blank" rel="noopener">Shared WhatsApp: {site.whatsappDisplay}</a></li>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
         <h3 class="follow">Follow us</h3>

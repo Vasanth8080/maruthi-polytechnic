@@ -18,12 +18,12 @@ export const statutoryCommittees: StatutoryCommittee[] = [
     name: 'Anti-Ragging Committee & Anti-Ragging Squad',
     authority: 'AICTE / UGC Regulations on Curbing the Menace of Ragging',
     purpose:
-      'Maintains a ragging-free campus through continuous vigilance during working hours, counselling and orientation for senior and first-year students, and strict enforcement of government and AICTE anti-ragging norms.',
+      'The committee and squad are responsible for preventing ragging and responding to reports under the applicable regulations.',
     functions: [
-      'Monitors campus corridors, workshops, canteen, bus bays and common areas through the Anti-Ragging Squad.',
-      'Convenes regular review meetings (twice a month) to assess preventive arrangements and student well-being.',
-      'Counsels II & III year students to foster a supportive, friendly relationship with incoming I year students.',
-      'Investigates any reported incident promptly and recommends disciplinary action as per Government and AICTE norms.',
+      'Support preventive measures in campus areas.',
+      'Review preventive arrangements and reports.',
+      'Promote awareness of anti-ragging rules.',
+      'Review complaints and recommend action as required by government and AICTE norms.',
     ],
     reportingMechanism:
       'Students or parents can report any incident immediately to the Principal’s Office, any HOD, or on the admissions line +91 97511 33133, or via the National Anti-Ragging Helpline (1800-180-5522).',
@@ -35,10 +35,10 @@ export const statutoryCommittees: StatutoryCommittee[] = [
     name: 'Grievance Redressal Committee (GRC)',
     authority: 'AICTE (Redressal of Grievance of Students) Regulations',
     purpose:
-      'Provides an impartial, accessible mechanism for students to raise academic, administrative, facility or campus-related grievances and receive timely resolution.',
+      'Receives student grievances about academic, administrative, facility or campus matters.',
     functions: [
       'Receives written and in-person representations from students regarding academic, examination, laboratory or campus matters.',
-      'Reviews grievances confidentially and coordinates with respective departments or administration for resolution.',
+      'Review grievances and refer them to the relevant college office or department.',
       'Maintains a record of grievances received and action taken.',
     ],
     reportingMechanism:
@@ -48,12 +48,12 @@ export const statutoryCommittees: StatutoryCommittee[] = [
   },
   {
     id: 'icc',
-    name: 'Internal Complaint Committee (ICC)',
+    name: 'Internal Complaints Committee (ICC)',
     authority: 'Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 & AICTE Norms',
     purpose:
-      'Ensures a safe, respectful and dignified environment for women students, faculty and staff on campus, and addresses any complaints of harassment with strict confidentiality.',
+      'Handles complaints of sexual harassment under applicable law.',
     functions: [
-      'Conducts awareness sessions on gender sensitisation, dignity and safe campus conduct.',
+      'Promote awareness of applicable prevention and reporting rules.',
       'Receives and enquires into complaints in accordance with statutory POSH Act and AICTE guidelines.',
       'Recommends supportive and corrective measures while protecting complainant confidentiality.',
     ],
@@ -67,11 +67,11 @@ export const statutoryCommittees: StatutoryCommittee[] = [
     name: 'SC/ST Committee',
     authority: 'AICTE & Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Guidelines',
     purpose:
-      'Safeguards the interests of SC/ST students and staff, facilitates access to government scholarships and welfare schemes, and addresses any discrimination or academic support needs.',
+      'Addresses concerns about discrimination and student support for SC/ST students and staff.',
     functions: [
       'Guides eligible students on Post Matric Scholarships, UMIS portal applications and fee concessions.',
       'Provides a dedicated forum to address academic, hostel or campus concerns of SC/ST students.',
-      'Monitors equal opportunity and zero-discrimination compliance across all departments.',
+      'Address equal opportunity and discrimination concerns.',
     ],
     reportingMechanism:
       'Students may approach the SC/ST Committee Coordinator at the college office, or call +91 97511 33133.',
@@ -102,7 +102,7 @@ export const disclosureSummary = [
   { label: 'Trust / Society', value: aicteApproval.trust },
   { label: 'Year of Establishment', value: aicteApproval.established },
   { label: 'Institution Type', value: aicteApproval.type },
-  { label: 'Affiliating Body', value: aicteApproval.affiliation },
+  { label: 'Affiliation listed on the approval', value: aicteApproval.affiliation },
   { label: 'DoTE College Code', value: aicteApproval.doteCode },
   { label: 'AICTE Permanent ID', value: aicteApproval.permanentId },
   { label: 'AICTE Application ID (2026–27)', value: aicteApproval.applicationId },

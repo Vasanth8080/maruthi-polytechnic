@@ -37,7 +37,7 @@ export const site = {
   established: '1996',
   doteCode: '508',
   descriptor:
-    'AICTE-approved diploma college near Attur, Salem, teaching six engineering branches since 1996.',
+    'AICTE-approved diploma college near Attur, Salem. Teaching engineering diplomas since 1996; six branches today.',
   url: 'https://www.maruthipolytechnic.com',
   groupUrl: 'https://maruthiinstitutions.org/',
   address: {
@@ -50,7 +50,7 @@ export const site = {
       'https://www.google.com/maps/dir/?api=1&destination=Maruthi%20Group%20of%20Institutions&destination_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
-  phones: [{ label: 'Admissions', display: admissionsPhone.display, tel: admissionsPhone.tel }],
+  phones: [{ label: 'Admissions', display: admissionsPhone.display, tel: admissionsPhone.tel }, { label: 'General enquiries', display: '+91 98438 08104', tel: '+919843808104' }],
   primaryPhone: admissionsPhone,
   whatsapp: admissionsPhone.whatsapp,
   whatsappDisplay: '+91 98438 08104',
@@ -148,7 +148,7 @@ export const primaryNav: NavItem[] = [
     groups: [
       {
         links: [
-          { label: 'Placement Reports (2020–26)', href: '/placements/' },
+          { label: 'Placement reports', href: '/placements/' },
           { label: 'Diploma to Engineering (B.E./B.Tech)', href: '/diploma-to-engineering/' },
           { label: 'Projects & Industry Visits', href: '/projects-industry/' },
         ],

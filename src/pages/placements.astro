@@ -5,16 +5,16 @@ import Section from '../components/Section.astro';
 import PlacementReport from '../components/PlacementReport.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { photos, polyWork } from '../data/media';
-import { verifiedPlacementYears, reportedPlacements, latestPlacement } from '../lib/placements';
+
 ---
 
 <BaseLayout title="Placements" description="How many Maruthi Polytechnic College students were placed each year, which companies recruited them, and the source of each figure." crumbs={[{ label: 'Placements' }]}>
-  <PageHero title="Where our diploma students got *jobs*" lede="How many students were placed each year, which companies took them, and the report the figures come from." image={photos.polyPlacementOffers.src} imageAlt={photos.polyPlacementOffers.alt} imageFrame="wide" imagePos="50% 60%" />
+  <PageHero title="Where our diploma students got *jobs*" lede="Placement counts and recruiting companies from published college records." image={photos.polyPlacementOffers.src} imageAlt={photos.polyPlacementOffers.alt} imageFrame="wide" imagePos="50% 60%" />
   <Section tight srTitle="Placement results">
     <PlacementReport />
   </Section>
-  <Section title="What the placement record means for your decision">
-    <div class="prose"><p>Technical education opens two routes: joining industry with a diploma or continuing to an engineering degree. Maruthi’s {verifiedPlacementYears.length} published and verified placement reports record {reportedPlacements.toLocaleString("en-IN")} placements in total{latestPlacement && <>, including {latestPlacement.placedStudents} in {latestPlacement.academicYear}</>}. These are reported historical counts, not a placement rate or a guarantee of employment.</p><p>Explore the employers and years below, and ask the placement team which types of roles were offered to students in your preferred branch. If engineering is your goal, explore <a href="/diploma-to-engineering/">the lateral-entry route and past admission cutoffs</a>.</p></div>
+  <Section title="About the placement figures">
+    <div class="prose"><p>The 2025–26 college report records 179 students placed. Figures for 2023–24 and 2024–25 are being checked and are not included here. The reported counts are not placement rates or guarantees of employment.</p><p>Ask the placement team about roles in your preferred branch. If you want to continue studying, see <a href="/diploma-to-engineering/">the B.E./B.Tech lateral-entry route</a>.</p></div>
   </Section>
   <Section tight>
     <div class="grid grid-2">
@@ -31,7 +31,7 @@ import { verifiedPlacementYears, reportedPlacements, latestPlacement } from '../
       <div class="card"><h3>Higher studies guidance</h3><p>Support for students choosing lateral entry into engineering instead.</p></div>
     </div>
   </Section>
-  <CtaBand headline="Start a diploma that leads somewhere" primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Diploma to Engineering', href: '/diploma-to-engineering/' }} />
+  <CtaBand headline="Explore admissions and further study" primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Diploma to Engineering', href: '/diploma-to-engineering/' }} />
 </BaseLayout>
 
 <style>

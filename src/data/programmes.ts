@@ -75,7 +75,7 @@ export const diplomaBranches: DiplomaBranch[] = [
     'Are you curious about electrical systems and power?',
     'Power, wiring, motors and electrical systems.',
     ['Electrical circuits and machines', 'Power generation and distribution', 'Wiring, estimation and safety', 'Control systems and PLC basics'],
-    ['Electrical technician / supervisor', 'Maintenance engineer (plants, buildings)', 'Licensed electrical contractor route', 'Lateral entry to B.E. EEE'],
+    ['Electrical technician / supervisor', 'Electrical maintenance technician (plants and buildings)', 'Electrical contracting roles with required licensing and experience', 'Lateral entry to B.E. EEE'],
     {
       second: ['Electrical Machines', 'Electrical Circuit Theory', 'Generation, Transmission and Distribution', 'Microcontroller and Embedded Systems', 'Electrical CAD Design', 'Programming in C'],
       third: ['Power System Protection and Utilization', 'Electric Vehicle Technology', 'Power Electronics', 'PLC and Automation'],

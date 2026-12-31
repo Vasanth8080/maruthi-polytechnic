@@ -57,7 +57,8 @@ export const placementYears: PlacementYear[] = [
     ],
     pdf: report('2024-25'),
     source: src,
-    status: 'VERIFIED',
+    status: 'PENDING',
+    note: 'Published report and December 2026 office checklist disagree; awaiting placement cell reconciliation.',
   },
   {
     academicYear: '2023–24',
@@ -184,16 +185,16 @@ export const transportRoutes: TransportRoute[] = [];
 /** Trust founding facts — used on Our Story and Milestones. */
 export const trustFacts = {
   // Use a fixed year, never "25+ years" (IA §23).
-  foundedYear: { value: '1996', status: 'VERIFIED' as const, source: 'maruthiinstitutions.org/about-us (Sep 2026)' },
+  foundedYear: { value: '1995', status: 'VERIFIED' as const, source: 'Trust confirmation' },
   trustName: { value: 'Maruthi Educational Trust', status: 'VERIFIED' as const, source: 'maruthiinstitutions.org/about-us (Sep 2026)' },
 };
 
 /**
- * Milestones. Closed institutions appear ONLY here, clearly labelled as history.
+ * Milestones for current institutions.
  */
 export const milestones: { year: string; title: string; detail: string; status: Approval['status'] }[] = [
   {
-    year: '1996',
+    year: '1995',
     title: 'Maruthi Educational Trust founded',
     detail: 'The Trust was set up to bring higher education within reach of students from nearby villages.',
     status: 'VERIFIED',
@@ -226,13 +227,7 @@ export const milestones: { year: string; title: string; detail: string; status: 
     // Given by the Trust, December 2026.
     status: 'VERIFIED',
   },
-  {
-    year: '—',
-    title: 'Shreemaruthi Polytechnic College (former institution)',
-    detail:
-      'An earlier polytechnic run by the Trust. It is no longer admitting students and is separate from the active Maruthi Polytechnic College.',
-    status: 'PENDING',
-  },
+
 ];
 
 /** Public documents. Only VERIFIED rows are listed on /downloads/. */
@@ -246,7 +241,7 @@ export interface DownloadItem {
   status: Verification;
 }
 
-export const downloads: DownloadItem[] = placementYears.filter((y) => y.pdf).map((y) => ({
+export const downloads: DownloadItem[] = placementYears.filter((y) => y.pdf && y.status === 'VERIFIED').map((y) => ({
   title: `Placement report ${y.academicYear}`,
   institution: 'polytechnic' as const,
   category: 'Placement reports' as const,
