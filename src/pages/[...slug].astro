@@ -1,0 +1,19 @@
+---
+/**
+ * Every data-driven page (src/data/pages) that has no page file of its own.
+ */
+import type { GetStaticPaths } from 'astro';
+import ContentPage from '../components/ContentPage.astro';
+import { pages } from '../data/pages';
+import type { PageContent } from '../data/pages/types';
+
+export const getStaticPaths = (() =>
+  pages.map((page) => ({ params: { slug: page.path.replace(/^\/|\/$/g, '') }, props: { page } }))) satisfies GetStaticPaths;
+
+interface Props {
+  page: PageContent;
+}
+const { page } = Astro.props;
+---
+
+<ContentPage page={page} />

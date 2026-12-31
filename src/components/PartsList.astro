@@ -1,0 +1,217 @@
+---
+/**
+ * The six branches as a parts list: one row per branch with its DoTE course
+ * code, seats, labs and this year's final-year project. On a wide screen the
+ * row you point at (or focus) shows that branch's lab photo in the side panel;
+ * on a phone each row shows its own photo.
+ */
+import { diplomaBranches } from '../data/programmes';
+import { branchCode, branchOffice, type BranchSlug } from '../data/polytechnicOffice';
+import { branchPhotos } from '../data/media';
+
+interface Props {
+  /** Show the "interest" line instead of the project (for the programmes page). */
+  detail?: 'project' | 'interest';
+}
+const { detail = 'project' } = Astro.props;
+const rows = diplomaBranches.map((b) => {
+  const slug = b.slug as BranchSlug;
+  const o = branchOffice[slug];
+  return { b, slug, o, code: branchCode[slug], photo: branchPhotos[slug][0] };
+});
+---
+
+<div class:list={["parts", `parts--${detail}`]} data-parts>
+  <ol class="rows">
+    <li class="head" aria-hidden="true">
+      <span>Code</span><span>Branch</span><span>Seats</span><span>Labs</span><span>{detail === 'project' ? 'Final-year project, 2026' : 'Pick it if'}</span>
+    </li>
+    {
+      rows.map((r, i) => (
+        <li class="row" data-photo={r.photo.src} data-alt={r.photo.alt} data-active={i === 0 ? '' : undefined}>
+          <span class="code">{r.code}</span>
+          <a class="name" href={r.b.url}>{r.b.officialName.replace('Diploma in ', '')}</a>
+          <span class="num seats"><b>{r.o.intake}</b><small>+{r.o.lateral} join in year 2</small></span>
+          <span class="num labs"><b>{r.o.labs.length}</b><small>labs</small></span>
+          <span class="what">{detail === 'project' ? r.o.project.title : r.b.interest}</span>
+          <img class="row-photo" src={r.photo.src} alt="" loading="lazy" decoding="async" width="640" height="480" />
+        </li>
+      ))
+    }
+  </ol>
+  <figure class="panel" aria-hidden="true">
+    <img src={rows[0].photo.src} alt="" width="960" height="720" decoding="async" loading="lazy" data-panel-img />
+    <figcaption data-panel-cap>{rows[0].photo.alt}</figcaption>
+  </figure>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-parts]').forEach((root) => {
+    const img = root.querySelector<HTMLImageElement>('[data-panel-img]');
+    const cap = root.querySelector<HTMLElement>('[data-panel-cap]');
+    const rows = [...root.querySelectorAll<HTMLElement>('.row')];
+    const show = (row: HTMLElement) => {
+      rows.forEach((r) => r.toggleAttribute('data-active', r === row));
+      if (img && row.dataset.photo && img.getAttribute('src') !== row.dataset.photo) img.src = row.dataset.photo;
+      if (cap) cap.textContent = row.dataset.alt ?? '';
+    };
+    rows.forEach((row) => {
+      row.addEventListener('pointerenter', () => show(row));
+      row.addEventListener('focusin', () => show(row));
+    });
+  });
+</script>
+
+<style>
+  .parts {
+    display: grid;
+    gap: 2rem;
+  }
+  .rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--graphite);
+    border-bottom: 1px solid var(--line);
+  }
+  .head,
+  .row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(13rem, 1.5fr) 7.5rem 4.5rem minmax(0, 1.6fr);
+    gap: 0 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0.75rem;
+  }
+  .head {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--ink-3);
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.6rem;
+  }
+  .row {
+    position: relative;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 120ms var(--ease);
+  }
+  .row:last-child {
+    border-bottom: 0;
+  }
+  .row[data-active] {
+    background: var(--surface);
+  }
+  .row[data-active] .code {
+    color: var(--blueprint);
+  }
+  .code {
+    font: 600 0.9rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 90;
+    color: var(--steel);
+  }
+  .name {
+    font: 700 clamp(1.25rem, 1rem + 0.9vw, 1.65rem) / 1.1 var(--f-sans);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.015em;
+    color: var(--graphite);
+    text-decoration: none;
+  }
+  .name::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .name:hover,
+  .name:focus-visible {
+    color: var(--blueprint);
+  }
+  .num b {
+    display: block;
+    font: 700 1.35rem/1 var(--f-sans);
+    font-variation-settings: 'wdth' 86;
+  }
+  .num small {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    line-height: 1.25;
+  }
+  .what {
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .row-photo {
+    display: none;
+  }
+  .panel {
+    display: none;
+    margin: 0;
+  }
+  @media (min-width: 1100px) {
+    .parts {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      align-items: start;
+    }
+    .panel {
+      display: block;
+      position: sticky;
+      top: calc(var(--header-h) + 1.5rem);
+      background: var(--surface);
+    }
+    .panel img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .panel figcaption {
+      padding: 0.5rem 0.6rem;
+      font-size: var(--fs-xs);
+      color: var(--ink-2);
+    }
+  }
+  @media (max-width: 899px) {
+    .head {
+      display: none;
+    }
+    /* Phones: one ruled row per branch, a small lab photo at its left edge. */
+    .row {
+      grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas:
+        'photo code code'
+        'photo name name'
+        'photo seats labs'
+        'photo what what';
+      gap: 0.3rem 0.9rem;
+      align-items: start;
+      padding: 0.9rem 0;
+    }
+    .parts--project .what {
+      display: none;
+    }
+    .code {
+      grid-area: code;
+    }
+    .name {
+      grid-area: name;
+    }
+    .seats {
+      grid-area: seats;
+    }
+    .labs {
+      grid-area: labs;
+    }
+    .what {
+      grid-area: what;
+    }
+    .row-photo {
+      grid-area: photo;
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      align-self: start;
+    }
+    .row[data-active] {
+      background: none;
+    }
+  }
+</style>

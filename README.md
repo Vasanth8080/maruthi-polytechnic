@@ -15,6 +15,19 @@ npm run check
 npm run build
 ```
 
+## Design checks
+
+Impeccable's skill is in `.claude/skills/impeccable` (from github.com/pbakaus/impeccable, Apache 2.0), so Claude Code picks it up in this repo. Its slop and quality checker runs without an agent:
+
+```sh
+npm run build
+npx impeccable detect dist/
+```
+
+Vercel's Web Interface Guidelines are in `.claude/skills/web-design-guidelines` (from github.com/vercel-labs/agent-skills); ask Claude Code to review a file against them.
+
+Known false alarms: hover contrast in the footer (its own hover colour wins), and the mobile menu divider and table wrapper "cramped padding" (the cells and links inside carry the padding).
+
 ## Architecture
 
 Built with Astro 7, strict TypeScript, and plain CSS with design tokens (`src/styles/global.css`), using the `--c-poly` (`#1f5ea8`) accent within the Maruthi Institutions design system.

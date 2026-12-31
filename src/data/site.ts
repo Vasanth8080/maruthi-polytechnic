@@ -1,4 +1,5 @@
 import { hostel } from './hostel';
+import type { InstitutionId } from './types';
 
 export interface PhoneContact {
   display: string;
@@ -6,27 +7,28 @@ export interface PhoneContact {
   whatsapp: string;
 }
 
+/**
+ * Trust office website data sheet (30 Dec 2026): admissions calls use
+ * 97511 33133 across the four institutions. Shared enquiries and WhatsApp
+ * use 98438 08104. Retain admissions calls, route messages to the named
+ * shared WhatsApp; do not imply the admissions call number is WhatsApp-enabled.
+ */
 const admissionsPhone: PhoneContact = {
-  display: '+91 98438 08105',
-  tel: '+919843808105',
-  whatsapp: '919843808105',
-};
-
-const groupPhone: PhoneContact = {
   display: '+91 97511 33133',
   tel: '+919751133133',
-  whatsapp: '919751133133',
+  whatsapp: '919843808104',
 };
 
 export const contacts = {
   general: admissionsPhone,
   admissions: admissionsPhone,
-  group: groupPhone,
-  landlines: [
-    { label: 'Office', display: '04282-230400', tel: '04282230400' },
-    { label: 'Office (alt)', display: '04282-230580', tel: '04282230580' },
-  ],
 };
+
+/** One institution on this site, so every page uses the same admissions line. */
+export const admissionContact = (_institution?: InstitutionId): PhoneContact => admissionsPhone;
+export const institutionFromPath = (_path: string): InstitutionId | undefined => 'polytechnic';
+export const enquiryInstitution = (_path: string): InstitutionId | undefined => 'polytechnic';
+export const contextualContact = (_path: string): PhoneContact => admissionsPhone;
 
 export const site = {
   name: 'Maruthi Polytechnic College',
@@ -35,7 +37,7 @@ export const site = {
   established: '1996',
   doteCode: '508',
   descriptor:
-    'AICTE-approved technical diploma college near Attur, Salem, offering six engineering branches since 1996.',
+    'AICTE-approved diploma college near Attur, Salem, teaching six engineering branches since 1996.',
   url: 'https://www.maruthipolytechnic.com',
   groupUrl: 'https://maruthiinstitutions.org/',
   address: {
@@ -48,15 +50,14 @@ export const site = {
       'https://www.google.com/maps/dir/?api=1&destination=Maruthi%20Group%20of%20Institutions&destination_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
-  phones: [
-    { label: 'Admissions & Mobile', display: admissionsPhone.display, tel: admissionsPhone.tel },
-    { label: 'College Office', display: '04282-230400', tel: '04282230400' },
-    { label: 'Office (Line 2)', display: '04282-230580', tel: '04282230580' },
-  ],
+  phones: [{ label: 'Admissions', display: admissionsPhone.display, tel: admissionsPhone.tel }],
   primaryPhone: admissionsPhone,
   whatsapp: admissionsPhone.whatsapp,
-  email: 'maruthipolytechnic@yahoo.com',
-  officeHours: 'Please contact the college office to confirm opening hours and arrange a campus visit.',
+  whatsappDisplay: '+91 98438 08104',
+  // Current Trust office email until the college's own address is confirmed.
+  email: 'maruthiedutrust1995@gmail.com',
+  // Office opening hours are awaiting confirmation. Never display an assumed schedule.
+  officeHours: 'Please contact the office to confirm opening hours and arrange a visit.',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/maruthigroupofinstitution' },
     { label: 'Instagram', href: 'https://www.instagram.com/maruthiinstitutions/' },
@@ -66,6 +67,7 @@ export const site = {
 
 export const whatsappUrl = (
   text = 'Hello, I have an enquiry about Maruthi Polytechnic College.',
+  _institution?: InstitutionId,
 ) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export interface NavLink {
@@ -93,6 +95,7 @@ export const primaryNav: NavItem[] = [
           { label: 'About the College', href: '/about/' },
           { label: 'Vision & Mission', href: '/about/vision-mission/' },
           { label: 'Leadership & Trust', href: '/about/leadership/' },
+          { label: 'Faculty', href: '/faculty/' },
           { label: 'Campus Life (NSS, YRC, RRC)', href: '/campus-life/' },
         ],
       },
@@ -213,9 +216,10 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
       { label: 'Placement Reports', href: '/placements/' },
       { label: 'Projects & Industry', href: '/projects-industry/' },
       { label: 'Labs & Workshops', href: '/facilities/' },
-      { label: 'Hostel Facilities', href: hostel.href.replace('/campus-life/', '/facilities/') },
+      { label: 'Hostel & Buses', href: hostel.href },
       { label: 'Campus Life (NSS/YRC)', href: '/campus-life/' },
       { label: 'About the College', href: '/about/' },
+      { label: 'Faculty', href: '/faculty/' },
     ],
   },
   {

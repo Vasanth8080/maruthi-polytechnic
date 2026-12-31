@@ -66,7 +66,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     </nav>
 
     <div class="bar-actions">
-      <a class="btn btn--primary header-cta" href="/admissions/#enquire">Admission Enquiry</a>
+      <a class="btn btn--primary header-cta" href="/admissions/#enquire">Ask about a seat</a>
       <button class="menu-btn" aria-expanded="false" aria-controls="drawer" data-drawer-toggle>
         <span class="sr-only">Open menu</span>
         <span class="burger" aria-hidden="true"><span></span><span></span></span>
@@ -107,7 +107,6 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
       </ul>
       <p class="drawer-contact">
         <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
-        <a href="tel:04282230400">04282-230400</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </p>
     </nav>
@@ -120,15 +119,12 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     top: 0;
     z-index: 50;
     background: var(--paper);
-    border-bottom: 1px solid transparent;
-    transition: border-color 200ms var(--ease);
+    border-bottom: 1px solid var(--line);
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) {
     --focus: var(--lc-gold);
   }
-  .site-header.scrolled {
-    border-bottom-color: var(--line);
-  }
+
   .site-header.overlay {
     margin-bottom: calc(-1 * var(--header-h));
     background: transparent;
@@ -149,6 +145,11 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo) {
     color: #fff;
     text-shadow: 0 1px 8px rgba(10, 12, 40, 0.65);
+  }
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :is(.header-cta, .header-cta:hover) {
+    --_bg: var(--amber);
+    --_bd: var(--amber);
+    --_fg: var(--graphite);
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo-sub) {
     color: var(--lc-text);
@@ -179,7 +180,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     align-items: center;
     gap: 0.35rem;
     padding: 0.55rem 0.6rem;
-    border-radius: 8px;
+    border-radius: 0;
     font: 550 0.88rem/1 var(--f-sans);
     color: var(--ink);
     text-decoration: none;
@@ -256,7 +257,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   .mega a:not(.mega-overview) {
     display: block;
     padding: 0.5rem 0.6rem;
-    border-radius: 8px;
+    border-radius: 0;
     color: var(--ink);
     text-decoration: none;
     font-size: 0.925rem;
@@ -287,7 +288,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   .menu-btn {
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: 0;
     border: 1px solid var(--line-2);
     background: var(--surface);
     display: grid;
@@ -305,7 +306,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     right: 0;
     height: 2px;
     background: var(--ink);
-    border-radius: 2px;
+    border-radius: 0;
     transition:
       transform 240ms var(--ease),
       top 240ms var(--ease);
@@ -329,6 +330,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     inset: var(--header-h) 0 0 0;
     background: var(--paper);
     overflow-y: auto;
+    overscroll-behavior: contain;
     border-top: 1px solid var(--line);
     padding-bottom: 6rem;
     animation: drawer-in 260ms var(--ease);

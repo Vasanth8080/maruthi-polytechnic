@@ -9,12 +9,12 @@ export interface AdmissionInfo {
 }
 
 export const polytechnicAdmissions: AdmissionInfo = {
-  intro: `Admissions open every year from the ${admissionOpens}. Join the three-year diploma after Class 10, or join the second year directly after Class 12 or ITI. There is no age limit.`,
+  intro: `Admissions open every year from the ${admissionOpens}. Join the three-year diploma after Class 10, or apply for direct second-year admission if eligible after Class 12 or a two-year ITI course. There is no age limit.`,
   eligibility: [
     { route: 'After Class 10 (first year, 3 years)', detail: 'A pass in SSLC (Class 10), with any percentage. No age limit.' },
     {
       route: 'After Class 12 (direct second year, 2 years)',
-      detail: 'A pass in HSC (Class 12) in any stream, with any percentage. No age limit. Your subjects should be on the DoTE list for the year: see our <a href="/after-12th/#eligibility">After Class 12 page</a>.',
+      detail: 'A pass in HSC (Class 12) with at least three subjects from the DoTE list for the admission year. No age limit. See our <a href="/after-12th/#eligibility">After Class 12 page</a>.',
     },
     { route: 'After ITI (direct second year, 2 years)', detail: 'A pass in SSLC (Class 10) and a two-year ITI course. No age limit. We will check which branches your ITI trade fits.' },
   ],

@@ -1,212 +1,119 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/archivo/wdth.css';
 
+/*
+ * Maruthi Polytechnic College: "built here".
+ * The site shows the work itself: real photos used large, one line of text each,
+ * plenty of space and one clear action per screen.
+ * Colour: off-white paper, near-black ink, steel grey, and Polytechnic blue as the
+ * only colour (actions, links, one dark band). One family, Archivo, at two widths.
+ * The legacy token names (navy, marigold, lc-*) are kept so shared components
+ * read the new values without being rewritten.
+ */
 :root {
-  /* Palette */
-  --ink: #16241d;
-  --ink-2: #3b4a42;
-  --ink-3: #5a675f; /* ≥5:1 on paper, paper-2 and white (WCAG AA) */
-  --paper: #f6f5f0;
-  --paper-2: #ebe8dd;
-  --surface: #ffffff;
-  --line: #e0ddd2;
-  --line-2: #cbc7b8;
-  --line-input: #7d8797;
-  --focus: var(--lc-ink);
+  /* Core palette */
+  /* The accent, in two strengths: amber fills (buttons, the tape, bars) and its dark bronze for text and lines on paper. */
+  --blueprint: #9a5800;
+  --blueprint-deep: #143f73;
+  --blueprint-line: rgb(255 255 255 / 0.13);
+  --concrete: #f5f5f2;
+  --concrete-2: #eaebe6;
+  --graphite: #16191e;
+  --steel: #5d6670; /* body-secondary on concrete: 5.4:1 */
+  --steel-2: #7e8892;
+  /* The workshop floor (home page): dark field, and the amber of the walkway lines painted on Maruthi's workshop floors. */
+  --shop: var(--blueprint-deep);
+  --shop-2: #132234;
+  --shop-line: rgb(255 255 255 / 0.16);
+  --shop-text: #d5dde6;
+  --shop-muted: #a3b1c0;
+  --amber: #f4a51c;
+  --amber-hover: #ffbb45;
+  --hivis: #f4a51c; /* the accent on dark backgrounds: amber */
+  --hivis-hover: #ffbb45;
 
-  /* The one navy and the one gold. --lc-* are the values; these are the everyday names. */
-  --navy: var(--lc-ink);
-  --navy-2: var(--lc-ink-2);
-  --navy-ink: var(--lc-ink-3);
-  --marigold: var(--lc-gold);
-  --marigold-hover: #f7be6e;
+  /*
+   * Colour guide (docs/colour-guide.md). One flood colour, one partner, neutrals.
+   * The home page uses these now; other pages still read the older tokens above and below.
+   */
+  --crest: #183f96; /* Crest blue: flood bands, links and buttons on light grounds. White on it 9.6:1 */
+  --crest-hover: #13347d;
+  --crest-sky: #d6e0f5; /* Crest sky: photo frames only. Crest blue on it 7.2:1 */
+  --gold: #f4a51c; /* Wheat gold: primary buttons, the AICTE card, seat badges, dots. Night on it 8.4:1 */
+  --gold-hover: #ffbb45;
+  --night: #0e1a33; /* Night: headings and text on paper, white, sky and gold. 15.8:1 on paper */
+  --slate: #39414a; /* Slate: body text on paper and white. 9.5:1 on paper */
+  --on-crest: #ffffff;
+  --on-crest-2: #dbe3f4; /* Soft white: sublines on crest blue. 7.4:1 */
+
+  --ink: var(--graphite);
+  --ink-2: #39414a;
+  --ink-3: var(--steel);
+  --paper: var(--concrete);
+  --paper-2: var(--concrete-2);
+  --surface: #ffffff;
+  --tint: #fbefd6; /* a warm amber wash behind one section */
+  --line: #d6d9d3;
+  --line-2: #9aa1a3;
+  --line-input: #6b747c;
+  --focus: var(--blueprint);
+
+  --navy: var(--blueprint-deep);
+  --navy-2: var(--blueprint);
+  --navy-ink: var(--graphite);
+  --marigold: var(--hivis);
+  --marigold-hover: var(--hivis-hover);
   --error: #b3261e;
 
-  /* Institution colours: identity marks only, where all four appear together */
   --c-school: #2a7052;
-  --c-poly: #1f5ea8;
+  --c-poly: var(--blueprint);
   --c-edu: #74418f;
   --c-hotel: #a64b26;
-  /* Polytechnic accent: --c-poly (#1f5ea8) */
-  --accent: var(--c-poly);
+  --accent: var(--blueprint);
 
-  /* Frame system (Forest and marigold; the names say navy for history) */
-  --lc-ink: #1e4a36;
-  --lc-ink-2: #2a6047;
-  --lc-ink-3: #123123;
-  --lc-gold: #f2a341;
-  --lc-text: #e2efe6;
-  --lc-text-2: #c8dccf;
-  --lc-muted: #b8d2c2;
-  /* The same frame, shade and gold as plain RGB numbers, for see-through layers. */
-  --frame-rgb: 30 74 54;
-  --shade-rgb: 18 49 35;
-  --gold-rgb: 242 163 65;
-  /* Brand green from the Maruthi logo (the open book) and the old site.
-     Logo #00b050 for marks and fills; -ink for text on light; -on-dark for text on navy. */
+  --lc-ink: var(--ink);
+  --lc-ink-2: var(--blueprint);
+  --lc-ink-3: #0e2e55;
+  --lc-gold: var(--hivis);
+  --lc-text: #e6edf6;
+  --lc-text-2: #c9d6e8;
+  --lc-muted: #b4c6de;
+  --frame-rgb: 20 63 115;
+  --shade-rgb: 14 46 85;
+  --gold-rgb: 242 197 0;
   --brand-green: #2fa866;
-  --brand-green-ink: #1b6e42;
-  --brand-green-on-dark: #f5c784;
-  --brand-green-tint: #e4f1e8;
-  /* Institution accents that read on navy */
-  --c-school-on-dark: #8fd9b0;
-  --c-poly-on-dark: #9cc3f2;
-  --c-edu-on-dark: #d2b2e6;
-  --c-hotel-on-dark: #f2ad8a;
+  --brand-green-ink: var(--blueprint);
+  --brand-green-on-dark: var(--hivis);
+  --brand-green-tint: #dbe6f3;
+  --c-poly-on-dark: #a9c8ee;
 
-  --pending-bg: #fff4d6;
-  --pending-ink: #7a5300;
+  --pending-bg: #fff4c2;
+  --pending-ink: #6b4f00;
 
-  /* Type */
-  --f-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  /* Type: one family, two widths */
+  --f-sans: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --f-serif: var(--f-sans);
+  --f-display: var(--f-sans);
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
-  --fs-lg: 1.25rem;
+  --fs-lg: 1.1875rem;
   --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
-  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
-  --fs-3xl: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-3xl: clamp(2.75rem, 1.6rem + 5vw, 5.5rem);
 
-  /* Space & shape */
+  /* Space & shape: square corners, a machined chamfer on actions */
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  --max: 76rem;
-  --r-sm: 6px;
-  --r: 12px;
-  --r-lg: 20px;
-  --shadow: 0 1px 2px rgba(22, 36, 29, 0.06), 0 8px 24px -12px rgba(22, 36, 29, 0.18);
+  --max: 80rem;
+  --r-sm: 0;
+  --r: 0;
+  --r-lg: 0;
+  --chamfer: 0px;
+  --shadow: none;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 72px;
-}
-
-/* PREVIEW ONLY: trial palettes beside the default Forest and marigold (chosen by
-   Vasanth, 29 Dec 2026). The switcher (PaletteSwitcher.astro) sets data-palette on
-   <html>; with no attribute the site is Forest and marigold. Remove these blocks and
-   the switcher once the team is done comparing. */
-html[data-palette="navy"] {
-  /* The earlier navy and gold, kept as a trial palette. */
-  --lc-ink: #1d2266;
-  --lc-ink-2: #2a2f86;
-  --lc-ink-3: #12164a;
-  --lc-gold: #f4b740;
-  --marigold-hover: #ffd36b;
-  --lc-text: #dfe2f8;
-  --lc-text-2: #c9cdee;
-  --lc-muted: #b9bde2;
-  --brand-green: #00b050;
-  --brand-green-ink: #007a3d;
-  --brand-green-on-dark: #3fd283;
-  --brand-green-tint: #e3f6ea;
-  --paper: #f5f6fb;
-  --paper-2: #e9ebf5;
-  --line: #dcdfec;
-  --line-2: #c5cadd;
-  --ink: #16202e;
-  --ink-2: #3d4a5c;
-  --ink-3: #5a6679;
-  --frame-rgb: 29 34 102;
-  --shade-rgb: 14 17 60;
-  --gold-rgb: 244 183 64;
-}
-html[data-palette="matcha"] {
-  --lc-ink: #2f4a3a;
-  --lc-ink-2: #426652;
-  --lc-ink-3: #1f3328;
-  --lc-gold: #f2ac85;
-  --marigold-hover: #f6c1a2;
-  --lc-text: #eef3ec;
-  --lc-text-2: #d7e3d5;
-  --lc-muted: #d0ddcf;
-  --brand-green: #6a9a78;
-  --brand-green-ink: #3d6b4f;
-  --brand-green-on-dark: #cfe6c9;
-  --brand-green-tint: #e6efe4;
-  --paper: #f4f1ea;
-  --paper-2: #e9e4d8;
-  --line: #ddd7c9;
-  --line-2: #c8c1b0;
-  --ink: #1d2721;
-  --ink-2: #3f4a43;
-  --ink-3: #5b645e;
-  --frame-rgb: 47 74 58;
-  --shade-rgb: 31 51 40;
-  --gold-rgb: 242 172 133;
-}
-html[data-palette="lagoon"] {
-  --lc-ink: #123f4c;
-  --lc-ink-2: #1b5566;
-  --lc-ink-3: #0b2a33;
-  --lc-gold: #c8d84a;
-  --marigold-hover: #dbe87a;
-  --lc-text: #dcecef;
-  --lc-text-2: #c2dade;
-  --lc-muted: #a9c9cf;
-  --brand-green: #1fa58f;
-  --brand-green-ink: #0b6e7a;
-  --brand-green-on-dark: #7ed6c4;
-  --brand-green-tint: #e0f1ef;
-  --paper: #f3f7f7;
-  --paper-2: #e3eeee;
-  --line: #d6e3e3;
-  --line-2: #bccfd0;
-  --ink: #13242a;
-  --ink-2: #384a4f;
-  --ink-3: #55676c;
-  --frame-rgb: 18 63 76;
-  --shade-rgb: 11 42 51;
-  --gold-rgb: 200 216 74;
-}
-/* From Coolors' trending list (Dec 27): "Olive Garden Feast" (#283618, #606c38, #fefae0, #dda15e).
-   Ochre lifted to #e6ad68 and the cream toned down so every text pair is at least 4.5:1. */
-html[data-palette="olive"] {
-  --lc-ink: #283618;
-  --lc-ink-2: #3d4d24;
-  --lc-ink-3: #18210e;
-  --lc-gold: #e6ad68;
-  --marigold-hover: #eec28d;
-  --lc-text: #e5e9c8;
-  --lc-text-2: #d3d8b2;
-  --lc-muted: #c2c8a0;
-  --brand-green: #606c38;
-  --brand-green-ink: #4f5a2a;
-  --brand-green-on-dark: #c9d48f;
-  --brand-green-tint: #eef0d8;
-  --paper: #fbf8ea;
-  --paper-2: #f1ecd4;
-  --line: #e4dfc8;
-  --line-2: #cfc8ab;
-  --ink: #22281a;
-  --ink-2: #3e4630;
-  --ink-3: #5a604a;
-  --frame-rgb: 40 54 24;
-  --shade-rgb: 24 33 14;
-  --gold-rgb: 230 173 104;
-}
-/* From Coolors' trending list (Dec 27): "Neutral Harmony Bliss" (#3d405b, #81b29a, #f2cc8f, #f4f1de).
-   Its terracotta (#e07a5f) is only 3.4:1 on the slate, so it is left out of text and buttons. */
-html[data-palette="slate"] {
-  --lc-ink: #3d405b;
-  --lc-ink-2: #4c5070;
-  --lc-ink-3: #2a2c40;
-  --lc-gold: #f2cc8f;
-  --marigold-hover: #f7dcae;
-  --lc-text: #e8e9f2;
-  --lc-text-2: #d0d2e2;
-  --lc-muted: #c8cbdc;
-  --brand-green: #81b29a;
-  --brand-green-ink: #2f6b50;
-  --brand-green-on-dark: #a9d3bd;
-  --brand-green-tint: #e5f0ea;
-  --paper: #f7f5ea;
-  --paper-2: #ece8d6;
-  --line: #dedac6;
-  --line-2: #c9c3ab;
-  --ink: #1f2130;
-  --ink-2: #41435a;
-  --ink-3: #5d6075;
-  --frame-rgb: 61 64 91;
-  --shade-rgb: 42 44 64;
-  --gold-rgb: 242 204 143;
+  --header-h: 68px;
+  /* Graph paper: 8 mm minor, 40 mm major, in screen terms */
+  --grid-minor: 16px;
+  --grid-major: 80px;
 }
 
 *,
@@ -214,13 +121,27 @@ html[data-palette="slate"] {
 *::after {
   box-sizing: border-box;
 }
+html,
+body {
+  overflow-x: clip;
+}
+a,
+button,
+summary,
+label,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(31 94 168 / 0.15);
+}
+select {
+  background-color: var(--surface);
+  color: var(--ink);
+}
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);
-}
-/* Institution pages also keep their section bar docked under the header. */
-html:has(.inst-nav) {
-  scroll-padding-top: calc(var(--header-h) + 3rem + 1rem);
 }
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -230,10 +151,12 @@ html:has(.inst-nav) {
 body {
   margin: 0;
   font-family: var(--f-sans);
+  font-variation-settings: 'wdth' 100;
   font-size: var(--fs-base);
   line-height: 1.6;
   color: var(--ink);
   background: var(--paper);
+  font-variant-numeric: tabular-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
@@ -242,41 +165,52 @@ svg {
   display: block;
   max-width: 100%;
 }
-/* The build writes width/height on every photo to reserve its space. */
 img {
   height: auto;
 }
 a {
-  color: var(--navy-2);
+  color: var(--ink);
+  text-decoration-color: var(--amber);
   text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
+  text-decoration-thickness: 2px;
 }
 a:hover {
-  color: var(--navy-ink);
+  color: var(--ink);
+  text-decoration-color: currentColor;
 }
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--f-serif);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-variation-settings: 'wdth' 86;
+  line-height: 1.02;
+  letter-spacing: -0.022em;
   margin: 0 0 0.5em;
-  color: var(--navy-ink);
+  color: var(--graphite);
   text-wrap: balance;
 }
+/* Display headings: Archivo at its narrowest and heaviest, like stencilled lettering on a machine. */
+h1,
+h2 {
+  font-weight: 800;
+  font-variation-settings: 'wdth' 64;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
 h1 {
-  font-size: var(--fs-3xl);
+  font-size: calc(var(--fs-3xl) * 1.15);
 }
 h2 {
-  font-size: var(--fs-2xl);
+  font-size: calc(var(--fs-2xl) * 1.2);
 }
 h3 {
-  font-size: var(--fs-lg);
-  font-family: var(--f-sans);
-  font-weight: 650;
-  letter-spacing: -0.005em;
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 85;
+  line-height: 1.15;
+  letter-spacing: 0;
 }
 p {
   margin: 0 0 1em;
@@ -284,14 +218,11 @@ p {
 }
 :focus-visible {
   outline: 3px solid var(--focus);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
 }
-
-/* Dark surfaces need a light focus ring. */
 .on-dark,
 .section--navy {
-  --focus: var(--marigold);
+  --focus: var(--hivis);
 }
 
 .skip-link {
@@ -300,9 +231,8 @@ p {
   top: -4rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  background: var(--navy);
+  background: var(--graphite);
   color: #fff;
-  border-radius: var(--r-sm);
 }
 .skip-link:focus {
   top: 1rem;
@@ -316,6 +246,11 @@ p {
   white-space: nowrap;
 }
 
+/* The old drawing-sheet class: now a plain paper field, kept so pages that use it read the new look. */
+.graph {
+  background: var(--paper);
+}
+
 /* Layout primitives */
 .container {
   width: 100%;
@@ -324,7 +259,7 @@ p {
   padding-inline: var(--gutter);
 }
 .section {
-  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  padding-block: clamp(2.75rem, 1.75rem + 3.5vw, 5.25rem);
 }
 .section--tight {
   padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
@@ -333,21 +268,23 @@ p {
   background: var(--paper-2);
 }
 .section--navy {
-  background: var(--navy);
+  background: var(--blueprint-deep);
   color: var(--lc-text);
 }
 .section--navy h2,
 .section--navy h3 {
   color: #fff;
 }
+/* Section heads hang in the left columns; the content runs in the offset columns (the broken grid). */
 .section-head {
-  max-width: 44rem;
-  margin-bottom: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+  max-width: 46rem;
+  margin-bottom: clamp(1.75rem, 1rem + 2vw, 3rem);
 }
 .section-head p {
   color: var(--ink-2);
   font-size: var(--fs-lg);
   margin: 0;
+  max-width: 40rem;
 }
 .section--navy .section-head p {
   color: var(--lc-text);
@@ -358,7 +295,7 @@ p {
   max-width: 40rem;
 }
 .prose {
-  max-width: 42rem;
+  max-width: 40rem;
 }
 .prose ul {
   padding-left: 1.2rem;
@@ -369,7 +306,7 @@ p {
 
 .grid {
   display: grid;
-  gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.75rem);
 }
 .grid-2 {
   grid-template-columns: 1fr;
@@ -387,7 +324,7 @@ p {
 }
 .split {
   display: grid;
-  gap: clamp(2rem, 1rem + 4vw, 4rem);
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
   align-items: start;
 }
 @media (min-width: 900px) {
@@ -399,67 +336,106 @@ p {
   }
 }
 
-/* Buttons: gold is the one main action, normally Admission Enquiry. Everything else is outlined. */
+/* Buttons: rectangles with one machined chamfer. Hi-vis yellow is Admission Enquiry alone. */
 .btn {
-  --_bg: var(--navy);
+  --_bg: var(--graphite);
   --_fg: #fff;
-  --_bd: var(--navy);
+  --_bd: var(--graphite);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   min-height: 48px;
-  padding: 0.7rem 1.35rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--_bd);
+  padding: 0.7rem 1.4rem;
+  border: 2px solid var(--_bd);
   background: var(--_bg);
   color: var(--_fg);
-  font: 600 var(--fs-sm) / 1.2 var(--f-sans);
+  font: 700 var(--fs-sm) / 1.2 var(--f-sans);
+  font-variation-settings: 'wdth' 90;
   text-decoration: none;
   cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
   transition:
-    transform 160ms var(--ease),
-    background-color 160ms var(--ease),
-    border-color 160ms var(--ease);
+    background-color 140ms var(--ease),
+    border-color 140ms var(--ease),
+    color 140ms var(--ease),
+    transform 160ms var(--ease);
 }
 .btn:hover {
-  --_bg: var(--navy-ink);
-  --_bd: var(--navy-ink);
+  --_bg: var(--blueprint-deep);
+  --_bd: var(--blueprint-deep);
   color: var(--_fg);
+  text-decoration: none;
 }
 .btn:active {
   transform: scale(0.97);
 }
 .btn--primary {
-  --_bg: var(--marigold);
-  --_bd: var(--marigold);
-  --_fg: var(--navy);
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--ink);
 }
 .btn--primary:hover {
-  --_bg: var(--marigold-hover);
-  --_bd: var(--marigold-hover);
-  --_fg: var(--navy);
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--ink);
+}
+.btn--ink {
+  --_bg: var(--ink);
+  --_bd: var(--ink);
+  --_fg: #fff;
+}
+.btn--ink:hover {
+  --_bg: #000;
+  --_bd: #000;
+  --_fg: #fff;
+}
+.section--navy .btn--primary,
+.on-dark .btn--primary {
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--ink);
+}
+.section--navy .btn--primary:hover,
+.on-dark .btn--primary:hover {
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--ink);
+}
+/* Outlined buttons stay square: a cut corner would also cut the outline. */
+.btn--amber {
+  --_bg: var(--amber);
+  --_bd: var(--amber);
+  --_fg: var(--graphite);
+}
+.btn--amber:hover {
+  --_bg: var(--amber-hover);
+  --_bd: var(--amber-hover);
+  --_fg: var(--graphite);
 }
 .btn--secondary {
+  clip-path: none;
   --_bg: transparent;
-  --_fg: var(--navy);
-  --_bd: var(--line-2);
+  --_fg: var(--graphite);
+  --_bd: var(--graphite);
 }
 .btn--secondary:hover {
-  --_bg: var(--surface);
-  --_bd: var(--navy);
-  --_fg: var(--navy-ink);
+  --_bg: var(--graphite);
+  --_bd: var(--graphite);
+  --_fg: #fff;
 }
 .section--navy .btn--secondary,
-.on-dark .btn--secondary {
+.on-dark .btn--secondary,
+.graph .btn--secondary {
   --_fg: #fff;
-  --_bd: rgba(255, 255, 255, 0.35);
+  --_bd: rgb(255 255 255 / 0.7);
 }
 .section--navy .btn--secondary:hover,
-.on-dark .btn--secondary:hover {
-  --_bg: rgba(255, 255, 255, 0.08);
+.on-dark .btn--secondary:hover,
+.graph .btn--secondary:hover {
+  --_bg: #fff;
   --_bd: #fff;
-  --_fg: #fff;
+  --_fg: var(--blueprint-deep);
 }
 .btn-row {
   display: flex;
@@ -471,45 +447,45 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--fs-sm);
   min-height: 44px;
   text-decoration: underline;
-  text-underline-offset: 0.3em;
-  color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--amber);
+  color: var(--ink);
+}
+.link-arrow:hover {
+  text-decoration-color: currentColor;
 }
 .on-dark .link-arrow,
 .section--navy .link-arrow {
   color: #fff;
 }
 
-/* Card base: one even border, never a coloured edge */
+/* A "card" here is a drawing panel: a rule on top, no box, no shadow. */
 .card {
   position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 1.5rem;
-  transition:
-    border-color 180ms var(--ease),
-    box-shadow 180ms var(--ease),
-    transform 180ms var(--ease);
+  background: transparent;
+  border-top: 2px solid var(--graphite);
+  padding: 1rem 0 0;
 }
 .card > :last-child {
   margin-bottom: 0;
 }
-@media (max-width: 599px) {
-  .card {
-    padding: 1.05rem 1.15rem;
-  }
-}
 .card--link:hover {
-  border-color: var(--line-2);
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
+  border-top-color: var(--blueprint);
+}
+.card--link:hover h3 a {
+  color: var(--blueprint);
 }
 .card h3 {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
+}
+.card h3 a {
+  color: inherit;
+  text-decoration: none;
 }
 .card p {
   color: var(--ink-2);
@@ -521,66 +497,60 @@ p {
   inset: 0;
 }
 
-/* Tags & badges */
 .tag {
   display: inline-block;
   font-size: var(--fs-xs);
-  font-weight: 600;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-  background: var(--paper-2);
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--line-2);
   color: var(--ink-2);
 }
 .pending {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font: 600 0.72rem/1.2 var(--f-sans);
+  font: 700 0.72rem/1.2 var(--f-sans);
   padding: 0.2rem 0.5rem;
-  border-radius: 4px;
   background: var(--pending-bg);
   color: var(--pending-ink);
-  border: 1px dashed #d9a93c;
+  border: 1px dashed #b88f00;
   vertical-align: middle;
 }
 .notice {
-  border: 1px solid var(--line);
+  border-left: 4px solid var(--blueprint);
   background: var(--surface);
   padding: 1rem 1.25rem;
-  border-radius: var(--r-sm);
   font-size: var(--fs-sm);
   color: var(--ink-2);
 }
 
-/* Checklist */
+/* Checklist: a square tick box, as on an inspection sheet */
 .checklist {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 .checklist li {
   position: relative;
-  padding-left: 1.75rem;
+  padding-left: 1.7rem;
 }
 .checklist li::before {
   content: '';
   position: absolute;
   left: 0;
-  top: 0.45em;
-  width: 1rem;
-  height: 1rem;
-  border-radius: 50%;
-  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+  top: 0.4em;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid var(--blueprint);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.4' fill='none' stroke='%231f5ea8' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center/90% no-repeat;
 }
 
-/* Tables */
+/* Tables: one ink rule on top, hairlines between rows. */
 .table-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  background: var(--surface);
+  border-top: 1px solid var(--graphite);
 }
 table {
   width: 100%;
@@ -590,51 +560,82 @@ table {
 th,
 td {
   text-align: left;
-  padding: 0.85rem 1rem;
+  padding: 0.8rem 0.9rem 0.8rem 0;
   border-bottom: 1px solid var(--line);
   vertical-align: top;
 }
 th {
-  font-weight: 650;
-  color: var(--ink-2);
-  background: var(--paper);
+  font-weight: 700;
+  color: var(--graphite);
   font-size: var(--fs-xs);
+}
+thead th {
+  border-bottom: 1px solid var(--graphite);
 }
 tr:last-child td {
   border-bottom: 0;
 }
+/* Phones: wide tables become stacked rows instead of sideways scrolling. */
+@media (max-width: 640px) {
+  .table-wrap table,
+  .table-wrap tbody,
+  .table-wrap tfoot,
+  .table-wrap tr {
+    display: block;
+  }
+  .table-wrap thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .table-wrap tr {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .table-wrap th,
+  .table-wrap td {
+    display: block;
+    border: 0;
+    padding: 0.1rem 0;
+  }
+  .table-wrap th[scope='row'],
+  .table-wrap .row-head {
+    width: auto;
+  }
+}
 
-/* Steps */
+/* Steps are a real sequence, so they carry numbers, set like drawing callouts. */
 .steps {
   counter-reset: step;
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 1rem;
+  gap: 0;
+  border-top: 2px solid var(--graphite);
 }
 .steps li {
   counter-increment: step;
   position: relative;
-  padding: 1.1rem 1.25rem 1.1rem 4rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
+  padding: 1rem 0 1rem 3.75rem;
+  border-bottom: 1px solid var(--line);
 }
 .steps li::before {
   content: counter(step);
   position: absolute;
-  left: 1.1rem;
-  top: 1rem;
-  width: 2rem;
-  height: 2rem;
+  left: 0;
+  top: 0.85rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--blueprint);
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-weight: 700;
+  font-weight: 800;
   font-size: var(--fs-sm);
-  background: var(--accent);
-  color: #fff;
+  color: var(--blueprint);
 }
 .steps strong {
   display: block;
@@ -645,34 +646,11 @@ tr:last-child td {
   font-size: var(--fs-sm);
 }
 
-/* Accent word in a heading (marked *like this* in the page data, see lib/accent.ts):
-   the Nature homepage's italic serif, in the palette's green on light and its gold on dark. */
-em.acc {
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-weight: inherit;
-  color: var(--brand-green-ink);
-}
-.on-dark em.acc,
-.section--navy em.acc {
-  color: var(--lc-gold);
-}
-
 /* Motion */
 /* Sections are visible by default. The fade only applies once the page's
    script has started (html.js), so a slow phone never shows blank space. */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal {
-    opacity: 0;
-    transform: translateY(8px);
-    transition:
-      opacity 400ms var(--ease),
-      transform 400ms var(--ease);
-  }
-  .js .reveal.is-in {
-    opacity: 1;
-    transform: none;
-  }
+  /* One orchestrated moment lives on the homepage; sections do not fade in one by one. */
 }
 
 /* Space for the mobile bottom action bar */
@@ -690,10 +668,8 @@ em.acc {
   margin: 0 0 1rem;
 }
 .facts-row > div {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--r);
-  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--blueprint);
+  padding: 0.25rem 0 0.25rem 0.9rem;
 }
 .facts-row dt {
   font-size: var(--fs-xs);
@@ -702,7 +678,10 @@ em.acc {
 }
 .facts-row dd {
   margin: 0.25rem 0 0;
-  font-weight: 600;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 85;
+  font-size: 1.05rem;
+  line-height: 1.3;
 }
 
 /* A long email address wraps inside running text on a small phone. */

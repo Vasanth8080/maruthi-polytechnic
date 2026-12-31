@@ -13,8 +13,7 @@ const message = 'Hello, I would like to enquire about admissions at Maruthi Poly
   <h3>{heading}</h3>
   <p class="inst">{site.name}</p>
   <ul>
-    <li><span>Admissions &amp; Mobile</span><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
-    <li><span>College Office Landlines</span><a href="tel:04282230400">04282-230400</a> · <a href="tel:04282230580">04282-230580</a></li>
+    <li><span>Admissions</span><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
     <li><span>WhatsApp</span><a href={whatsappUrl(message)} target="_blank" rel="noopener">Message on WhatsApp</a></li>
     <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
     <li><span>Office hours</span>{site.officeHours}</li>

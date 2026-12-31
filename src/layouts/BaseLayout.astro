@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import archivoLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
@@ -46,7 +47,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#123123" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/images/logos/polytechnic-200.png" type="image/png" />
     <link rel="apple-touch-icon" href="/images/logos/polytechnic-200.png" />
     <meta property="og:type" content="website" />

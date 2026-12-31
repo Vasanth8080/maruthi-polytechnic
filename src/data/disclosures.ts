@@ -26,7 +26,7 @@ export const statutoryCommittees: StatutoryCommittee[] = [
       'Investigates any reported incident promptly and recommends disciplinary action as per Government and AICTE norms.',
     ],
     reportingMechanism:
-      'Students or parents can report any incident immediately to the Principal’s Office, any HOD, or on +91 98438 08105 / 04282-230400, or via the National Anti-Ragging Helpline (1800-180-5522).',
+      'Students or parents can report any incident immediately to the Principal’s Office, any HOD, or on the admissions line +91 97511 33133, or via the National Anti-Ragging Helpline (1800-180-5522).',
     membersStatus: 'PENDING',
     membersNote: 'Current academic-year committee roster and member names are awaiting office confirmation for 2026–27.',
   },
@@ -42,7 +42,7 @@ export const statutoryCommittees: StatutoryCommittee[] = [
       'Maintains a record of grievances received and action taken.',
     ],
     reportingMechanism:
-      'Grievances may be submitted in writing to the Grievance Redressal Cell at the college office or emailed to maruthipolytechnic@yahoo.com.',
+      'Grievances may be submitted in writing to the Grievance Redressal Cell at the college office.',
     membersStatus: 'PENDING',
     membersNote: 'Current academic-year GRC member roster and Ombudsperson details are awaiting office confirmation for 2026–27.',
   },
@@ -58,7 +58,7 @@ export const statutoryCommittees: StatutoryCommittee[] = [
       'Recommends supportive and corrective measures while protecting complainant confidentiality.',
     ],
     reportingMechanism:
-      'Complaints can be submitted directly to the Presiding Officer / ICC Cell through the college office or emailed to maruthipolytechnic@yahoo.com.',
+      'Complaints can be submitted directly to the Presiding Officer / ICC Cell through the college office, in confidence.',
     membersStatus: 'PENDING',
     membersNote: 'Current academic-year ICC presiding officer, faculty, counsellor and student representative names are awaiting office confirmation for 2026–27.',
   },
@@ -74,7 +74,7 @@ export const statutoryCommittees: StatutoryCommittee[] = [
       'Monitors equal opportunity and zero-discrimination compliance across all departments.',
     ],
     reportingMechanism:
-      'Students may approach the SC/ST Committee Coordinator at the college office, call 04282-230400, or email maruthipolytechnic@yahoo.com.',
+      'Students may approach the SC/ST Committee Coordinator at the college office, or call +91 97511 33133.',
     membersStatus: 'PENDING',
     membersNote: 'Current academic-year SC/ST Committee member roster is awaiting office confirmation for 2026–27.',
   },
@@ -108,5 +108,5 @@ export const disclosureSummary = [
   { label: 'AICTE Application ID (2026–27)', value: aicteApproval.applicationId },
   { label: 'AICTE EOA File No. (2026–27)', value: `${aicteApproval.fileNo} (dated ${aicteApproval.date})` },
   { label: 'AICTE Region', value: aicteApproval.region },
-  { label: 'Contact', value: '04282-230400, 04282-230580, +91 98438 08105 · maruthipolytechnic@yahoo.com' },
+  { label: 'Admissions contact', value: '+91 97511 33133' },
 ];

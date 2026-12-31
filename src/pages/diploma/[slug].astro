@@ -1,0 +1,210 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { diplomaBranches, type DiplomaBranch } from '../../data/programmes';
+import { v } from '../../lib/verify';
+import { branchLabPhotos, branchPhotos, branchWorkPhotos, photos } from '../../data/media';
+import FramedPhoto from '../../components/FramedPhoto.astro';
+import { branchOffice, type BranchSlug } from '../../data/polytechnicOffice';
+
+export const getStaticPaths = (() => diplomaBranches.map((b) => ({ params: { slug: b.slug }, props: { branch: b } }))) satisfies GetStaticPaths;
+interface Props { branch: DiplomaBranch }
+const { branch: b } = Astro.props;
+const intake = v(b.intake);
+const duration = v(b.duration);
+const others = diplomaBranches.filter((x) => x.slug !== b.slug);
+const office = branchOffice[b.slug as BranchSlug];
+const work = branchWorkPhotos[b.slug] ?? {};
+const workCards = 1 + office.visits.length;
+const [hero, second] = branchPhotos[b.slug] ?? [photos.polyStudents, photos.polyBuilding];
+const newLabs = branchLabPhotos[b.slug] ?? [];
+// The newest lab photo goes in the 'see the labs' panel; the rest sit under the lab list.
+const labPanel = newLabs[0] ?? second;
+const labPhotos = newLabs.slice(1);
+const learningExamples: Record<string, [string, string, string]> = {
+  "mechanical-engineering": [
+    "From a machine part to a working system",
+    "Imagine studying a part from a pump or production machine: reading its drawing, measuring it, choosing a material and thinking about how it is manufactured. These are connections between engineering theory and workshop practice.",
+    "Manufacturing and maintenance skills are relevant to industries around Salem, from workshops to processing plants. Further study in mechanical engineering can deepen your understanding of design, thermal systems and production."
+  ],
+  "electrical-electronics-engineering": [
+    "Understand the power behind everyday industry",
+    "Imagine studying why an electric motor drives a machine, how a circuit is protected and how control systems help a process operate consistently. Circuit theory becomes meaningful when connected to testing and measurement.",
+    "Electrical skills are relevant to manufacturing, buildings, power and maintenance. Further engineering study can deepen your understanding of power systems and automation."
+  ],
+  "electronics-communication-engineering": [
+    "From a small circuit to an intelligent device",
+    "Imagine building a simple sensor circuit, measuring its output and using a microcontroller to interpret a signal. Troubleshooting helps you learn why an electronic device works.",
+    "Electronics skills are relevant to equipment service, communication networks and embedded systems. An engineering degree can extend these foundations into more advanced electronics and communications."
+  ],
+  "automobile-engineering": [
+    "Discover what makes a vehicle work",
+    "Imagine tracing how an engine, transmission and electrical system work together. Studying a vehicle system helps connect mechanics, troubleshooting and service practice.",
+    "Automobile skills are relevant to service centres, workshops and vehicle manufacturing. Mechanical or automobile engineering study can broaden understanding of vehicle design and technology."
+  ],
+  "computer-engineering": [
+    "Build something with the code you learn",
+    "Imagine writing a small program to record inventory, designing a simple webpage and testing why a network connection fails. Programming becomes more useful when you can solve a real problem.",
+    "Computer skills are relevant to software support, networks, testing and technical operations. Further study in computing can build on programming foundations and introduce more complex algorithms and systems."
+  ],
+  "civil-engineering": [
+    "See how a drawing becomes a built structure",
+    "Imagine measuring a plot, preparing a drawing, estimating materials and studying the strength of a construction material. Surveying and calculation connect classroom concepts with field work.",
+    "Civil skills are relevant to survey, site and infrastructure work. An engineering degree can extend these foundations into structural design, construction management and infrastructure."
+  ]
+};
+const example = learningExamples[b.slug];
+---
+
+<BaseLayout title={b.officialName} description={`${b.officialName} at Maruthi Polytechnic College: what you'll learn, labs and workshops, and career routes.`} crumbs={[{ label: 'Diploma Programmes', href: '/programmes/' }, { label: b.shortName }]}>
+  <PageHero title={b.interest} lede={`The ${b.officialName}: ${b.descriptor.charAt(0).toLowerCase()}${b.descriptor.slice(1)} Join after Class 10. Eligible Class 12 and ITI candidates can apply for direct second-year admission.`} primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} />
+
+  <Section tight variant="alt">
+    <dl class="facts-row">
+      <div><dt>Duration</dt><dd>{duration ?? '3 years'}</dd></div>
+      <div><dt>Entry</dt><dd>After Class 10, or direct second year for eligible Class 12 and ITI candidates</dd></div>
+      {intake ? <div><dt>Seats ({b.activeYear})</dt><dd>{intake} in the first year, approved by AICTE</dd></div> : null}
+      <div><dt>Direct second year</dt><dd>{b.lateralSeats} seats for Class 12 and ITI students</dd></div>
+    </dl>
+  </Section>
+
+  {example && <Section title={example[0]}>
+    <div class="prose"><p>{example[1]}</p><p>{example[2]}</p><p><a class="link-arrow" href="/diploma-to-engineering/">Plan your route from diploma to engineering</a></p></div>
+  </Section>}
+
+  <Section srTitle="What the diploma covers">
+    <div class="grid grid-2">
+      <div class="card"><h3>What you'll learn</h3><ul class="checklist">{b.youWillLearn.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="card"><h3>Where it can lead</h3><ul class="checklist">{b.careers.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </Section>
+
+  <Section id="labs" variant="alt" title={`The ${b.shortName} labs`} intro={`Where you will practise: ${b.labs.length} labs and workshops, and the machines and kits you will learn on.`}>
+    <div class="grid grid-2">
+      <div class="card"><h3>{b.labs.length} labs and workshops</h3><ul class="checklist">{b.labs.map((x) => <li>{x}</li>)}</ul></div>
+      <div class="card"><h3>Major equipment</h3><ul class="kit">{b.equipment.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+    {labPhotos.length > 0 && (
+      <div class:list={[{ grid: labPhotos.length > 1, 'grid-2': labPhotos.length > 1 }, 'lab-photos']}>
+        {labPhotos.map((ph) => <FramedPhoto photo={ph} ratio={labPhotos.length > 1 ? '4 / 3' : '16 / 9'} />)}
+      </div>
+    )}
+    <p class="fine">First-year labs (physics, chemistry, English communication, engineering practice and drafting) are shared by every branch. <a href="/facilities/">All labs and workshops</a></p>
+  </Section>
+
+  <Section variant="alt" title={`Recent work by ${b.shortName} students`}>
+    <div class:list={['grid', workCards > 2 ? 'grid-3' : 'grid-2']}>
+      <div class="card">
+        {work.project && <div class="work-img"><FramedPhoto photo={work.project} ratio="4 / 3" /></div>}
+        <h3>{office.project.title}</h3>
+        <p class="meta">Final-year project</p>
+        <p>{office.project.text}</p>
+      </div>
+      {office.visits.map((x) => {
+        const ph = x.kind === 'Industrial visit' ? work.visit : work.internship;
+        return (
+          <div class="card">
+            {ph && <div class="work-img"><FramedPhoto photo={ph} ratio="4 / 3" /></div>}
+            <h3>{x.where}</h3>
+            <p class="meta">{x.kind} in the {x.year.toLowerCase()}: {x.when}, {x.duration.toLowerCase()}</p>
+          </div>
+        );
+      })}
+    </div>
+    <p class="fine"><a href="/projects-industry/">Projects and industry visits in every branch</a></p>
+  </Section>
+
+  <Section title="What you study, year by year" intro="From the State syllabus for all Tamil Nadu polytechnics (Regulation 2023). These are the main subjects, not the full list.">
+    <ol class="steps years">
+      <li><strong>First year, common to every branch</strong><span>Maths, Physics, Chemistry, English, Tamil, drawing, workshop practice and computer skills.</span></li>
+      <li><strong>Second year</strong><span>{b.subjects.second.join(', ')}.</span></li>
+      <li><strong>Third year, first half</strong><span>{b.subjects.third.join(', ')}, and one subject you choose. Before this, two weeks of industrial training in the summer holidays.</span></li>
+      <li><strong>Third year, last half</strong><span>One more subject you choose, and a 540-hour internship, fellowship, industrial training or project in the college.</span></li>
+    </ol>
+    <p class="fine">Subjects you may choose from include {b.subjects.electives.join(', ')}. The college decides which of them run each year. <a href="https://dte.tn.gov.in/diploma-syllabus" target="_blank" rel="noopener">Full syllabus: Directorate of Technical Education</a></p>
+  </Section>
+
+  <Section variant="alt">
+    <div class="split split--even">
+      <img class="lab" src={labPanel.src} alt={labPanel.alt} loading="lazy" decoding="async" />
+      <div>
+        <h2>See the {b.shortName} labs before you decide</h2>
+        <p>Bring your parents during office hours. You can look at the equipment, ask what students do in a normal week and talk to the faculty.</p>
+        <p><a class="link-arrow" href="/facilities/">All labs and workshops</a></p>
+        <p><a class="link-arrow" href="/scholarships/">Scholarships for diploma students</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section title="Other branches">
+    <ul class="chips">{others.map((o) => <li><a href={o.url}>{o.shortName}</a></li>)}</ul>
+  </Section>
+
+  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Placement results', href: '/placements/' }} />
+</BaseLayout>
+
+<style>
+  .lab {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r);
+  }
+  .fine {
+    margin: 1.25rem 0 0;
+    max-width: 48rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .kit {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .kit li {
+    padding: 0.35rem 0.75rem;
+    border-radius: 0;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    font-size: var(--fs-sm);
+  }
+  .lab-photos {
+    margin-top: 1.25rem;
+  }
+  .work-img {
+    margin-bottom: 0.85rem;
+  }
+  .meta {
+    margin: 0.25rem 0 0.6rem;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+  .chips {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chips a {
+    display: inline-block;
+    padding: 0.55rem 1rem;
+    border-radius: 0;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    text-decoration: none;
+    color: var(--navy-ink);
+    font-weight: 600;
+  }
+  .chips a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

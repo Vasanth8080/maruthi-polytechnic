@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description="Terms for using the Maruthi Polytechnic College website and its admissions, programme and institutional information."
+  crumbs={[{ label: 'Terms of Use' }]}
+>
+  <PageHero
+    title="Terms of Use"
+    lede="These terms explain how the information on this website should be used, especially for admissions and programme decisions."
+  />
+
+  <Section variant="alt">
+    <div class="prose legal">
+      <p><strong>Last updated:</strong> 24 September 2026</p>
+
+      <h2>Information, not an admission offer</h2>
+      <p>The website is intended to help students and families understand Maruthi Polytechnic College, its diploma pathways and the admission process. Website content by itself is not an admission offer, seat confirmation, scholarship sanction or guarantee of eligibility.</p>
+
+      <h2>Verify year-specific details</h2>
+      <p>Admission rules, sanctioned intake, fees, approval status, academic calendars and eligibility requirements can change. Applicants should confirm the details that apply to their academic year with the institution before making a final decision or payment.</p>
+
+      <h2>Verified and pending information</h2>
+      <p>Maruthi’s website is designed to separate verified factual records from information that still requires confirmation. Pages may be updated when new approval orders, academic-year documents or institution records become available.</p>
+
+      <h2>External links</h2>
+      <p>Links to regulators, social platforms, WhatsApp, maps, alumni services or other external websites are provided for convenience. The college does not control the availability, security or content of third-party services.</p>
+
+      <h2>Website content and intellectual property</h2>
+      <p>Unless otherwise stated, text, institutional branding, original photographs and other content on this website are intended for the college’s and the Maruthi Educational Trust’s own communication. They should not be copied or presented in a way that falsely suggests endorsement, affiliation or admission authority.</p>
+
+      <h2>Accuracy and availability</h2>
+      <p>We aim to keep public information accurate and current, but website access may occasionally be interrupted and errors may occur. If a website statement conflicts with a current official order, recognition document or written communication issued by the relevant authority or institution, the official document should be relied upon.</p>
+
+      <h2>Acceptable use</h2>
+      <p>Do not attempt to interfere with the website, gain unauthorised access, submit malicious content, impersonate another person or use institutional contact channels for unlawful or abusive activity.</p>
+
+      <h2>Questions</h2>
+      <p>For clarification about admissions or institutional information, use the <a href="/contact/">Contact page</a>.</p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .legal {
+    max-width: 52rem;
+  }
+  .legal h2 {
+    margin-top: 2rem;
+    font-size: var(--fs-xl);
+  }
+</style>
