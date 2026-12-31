@@ -1415,4 +1415,79 @@ const cutout = {
       align-items: center;
     }
   }
+
+  /* Intermediate widths: a balanced single-column cover on tablets, then a
+     compact two-column composition before the full desktop art direction. */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .hero-in {
+      max-width: 48rem;
+      padding-block: 2rem;
+      gap: 1.5rem;
+    }
+    .hero h1 { font-size: clamp(3rem, 2rem + 3vw, 4.4rem); }
+    .hero-art {
+      width: 100%;
+      max-width: none;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.6rem;
+      --r: 1rem;
+    }
+    .frame { grid-area: 1 / 1 / 2 / -1; }
+    .notch { display: contents; }
+    .notch::before, .notch::after { display: none; }
+    .notch-start .fact, .notch-end .fact {
+      width: auto;
+      min-width: 0;
+      padding: 0.7rem;
+      font-size: 0.8125rem;
+    }
+    .fact b { font-size: 1.8rem; }
+    .fact-aicte b { font-size: 1.3rem; }
+    .decision-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      max-width: 48rem;
+    }
+    .decision h2 { max-width: 24ch; }
+    .route { grid-template-columns: 1fr; gap: 2rem; }
+    .stop {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-rows: auto auto auto 1fr;
+      gap: 0.4rem 1.3rem;
+      align-items: start;
+    }
+    .stop img {
+      grid-area: 1 / 1 / 5 / 2;
+      width: 100%;
+      align-self: start;
+    }
+    .stop h3 { margin-top: 0; }
+    .stop .links { margin-top: 0.3rem; }
+  }
+  @media (min-width: 860px) and (max-width: 1023px) {
+    .hero-in {
+      max-width: 84rem;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 4.8vw, 3.35rem);
+      text-wrap: wrap;
+    }
+    .hero-act { gap: 0.6rem; }
+    .hero-act a {
+      font-size: 0.9rem;
+      padding-inline: 0.9rem;
+      min-height: 48px;
+    }
+    .hero-art { gap: 0.45rem; }
+    .notch-start .fact, .notch-end .fact { padding: 0.6rem; }
+    .decision-grid {
+      max-width: 84rem;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: start;
+      gap: 1.8rem;
+    }
+  }
 </style>
