@@ -8,50 +8,49 @@ import { latestPlacement, topRecruiters } from '../lib/placements';
 import { v } from '../lib/verify';
 import { site } from '../data/site';
 import { hostel } from '../data/hostel';
-import { aicteApproval, branchOffice, firstYearLabs, totalIntake, totalLateral, type BranchSlug } from '../data/polytechnicOffice';
+import { aicteApproval, branchOffice, firstYearLabs, totalIntake, totalLateral, beProgression, beTotals, type BranchSlug } from '../data/polytechnicOffice';
 
 /*
- * Home page. Colour follows docs/colour-guide.md: crest blue floods the opening, the hiring row, the campus and the
+ * Home page. Colour follows docs/colour-guide.md: crest blue floods the opening, the outcomes, the campus and the
  * WhatsApp question, edge to edge; the other sections sit on paper or white with crest blue and night as ink.
  * The opening: a big white headline on crest blue, and two of our Civil students cut out and standing in a pale sky
  * frame, their heads rising out of its top. Two notches are cut from the frame's bottom corners, and the fact cards sit
  * in them, so the frame and the cards read as one built piece.
  */
 
-/** The 2025–26 placement report: the companies that hired our students, with one dot for each student. */
+/** Two documented outcomes, with their own reporting periods and source links. */
 const placed = latestPlacement?.placedStudents ?? 0;
 const hiredBy = topRecruiters.map((r) => ({ name: r.name, placed: r.placed }));
 const otherHires = placed - hiredBy.reduce((n, r) => n + r.placed, 0);
 if (otherHires > 0) hiredBy.push({ name: 'Other companies', placed: otherHires });
 const report = placementReports.find((r) => r.year === latestPlacement?.academicYear);
+const degreeEntries = beTotals.reduce((sum, count) => sum + count, 0);
+const degreePeriod = '2023–26 diploma batches';
 
-/** Where you start. A real sequence, so the steps are numbered. */
+/** Independent entry choices, with the year each route begins. */
 const stops = [
   {
-    n: '01',
-    title: 'After Class 10, start in Year 1',
-    text: `Physics, chemistry, English, drawing and workshop practice in ${firstYearLabs.length} first-year labs, the same for every branch. Your branch’s own subjects and labs follow in Years 2 and 3.`,
+    n: 'Year 1',
+    title: 'After Class 10',
+    text: `Start a three-year diploma. Build your foundation in ${firstYearLabs.length} first-year labs, then study your chosen engineering branch.`,
     links: [{ label: 'Joining after Class 10', href: '/after-10th/' }],
     photo: photos.polyChemistryLab,
     pos: '50% 45%',
   },
   {
-    n: '02',
-    title: 'Eligible Class 12 or ITI: start in Year 2',
-    text: `This is lateral entry: eligible candidates start directly in their branch’s second year under the DoTE rules. The ${aicteApproval.academicYear} approval records ${totalLateral} second-year seats across six branches.`,
-    links: [
-      { label: 'Joining after Class 12', href: '/after-12th/' },
-      { label: 'Joining after ITI', href: '/after-iti/' },
-    ],
-    photo: polyWork.visitSystech1,
+    n: 'Year 2',
+    title: 'After Class 12',
+    text: 'Eligible students who passed any three subjects on the DoTE list can apply for direct second-year entry and complete the diploma in two years.',
+    links: [{ label: 'Joining after Class 12', href: '/after-12th/' }],
+    photo: photos.polyComputerRows,
     pos: '50% 40%',
   },
   {
-    n: '03',
-    title: 'After three years, a job or B.E.',
-    text: 'Work through the campus drives, or join the second year of B.E. or B.Tech through lateral entry. The last semester is 540 hours of internship, industrial training or project work.',
-    links: [{ label: 'From diploma to B.E.', href: '/diploma-to-engineering/' }],
-    photo: photos.polyPlacementOffers,
+    n: 'Year 2',
+    title: 'After ITI',
+    text: 'Passed Class 10 and an eligible two-year ITI course? Apply for direct second-year entry in a suitable branch under DoTE rules.',
+    links: [{ label: 'Joining after ITI', href: '/after-iti/' }],
+    photo: photos.polyMilling,
     pos: '50% 35%',
   },
 ];
@@ -85,7 +84,7 @@ const faqs = marketingPolytechnicFaqs.flatMap((f) => {
   return a ? [{ q: f.q, a }] : [];
 });
 /** The questions parents ask first; the rest open below them. */
-const firstQs = ['Is there a college bus near me?', 'I have finished ITI. Where do I start?', 'How do I choose the right branch?', 'Can I become an engineer through a diploma?'];
+const firstQs = ['Can I get help with the cost of studying?', 'Is there a college bus near me?', 'How do I choose the right branch?', 'Can I become an engineer through a diploma?'];
 const topFaqs = firstQs.flatMap((q) => faqs.filter((f) => f.q === q));
 const moreFaqs = faqs.filter((f) => !firstQs.includes(f.q));
 
@@ -106,13 +105,13 @@ const cutout = {
   <section class="hero flood" aria-labelledby="hero-h">
     <div class="hero-in">
       <div class="hero-copy">
-        <h1 id="hero-h">A diploma near Attur, then a job or B.E.</h1>
+        <h1 id="hero-h">Start engineering after Class 10.</h1>
         <p class="hero-line">
-          Three years of engineering. Start after Class 10, or apply for second-year entry if eligible after Class 12 or ITI. Hostel on campus, and college buses from nearby towns.
+          Six engineering diplomas near Attur. Learn in labs and workshops, prepare for an industry career, or apply for B.E./B.Tech lateral entry.
         </p>
         <p class="hero-act">
-          <a class="btn-main" href="#ask">Ask about a seat</a>
-          <a class="btn-quiet" href="/programmes/">See the six diplomas</a>
+          <a class="btn-main" href="/programmes/">Explore six diplomas</a>
+          <a class="btn-quiet" href="#ask">Admission enquiry</a>
         </p>
       </div>
 
@@ -129,67 +128,42 @@ const cutout = {
               </p>
             )
           }
-          <p class="fact fact-aicte">
-            <b>AICTE</b>
-            <span>approved for <span class="nowrap">{aicteApproval.academicYear}</span></span>
+          <p class="fact fact-degree">
+            <b>{degreeEntries}</b>
+            <span>B.E./B.Tech admissions, 2023–26 batches</span>
           </p>
         </div>
         <div class="notch notch-end">
-          <p class="fact fact-seats">
-            <b>{totalIntake}</b>
-            <span>first-year seats, <span class="nowrap">{aicteApproval.academicYear}</span></span>
+          <p class="fact fact-aicte">
+            <b>AICTE</b>
+            <span>approved for <span class="nowrap">{aicteApproval.academicYear}</span></span>
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  {
-    latestPlacement && (
-      <section class="hired flood" aria-labelledby="hired-h">
-        <div class="wrap">
-          <div class="hired-head">
-            <h2 id="hired-h">
-              These companies hired {placed} of our students in {latestPlacement.academicYear}
-            </h2>
-            {report && (
-              <p class="links">
-                <a href={report.href}>Placement report {report.year} (PDF)</a>
-              </p>
-            )}
-          </div>
-          <ol class="firms">
-            {hiredBy.map((h) => (
-              <li class="firm">
-                <p class="firm-name">{h.name}</p>
-                <p class="firm-n">
-                  <b>{h.placed}</b> students
-                </p>
-                <span class="dots" aria-hidden="true">
-                  {Array.from({ length: h.placed }, () => (
-                    <i />
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ol>
-          <p class="hired-key">Each dot is one student.</p>
-        </div>
-      </section>
-    )
-  }
+  <section class="decision" aria-labelledby="decision-h">
+    <div class="wrap decision-grid">
+      <h2 id="decision-h">Why choose a diploma after Class 10?</h2>
+      <div>
+        <p>Start studying engineering straight after SSLC. After a three-year diploma, you have a technical qualification and can choose to apply for jobs or direct second-year B.E./B.Tech admission, subject to eligibility and available seats.</p>
+        <p class="links"><a href="/why-diploma/">Compare a diploma with Class 11 and 12</a></p>
+      </div>
+    </div>
+  </section>
 
   <section class="path" aria-labelledby="path-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="path-h">Where you start depends on what you have passed</h2>
-        <p>Every route ends the same way: a diploma from the {aicteApproval.affiliation}, and the choice of a job or B.E.</p>
+        <h2 id="path-h">Find your starting point</h2>
+        <p>Choose the route that matches your qualifications. The {aicteApproval.academicYear} approval records {totalLateral} direct second-year seats across the six branches.</p>
       </div>
       <ol class="route">
         {
           stops.map((s) => (
             <li class="stop">
-              <span class="route-n" aria-hidden="true">
+              <span class="route-n">
                 {s.n}
               </span>
               <img src={s.photo.src} alt={s.photo.alt} width="640" height="480" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
@@ -240,6 +214,47 @@ const cutout = {
     </div>
   </section>
 
+  <section class="practice" aria-labelledby="practice-h">
+    <div class="wrap practice-grid">
+      <figure class="practice-photo">
+        <img src={polyWork.internMech2.src} alt={polyWork.internMech2.alt} width="640" height="480" loading="lazy" decoding="async" />
+        <figcaption>Mechanical student during the May 2026 internship</figcaption>
+      </figure>
+      <div>
+        <h2 id="practice-h">Learn by doing</h2>
+        <p>Laboratories, workshops and technical projects are part of the diploma curriculum. The final semester includes <strong>540 hours</strong> of internship, industrial training or project work.</p>
+        <p class="links"><a href="/learn-by-doing/">See how you will learn</a><a href="/projects-industry/">Explore projects and industry visits</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hired flood" aria-labelledby="hired-h">
+    <div class="wrap">
+      <div class="hired-head">
+        <h2 id="hired-h">Two routes after your diploma</h2>
+        <p>These are recorded student outcomes, not guaranteed jobs or degree seats.</p>
+      </div>
+      <div class="outcomes-grid">
+        <article class="outcome">
+          <h3>Build an industry career</h3>
+          {latestPlacement && <p>{placed} students placed in {latestPlacement.academicYear}:</p>}
+          <ul class="firms">
+            {hiredBy.map((h) => <li class="firm"><span>{h.name}</span><strong>{h.placed}</strong></li>)}
+          </ul>
+          <p class="links"><a href="/placements/">Explore placement records</a>{report && <a href={report.href}>{report.year} report (PDF)</a>}</p>
+        </article>
+        <article class="outcome">
+          <h3>Continue to B.E./B.Tech</h3>
+          <p>{degreeEntries} recorded admissions at these five institutions across the {degreePeriod}:</p>
+          <ul class="degree-colleges">
+            {beProgression.colleges.map((c) => <li>{c.name}</li>)}
+          </ul>
+          <p class="links"><a href="/diploma-to-engineering/">Explore lateral entry and degree admissions</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="proof" aria-label="Approval and affiliation">
     <ul class="wrap">
       <li><b>AICTE approval letter</b> dated {aicteApproval.date}</li>
@@ -252,9 +267,13 @@ const cutout = {
   <section class="campus flood" aria-labelledby="campus-h">
     <div class="wrap">
       <div class="campus-top">
-        <h2 id="campus-h">Hostel on campus, buses to your town</h2>
+        <h2 id="campus-h">Plan your study and stay</h2>
         <div class="campus-copy">
           <dl class="campus-list">
+            <div>
+              <dt>Fees and scholarships</dt>
+              <dd>Ask the admissions office for current fees in writing and explore government assistance schemes for eligible students.</dd>
+            </div>
             <div>
               <dt>Hostel for boys and girls</dt>
               <dd>{hostel.separate}</dd>
@@ -269,6 +288,7 @@ const cutout = {
             </div>
           </dl>
           <p class="links">
+            <a href="/scholarships/">Scholarships</a>
             <a href={hostel.href}>Hostel and buses</a>
             <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a>
           </p>
@@ -388,6 +408,8 @@ const cutout = {
    */
   .hero,
   .hired,
+  .decision,
+  .practice,
   .path,
   .courses,
   .proof,
@@ -487,22 +509,22 @@ const cutout = {
     margin-inline: auto;
     padding: clamp(2rem, 1rem + 4vw, 4.5rem) var(--pad) clamp(2rem, 1rem + 3vw, 3.5rem);
     display: grid;
-    gap: clamp(2rem, 1rem + 3vw, 3rem);
+    gap: clamp(1.25rem, 1rem + 2vw, 2.5rem);
   }
   .hero h1 {
     margin: 0;
     font-variation-settings: 'wdth' 100;
     font-weight: 800;
-    font-size: clamp(2.85rem, 1.6rem + 5vw, 6.25rem);
+    font-size: clamp(2.2rem, 1.3rem + 4.5vw, 6.25rem);
     line-height: 0.95;
     letter-spacing: -0.035em;
     word-spacing: 0.04em;
     color: var(--on-crest);
-    max-width: 11ch;
+    max-width: 16ch;
     text-wrap: balance;
   }
   .hero-line {
-    margin: clamp(1.1rem, 0.8rem + 1vw, 1.75rem) 0 0;
+    margin: clamp(0.85rem, 0.65rem + 0.7vw, 1.5rem) 0 0;
     max-width: 42ch;
     font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
     line-height: 1.5;
@@ -512,7 +534,7 @@ const cutout = {
     display: flex;
     flex-wrap: wrap;
     gap: 0.6rem;
-    margin: clamp(1.5rem, 1.2rem + 1vw, 2.25rem) 0 0;
+    margin: clamp(1.05rem, 0.9rem + 0.7vw, 1.8rem) 0 0;
   }
   .btn-main,
   .btn-quiet {
@@ -617,7 +639,7 @@ const cutout = {
     right: 100%;
     bottom: 0;
   }
-  /* Phones: the 179 and AICTE cards stand in a row under the frame; only the seats card sits in a notch. */
+  /* Phones: all three facts sit below the photograph instead of covering it. */
   .notch-start {
     margin-top: var(--gap);
   }
@@ -657,20 +679,51 @@ const cutout = {
     font-size: 1.45rem;
     letter-spacing: -0.01em;
   }
-  .fact-seats {
+  .notch-end .fact {
     width: 7.5rem;
   }
   @media (max-width: 599px) {
-    .fact-seats b {
-      font-size: 1.6rem;
+    .hero-in {
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+      gap: 1.1rem;
     }
-    .fact-seats {
-      padding: 0.55rem 0.75rem 0.6rem;
-      font-size: 0.8125rem;
+    .hero-act {
+      gap: 0.45rem;
     }
+    .btn-main, .btn-quiet {
+      padding: 0.65rem 0.7rem;
+      min-height: 48px;
+      font-size: 0.875rem;
+    }
+    .hero-art {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+      --r: 0.9rem;
+    }
+    .frame {
+      grid-area: 1 / 1 / 2 / -1;
+    }
+    .notch {
+      display: contents;
+    }
+    .notch::before, .notch::after {
+      display: none;
+    }
+    .fact {
+      min-width: 0;
+      width: auto;
+      padding: 0.5rem;
+      font-size: 0.75rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+    .fact b { font-size: 1.55rem; }
+    .fact-aicte b { font-size: 1.1rem; }
+    .notch-end .fact { width: auto; }
   }
 
-  /* Tablets and up: both bottom corners are notched, 179 and AICTE on the left and the seats on the right. */
+  /* Tablets and up: outcomes on the left, recognition on the right, integrated into the photo. */
   @media (min-width: 600px) {
     .hero-art {
       --r: 1.75rem;
@@ -713,7 +766,7 @@ const cutout = {
     .fact-aicte b {
       font-size: 1.75rem;
     }
-    .fact-seats {
+    .notch-end .fact {
       width: 8.75rem;
     }
   }
@@ -722,7 +775,7 @@ const cutout = {
     .hero-in {
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       column-gap: clamp(2rem, 1rem + 2vw, 3.5rem);
-      align-items: end;
+      align-items: center;
       padding-top: clamp(2rem, 1rem + 2.5vw, 3.5rem);
     }
     .hero-art {
@@ -732,15 +785,16 @@ const cutout = {
       padding-bottom: 0.5rem;
     }
     .hero h1 {
-      font-size: clamp(4.25rem, 0.6rem + 5.4vw, 5.9rem);
-      max-width: 12ch;
+      font-size: clamp(3.5rem, 0.9rem + 4.1vw, 4.85rem);
+      max-width: 16ch;
+      text-wrap: wrap;
     }
   }
   @media (min-width: 1024px) and (max-width: 1279px) {
     .notch-start .fact {
       width: 8.75rem;
     }
-    .fact-seats {
+    .notch-end .fact {
       width: 8rem;
     }
     .fact b {
@@ -766,10 +820,10 @@ const cutout = {
     .fact-jobs {
       animation-delay: 520ms;
     }
-    .fact-aicte {
+    .fact-degree {
       animation-delay: 620ms;
     }
-    .fact-seats {
+    .fact-aicte {
       animation-delay: 720ms;
     }
     @keyframes rise {
@@ -791,106 +845,99 @@ const cutout = {
     }
   }
 
-  /* ---------- Who hired our students: the opening's flood carries on, with a gold dot for each student. ---------- */
+  /* ---------- Decision, practical training and documented outcomes ---------- */
+  .decision {
+    background: var(--paper);
+    padding-block: clamp(2.5rem, 2rem + 3vw, 4rem);
+  }
+  .decision-grid, .practice-grid {
+    display: grid;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .decision h2 {
+    font-size: clamp(1.9rem, 1.3rem + 2vw, 2.75rem);
+  }
+  .decision p:not(.links), .practice p:not(.links) {
+    max-width: 62ch;
+    color: var(--slate);
+    margin: 0 0 1rem;
+  }
+  .practice {
+    background: var(--paper);
+    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .practice h2 { margin-bottom: 1rem; }
+  .practice-photo { margin: 0; }
+  .practice-photo img {
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: 1.5rem;
+  }
+  .practice-photo figcaption {
+    color: var(--slate);
+    font-size: var(--fs-sm);
+    margin-top: 0.5rem;
+  }
   .hired {
-    padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
-  }
-  .hired .wrap {
-    padding-top: clamp(2.25rem, 1.75rem + 2vw, 3.5rem);
-    position: relative;
-  }
-  .hired .wrap::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: var(--pad);
-    right: var(--pad);
-    border-top: 1px solid rgb(255 255 255 / 0.22);
+    padding-block: clamp(2.5rem, 1.75rem + 3vw, 4rem);
   }
   .hired-head {
     display: grid;
     gap: 0.75rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
+    align-items: end;
   }
-  .hired h2 {
-    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-    max-width: 30ch;
-  }
-  .firms {
-    list-style: none;
+  .hired-head p, .outcome p:not(.links) {
     margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem 1.25rem;
+    color: var(--on-crest-2);
   }
-  .firm {
+  .outcomes-grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+  .outcome {
     display: grid;
     align-content: start;
-    gap: 0.45rem;
+    gap: 0.8rem;
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+    padding-top: 1.25rem;
   }
-  .firm-name {
-    margin: 0;
-    font-weight: 800;
-    font-size: clamp(1.2rem, 0.9rem + 1vw, 1.75rem);
-    line-height: 1.05;
-    letter-spacing: -0.025em;
+  .outcome h3 {
     color: var(--on-crest);
-  }
-  .firm-n {
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
     margin: 0;
-    font-size: var(--fs-sm);
-    color: var(--on-crest-2);
+    line-height: 1.15;
   }
-  .firm-n b {
-    color: var(--on-crest);
-    font-weight: 800;
+  .firms, .degree-colleges {
+    margin: 0 0 0.3rem;
+    padding: 0;
+    list-style: none;
   }
-  .dots {
+  .firm {
     display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
-    max-width: 15rem;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.28rem;
+    border-bottom: 1px solid rgb(255 255 255 / 0.15);
   }
-  .dots i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-  .hired-key {
-    margin: 1.75rem 0 0;
-    font-size: var(--fs-sm);
-    color: var(--on-crest-2);
+  .firm strong { color: var(--gold); }
+  .degree-colleges li {
+    padding: 0.21rem 0;
   }
   @media (min-width: 900px) {
-    .hired-head {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: 2rem;
-    }
-    .firms {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      grid-template-columns: none;
-      gap: 0;
-    }
-    .firm {
-      padding: 0 1.5rem;
-      border-left: 1px solid rgb(255 255 255 / 0.22);
-    }
-    .firm:first-child {
-      padding-left: 0;
-      border-left: 0;
+    .decision-grid, .practice-grid, .hired-head, .outcomes-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2rem, 1rem + 3vw, 4rem);
     }
   }
 
   /* ---------- Where you start ---------- */
   .path {
     background: var(--paper);
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
+    padding-block: clamp(2.5rem, 2rem + 3vw, 4rem);
+    border-top: 1px solid var(--line);
   }
   .route {
     list-style: none;
@@ -900,38 +947,22 @@ const cutout = {
     gap: 2.75rem;
   }
   .stop {
-    position: relative;
     display: grid;
     align-content: start;
-    gap: 0.9rem;
-    padding-left: 4rem;
+    gap: 0.8rem;
+    min-width: 0;
   }
-  /* The numbers sit on one dashed crest blue line: down the left on phones, across the top on wide screens. */
   .route-n {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: grid;
-    place-items: center;
-    width: 2.9rem;
-    height: 2.9rem;
-    border-radius: 50%;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
     background: var(--crest);
     color: var(--on-crest);
-    font-weight: 800;
-    font-size: 1.05rem;
-    z-index: 1;
-  }
-  .stop::before {
-    content: '';
-    position: absolute;
-    left: calc(1.45rem - 1px);
-    top: 2.9rem;
-    bottom: -2.75rem;
-    border-left: 2px dashed var(--crest);
-  }
-  .stop:last-child::before {
-    display: none;
+    font-weight: 750;
+    font-size: var(--fs-sm);
   }
   .stop img {
     aspect-ratio: 4 / 3;
@@ -955,22 +986,6 @@ const cutout = {
     .route {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 2.5rem;
-    }
-    .stop {
-      padding-left: 0;
-      padding-top: 4.25rem;
-    }
-    .stop::before {
-      left: 3.4rem;
-      right: -2.5rem;
-      top: calc(1.45rem - 1px);
-      bottom: auto;
-      border-left: 0;
-      border-top: 2px dashed var(--crest);
-    }
-    .stop:last-child::before {
-      display: block;
-      right: 0;
     }
   }
 
