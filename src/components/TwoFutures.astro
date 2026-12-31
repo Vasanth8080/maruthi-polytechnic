@@ -5,7 +5,7 @@
  * the same source as the homepage's version of this story.
  */
 import { photos } from '../data/media';
-import { latestPlacement as latest, previousPlacement as previous, topRecruiters, verifiedPlacementYears, reportedPlacements } from '../lib/placements';
+import { latestPlacement as latest, topRecruiters } from '../lib/placements';
 ---
 
 <section class="tf on-dark" id="futures" aria-labelledby="futures-h">
@@ -24,11 +24,11 @@ import { latestPlacement as latest, previousPlacement as previous, topRecruiters
           <h3 id="road-work">Start earning</h3>
           {latest ? (
             <>
-              <p class="big"><b>{latest.placedStudents}</b> students placed in {latest.academicYear}{previous && <>, after {previous.placedStudents} the year before</>}</p>
-              <p class="k">{reportedPlacements.toLocaleString("en-IN")} reported placements across {verifiedPlacementYears.length} verified annual reports. Latest recruiting companies:</p>
+              <p class="big"><b>{latest.placedStudents}</b> students placed in {latest.academicYear}</p>
+              <p class="k">Latest recruiting companies:</p>
               <ul class="chips">{topRecruiters.map((r) => <li>{r.name} <b>{r.placed}</b></li>)}</ul>
               <p class="src">From the college placement report. {latest.pdf && <a href={latest.pdf}>Read the {latest.academicYear} report (PDF)</a>}</p>
-              <a class="link-arrow" href="/placements/">See every year</a>
+              <a class="link-arrow" href="/placements/">See published records</a>
             </>
           ) : (
             <a class="link-arrow" href="/placements/">See the placement record</a>

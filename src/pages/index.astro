@@ -130,7 +130,7 @@ const cutout = {
           }
           <p class="fact fact-degree">
             <b>{degreeEntries}</b>
-            <span>B.E./B.Tech admissions, 2023–26 batches</span>
+            <span>B.E./B.Tech admissions, 5 colleges (2023–26)</span>
           </p>
         </div>
         <div class="notch notch-end">
@@ -157,7 +157,7 @@ const cutout = {
     <div class="wrap">
       <div class="sec-head">
         <h2 id="path-h">Find your starting point</h2>
-        <p>Choose the route that matches your qualifications. The {aicteApproval.academicYear} approval records {totalLateral} direct second-year seats across the six branches.</p>
+        <p>Choose the route that matches your qualifications. Up to {totalLateral} direct second-year places are based on the {aicteApproval.academicYear} approved intake, subject to eligibility and availability.</p>
       </div>
       <ol class="route">
         {
@@ -257,9 +257,9 @@ const cutout = {
 
   <section class="proof" aria-label="Approval and affiliation">
     <ul class="wrap">
-      <li><b>AICTE approval letter</b> dated {aicteApproval.date}</li>
+      <li><b><a href="/aicte/">AICTE approval</a></b> dated {aicteApproval.date}</li>
       <li><b>DoTE college code</b> {aicteApproval.doteCode}</li>
-      <li><b>Affiliated</b> to the {aicteApproval.affiliation}</li>
+      <li><b>DoTE listing</b> Tamil Nadu Directorate of Technical Education</li>
       <li><b>Since {site.established}</b> on NH 79, near Attur</li>
     </ul>
   </section>
@@ -310,7 +310,7 @@ const cutout = {
       <div>
         <h2 id="faq-h">What parents ask us</h2>
         <p class="faq-call">
-          Not here? Call <a href={`tel:${phone.tel}`}>{phone.display}</a>.
+          More questions? Call <a href={`tel:${phone.tel}`}>{phone.display}</a>.
         </p>
       </div>
       <div>
@@ -331,7 +331,7 @@ const cutout = {
     <div class="wrap ask-grid">
       <div>
         <h2 id="ask-h">Ask us about your admission</h2>
-        <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens with your question already written, so you only press send.</p>
+        <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens a draft with your question. Press Send there to contact us.</p>
         <p class="ask-call">
           Or call <a href={`tel:${phone.tel}`}>{phone.display}</a>
         </p>

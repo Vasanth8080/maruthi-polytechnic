@@ -93,7 +93,7 @@ export const branchOffice: Record<BranchSlug, BranchOffice> = {
     lateral: 12,
     labs: ['Machine Shop', 'Thermal Engineering Lab', 'Metrology and Measurement Lab', 'Welding Technology Lab', 'CNC Lab', 'CAD and SolidWorks Practical Lab', 'Process Automation Lab', 'Refrigeration and Air Conditioning Lab'],
     equipment: ['Lathes (3-jaw and 4-jaw)', 'Drilling machine', 'Milling machine', 'Grinding machine', 'Arc, gas, spot, TIG and MIG welding', 'Universal bevel protractor', 'Vernier height gauge', 'Petrol and diesel engines', 'CNC lathe and milling machine', '3D printer', 'Pneumatic and hydraulic automation'],
-    project: { title: 'Pneumatic coconut de-husking machine', text: 'A machine that uses compressed air to remove coconut husks safely and at low cost.' },
+    project: { title: 'Pneumatic coconut de-husking machine', text: 'A prototype that uses compressed air to remove coconut husks.' },
     visits: [
       { year: 'Second year', kind: 'Industrial visit', where: 'Brakes India Pvt Ltd, Chennai', when: '8 August 2026', duration: 'One day' },
       { year: 'Third year', kind: 'Internship', where: 'Saravana TVS, Attur; Rajalakshmi Motors, Chinnasalem; SM Cars, Kallakurichi', when: may2026, duration: '15 days' },
@@ -105,7 +105,7 @@ export const branchOffice: Record<BranchSlug, BranchOffice> = {
     lateral: 6,
     labs: ['Automobile Servicing Practical', 'Two and Three Wheeler Technology Lab', 'Electric and Hybrid Vehicle Technology Lab', 'Automotive Electrical and Electronics Systems Lab'],
     equipment: ['Wheel alignment kit', 'Wheel balancing kit', 'Buck converter and inverter', 'Two-wheeler wiring harness kit', 'Electric three-wheeler'],
-    project: { title: 'Solar-powered EV charging station', text: 'A charging station that uses solar energy to charge electric vehicles and cut grid electricity use.' },
+    project: { title: 'Solar-powered EV charging station', text: 'A prototype designed to use solar energy for electric vehicle charging.' },
     visits: [
       { year: 'Second year', kind: 'Industrial visit', where: 'Turbo Energy Pvt Ltd, Chennai', when: '8 August 2026', duration: 'One day' },
       { year: 'Third year', kind: 'Internship', where: 'Saravana TVS, Attur; Rajalakshmi Motors, Chinnasalem; SM Cars, Kallakurichi', when: may2026, duration: '15 days' },
@@ -117,7 +117,7 @@ export const branchOffice: Record<BranchSlug, BranchOffice> = {
     lateral: 6,
     labs: ['Electrical Machines Lab', 'Microcontroller Lab', 'EEE CAD Lab', 'Servicing and Appliances Practical Lab'],
     equipment: ['Three-phase motor', 'Three-phase alternator', 'Single-phase motor', 'Slip-ring induction motor', 'Synchronous motor', 'Water heater', 'Microwave ovens', 'Induction stove', 'Microcontroller kit'],
-    project: { title: 'Automatic medicine dispenser for patients', text: 'A device that releases prescribed medicines at the scheduled times, so patients take them on time.' },
+    project: { title: 'Automatic medicine dispenser for patients', text: 'A prototype that demonstrates scheduled medicine dispensing.' },
     visits: [
       { year: 'Second year', kind: 'Industrial visit', where: 'Turbo Energy Pvt Ltd, Chennai', when: '8 August 2026', duration: 'One day' },
       { year: 'Third year', kind: 'Internship', where: 'KS Transformers and Engineering Works, Manjini', when: may2026, duration: '15 days' },
@@ -129,7 +129,7 @@ export const branchOffice: Record<BranchSlug, BranchOffice> = {
     lateral: 6,
     labs: ['Electronic Devices and Circuits Lab', 'VLSI Lab', 'Communication Engineering Lab', 'Electrical Circuits and Machines Lab', 'Measuring Instruments and Sensors Lab', 'Embedded Systems Lab', 'Digital Electronics Lab'],
     equipment: ['Digital storage oscilloscope (DSO)', 'Cathode ray oscilloscope (CRO)', 'Regulated power supply', 'Embedded kit', 'Digital trainer kit', 'Strain gauge kit', 'LVDT kit', 'Maxwell bridge kit', 'VLSI kit'],
-    project: { title: 'Footstep power generation with RFID-based charging', text: 'Floor panels that turn footsteps into electricity, with an RFID card deciding who can use it to charge small devices.' },
+    project: { title: 'Footstep power generation with RFID-based charging', text: 'A prototype exploring electricity generation from footsteps and RFID-controlled access to charging.' },
     visits: [
       { year: 'Second year', kind: 'Industrial visit', where: 'Systech Pvt Ltd, Trichy', when: '5 August 2026', duration: 'One day' },
       { year: 'Third year', kind: 'Internship', where: 'KS InfoTech, Thiruchengode', when: may2026, duration: '15 days' },
@@ -141,7 +141,7 @@ export const branchOffice: Record<BranchSlug, BranchOffice> = {
     lateral: 6,
     labs: ['Software Lab (operating systems, Java, Python, C programming and web designing)', 'Hardware Lab'],
     equipment: ['Desktop computers', 'High-speed internet', 'Servers', 'Network switches and routers', 'Printers and scanners', 'LCD projector', 'UPS and power backup', 'Licensed software and programming tools'],
-    project: { title: 'Bank loan approval analysis and prediction', text: 'A data science model that studies applicants’ financial details and predicts whether a loan is likely to be approved.' },
+    project: { title: 'Bank loan approval analysis and prediction', text: 'A student model exploring how loan approval predictions can be made from financial data.' },
     visits: [
       { year: 'Second year', kind: 'Industrial visit', where: 'Systech Pvt Ltd, Trichy', when: '5 August 2026', duration: 'One day' },
       { year: 'Third year', kind: 'Training', where: 'AI tools and prompt engineering, CADD Centre, Salem', when: may2026, duration: '15 days' },

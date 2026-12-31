@@ -17,7 +17,7 @@ import { beProgression, beTotals } from '../data/polytechnicOffice';
 const planUrl = whatsappUrl('Hello, I am in Class ___ and want to do a diploma first and B.E. after it. Can you guide me?', 'polytechnic');
 const reasons = [
   { title: 'Every diploma semester counts', text: 'The 2026–27 Tamil Nadu rules use the average of all diploma semesters, without rounding up, to rank eligible applicants.' },
-  { title: 'Seats added for you', text: 'Colleges may add up to 10% extra seats for direct second-year entry, and fill empty first-year seats too.' },
+  { title: 'Second-year seats', text: 'Colleges may add up to 10% extra seats for direct second-year entry, and fill empty first-year seats too.' },
   { title: 'Any engineering diploma', text: 'The national rule accepts a diploma in any branch; check the Tamil Nadu admission rules for your year.' },
   { title: 'One form for the State', text: 'It covers Government, aided and Anna University colleges, and the seats private colleges give to counselling.' },
 ];
@@ -45,19 +45,19 @@ const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q
   <PageHero
     title="Apply for B.E./B.Tech in the *second year* with your diploma marks"
     lede="Eligible diploma holders can apply for direct second-year B.E./B.Tech admission. Tamil Nadu ranks eligible applicants using their diploma average, not Class 12 marks; a seat depends on counselling and availability."
-    primary={{ label: 'See what your marks could open', href: '#marks' }}
+    primary={{ label: 'Compare 2025 admission marks', href: '#marks' }}
     secondary={{ label: 'Plan it with us on WhatsApp', href: planUrl }}
     image={photos.polyStudents.src}
     imageAlt={photos.polyStudents.alt}
   />
 
-  <Section id="marks" title="What could your diploma average open?" intro={`To apply you need an average of ${le.minimum.general}%, or ${le.minimum.reserved}% for BC, MBC, SC and ST students. Set your sights higher: explore actual college and branch admission marks from 2025.`}>
+  <Section id="marks" title="Compare 2025 lateral-entry admission marks" intro={`To apply you need an average of ${le.minimum.general}%, or ${le.minimum.reserved}% for BC (including BC Muslim), MBC/DNC and SC/SCA/ST applicants. Other conditions, including nativity, apply. Compare the 2025 historical data below.`}>
     <MarksChecker />
   </Section>
 
-  <NavyPoints id="reasons-h" title="Why this is a smart way into engineering" link={{ label: 'Diploma or Class 11? Compare', href: '/why-diploma/' }} points={reasons} />
+  <NavyPoints id="reasons-h" title="How lateral entry works" link={{ label: 'Diploma or Class 11? Compare', href: '/why-diploma/' }} points={reasons} />
 
-  <Section id="our-students" title="Where our diploma holders went for B.E./B.Tech" intro="Students from all six branches who joined these colleges, by the year they finished the diploma.">
+  <Section id="our-students" title="Where our diploma holders went for B.E./B.Tech" intro="Recorded B.E./B.Tech admissions at five named institutions, by the year students completed the diploma.">
     <div class="table-wrap">
       <table class="progress">
         <thead><tr><th scope="col">College</th>{beProgression.batches.map((y) => <th scope="col">{y}</th>)}</tr></thead>
@@ -67,7 +67,7 @@ const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q
         <tfoot><tr><th scope="row">Total</th>{beTotals.map((n) => <td><strong>{n}</strong></td>)}</tr></tfoot>
       </table>
     </div>
-    <p class="note">Figures from the polytechnic office. The college helps students with the application, choosing a branch and college, counselling and certificates.</p>
+    <p class="note">Figures from the polytechnic office; they cover these five institutions only. The college helps students with the application, choosing a branch and college, counselling and certificates.</p>
   </Section>
 
   <Section variant="alt">
@@ -109,7 +109,7 @@ const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q
     </ul>
   </Section>
 
-  <CtaBand headline="Start with the right diploma" text="Tell us you want B.E. later. We will help you choose a branch and plan for it." primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Compare the six branches', href: '/programmes/' }} />
+  <CtaBand headline="Start with the right diploma" text="Tell us you want B.E. later. We will help you choose a branch and plan for it." primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Compare the six branches', href: '/programmes/' }} />
 </BaseLayout>
 
 <style>

@@ -16,7 +16,7 @@ export const polytechnicFaqs: Faq[] = [
   {
     q: 'I passed Class 12 without science. Can I still join?',
     a: ok(
-      'Often, yes. You need a pass with any three subjects from the State’s list. For 2026–27 it includes Computer Science, Biology, Business Studies, Agriculture and vocational subjects, along with Physics, Maths and Chemistry. Send us your mark sheet and we will check it.',
+      'Often, yes. You need a pass with any three subjects from the State’s list. For 2026–27 it includes Computer Science, Biology, Business Studies, Agriculture and vocational subjects, along with Physics, Maths and Chemistry. Send the names of the subjects you passed as text; the office will check eligibility.',
       'src/data/secondYearEntry.ts (DoTE instructions for 2026–27)',
     ),
   },
@@ -38,7 +38,7 @@ export const polytechnicFaqs: Faq[] = [
   {
     q: 'What should I bring for admission?',
     a: ok(
-      'Your SSLC mark sheet, HSC mark sheet (if Class 12 applicant), ITI certificate (if ITI applicant), transfer certificate (TC), community certificate and passport-size photos.',
+      'Bring your SSLC mark sheet, transfer certificate, HSC mark sheet (if applying after Class 12), ITI certificate (if applying after ITI), and community certificate where applicable. Ask the office whether additional documents or photos are needed.',
       'src/data/admissions.ts (documents)',
     ),
   },

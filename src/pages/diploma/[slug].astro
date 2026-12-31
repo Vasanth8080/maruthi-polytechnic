@@ -60,14 +60,14 @@ const example = learningExamples[b.slug];
 ---
 
 <BaseLayout title={b.officialName} description={`${b.officialName} at Maruthi Polytechnic College: what you'll learn, labs and workshops, and career routes.`} crumbs={[{ label: 'Diploma Programmes', href: '/programmes/' }, { label: b.shortName }]}>
-  <PageHero title={b.interest} lede={`The ${b.officialName}: ${b.descriptor.charAt(0).toLowerCase()}${b.descriptor.slice(1)} Join after Class 10. Eligible Class 12 and ITI candidates can apply for direct second-year admission.`} primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} />
+  <PageHero title={b.officialName} lede={`${b.interest} ${b.descriptor} Join after Class 10. Eligible Class 12 and ITI candidates can apply for direct second-year admission.`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} />
 
   <Section tight variant="alt">
     <dl class="facts-row">
       <div><dt>Duration</dt><dd>{duration ?? '3 years'}</dd></div>
       <div><dt>Entry</dt><dd>After Class 10, or direct second year for eligible Class 12 and ITI candidates</dd></div>
       {intake ? <div><dt>Seats ({b.activeYear})</dt><dd>{intake} in the first year, approved by AICTE</dd></div> : null}
-      <div><dt>Direct second year</dt><dd>{b.lateralSeats} seats for Class 12 and ITI students</dd></div>
+      <div><dt>Direct second year</dt><dd>Up to {b.lateralSeats} places, subject to eligibility and availability</dd></div>
     </dl>
   </Section>
 
@@ -132,7 +132,7 @@ const example = learningExamples[b.slug];
       <img class="lab" src={labPanel.src} alt={labPanel.alt} loading="lazy" decoding="async" />
       <div>
         <h2>See the {b.shortName} labs before you decide</h2>
-        <p>Bring your parents during office hours. You can look at the equipment, ask what students do in a normal week and talk to the faculty.</p>
+        <p>Call ahead to arrange a visit with your parents. You can look at the equipment, ask what students do in a normal week and talk to the faculty.</p>
         <p><a class="link-arrow" href="/facilities/">All labs and workshops</a></p>
         <p><a class="link-arrow" href="/scholarships/">Scholarships for diploma students</a></p>
       </div>
@@ -143,7 +143,7 @@ const example = learningExamples[b.slug];
     <ul class="chips">{others.map((o) => <li><a href={o.url}>{o.shortName}</a></li>)}</ul>
   </Section>
 
-  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Placement results', href: '/placements/' }} />
+  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Placement results', href: '/placements/' }} />
 </BaseLayout>
 
 <style>

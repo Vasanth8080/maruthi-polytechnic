@@ -29,7 +29,7 @@ import {
 import { aicteHistoricalApprovals, disclosureSummary, statutoryCommittees } from '../disclosures';
 import { hostel } from '../hostel';
 
-const enquiry = { label: 'Ask about a seat', href: '/admissions/#enquire' };
+const enquiry = { label: 'Admission enquiry', href: '/admissions/#enquire' };
 const visit = { label: 'Visit campus', href: '/contact/' };
 const about = { label: 'About', href: '/about/' };
 const disclosures = { label: 'Mandatory Disclosure', href: '/mandatory-disclosure/' };
@@ -79,7 +79,7 @@ const approvalFacts: Block = {
     { label: 'Run by', value: ok(aicteApproval.trust) },
     { label: 'Type', value: ok(aicteApproval.type) },
     { label: 'Established', value: ok(aicteApproval.established) },
-    { label: 'Affiliated to', value: ok(aicteApproval.affiliation) },
+    { label: 'Affiliation listed on the approval', value: ok(aicteApproval.affiliation) },
     { label: 'DoTE college code', value: ok(aicteApproval.doteCode) },
     { label: 'Address on the approval', value: ok(aicteApproval.address) },
   ],
@@ -94,7 +94,7 @@ const intakeTable = (variant?: 'alt'): Block => ({
   head: ['Diploma in', 'Intake 2025–26', 'Intake 2026–27', 'Direct second year'],
   rows: office.map(([slug, o]) => [branchLink(slug), String(o.intake), String(o.intake), String(o.lateral)]),
   foot: ['Total', String(totalIntake), String(totalIntake), String(totalLateral)],
-  note: `Direct second-year seats are 10% of each branch’s intake, for Class 12 and ITI students. Admission follows the rules of the Directorate of Technical Education, Tamil Nadu, including reservation. Source: ${aicteSource}.`,
+  note: `Direct second-year places are calculated at 10% of the approved first-year intake. Admission is subject to eligibility, availability and current Directorate of Technical Education rules, including reservation. First-year intake source: ${aicteSource}.`,
 });
 
 const labsTable: Block = {
@@ -130,9 +130,9 @@ export const collegePages: PageContent[] = [
         kind: 'prose',
         title: 'How the college began',
         paras: [
-          'The Maruthi Educational Trust was formed in 1996 to start educational institutions in the Attur and Thalaivasal area. Its first was this polytechnic. The Trust later started Maruthi Matriculation Higher Secondary School and Maruthi College of Education on the same campus.',
-          'The aim then is the aim now: to give young people from rural families a practical technical education, so that they can become skilled technicians for a growing industry, or go on to an engineering degree.',
-          'The Trust offers fee concessions to students from families who find the fees hard, considered case by case, and recognises students who do well.',
+          'The Maruthi Educational Trust was founded in 1995. The Polytechnic opened in 1996–97. Today Maruthi also has a school, College of Education and Institute of Hotel Management on the campus near Attur.',
+          'The college provides practical technical education and a route to employment or further study for students from nearby towns and villages.',
+          'The Trust considers fee concessions case by case.',
         ],
       },
       {
@@ -141,8 +141,8 @@ export const collegePages: PageContent[] = [
         variant: 'alt',
         items: [
           { title: 'Six branches', text: 'Mechanical, Electrical & Electronics, Electronics & Communication, Automobile, Computer and Civil Engineering.' },
-          { title: `${totalIntake} first-year seats`, text: `Approved by AICTE for ${aicteApproval.academicYear}, plus ${totalLateral} direct second-year seats.` },
-          { title: 'DoTE college code 508', text: `Affiliated to the ${aicteApproval.affiliation}.` },
+          { title: `${totalIntake} first-year seats`, text: `Approved by AICTE for ${aicteApproval.academicYear}; up to ${totalLateral} direct second-year places based on the approved intake.` },
+          { title: 'DoTE college code 508', text: `Listed in the ${aicteApproval.affiliation} directory.` },
           { title: `${teachingStaff.length} teaching staff`, text: 'In the six branches and the General Engineering department that teaches the first year.' },
         ],
       },
@@ -152,8 +152,8 @@ export const collegePages: PageContent[] = [
         items: [
           { label: 'Vision & Mission', href: '/about/vision-mission/', text: 'What the college sets out to do for its students.' },
           { label: 'Leadership', href: '/about/leadership/', text: 'The Principal and the Trust that runs the college.' },
-          { label: 'Faculty', href: '/faculty/', text: 'Every teacher, by branch, with qualification and experience.' },
-          { label: 'Campus Life', href: '/campus-life/', text: 'NSS, Youth Red Cross, Red Ribbon Club, sports and hostel.' },
+          { label: 'Faculty', href: '/faculty/', text: 'Staff details provided by the college office, by branch.' },
+          { label: 'Campus Life', href: '/campus-life/', text: 'Campus activities, sports and hostel arrangements.' },
           { label: 'AICTE Approvals', href: '/aicte/', text: `The ${aicteApproval.academicYear} approval and earlier approval orders.` },
           { label: 'Maruthi Institutions', href: 'https://maruthiinstitutions.org/', text: 'The group of institutions on the Maruthi campus.' },
         ],
@@ -166,15 +166,15 @@ export const collegePages: PageContent[] = [
     title: 'Vision & Mission',
     parent: about,
     description: 'The vision and mission of Maruthi Polytechnic College, Attur: practical, value-based technical education for rural students.',
-    heading: 'Transform knowledge to work',
-    lede: 'The college’s vision and mission, as the college has published them.',
+    heading: 'Our vision and mission',
+    lede: 'The aims of Maruthi Polytechnic College, summarised from its published vision and mission.',
     photo: photos.polyStudents,
     blocks: [
       {
         kind: 'prose',
         title: 'Vision',
         paras: [
-          'To redefine the scope of higher education by infusing into each of our pursuits initiatives that encourage intellectual, emotional, social and spiritual growth, thereby nurturing a generation of committed, knowledgeable and socially responsible citizens.',
+          'To develop knowledgeable, responsible students through technical education and personal growth.',
         ],
       },
       {
@@ -182,15 +182,10 @@ export const collegePages: PageContent[] = [
         title: 'Mission',
         variant: 'alt',
         items: [
-          'Ensure a state-of-the-art learning experience',
-          'Espouse value-based education',
-          'Empower rural education',
-          'Instil the spirit of entrepreneurship and enterprise',
-          'Create a resource pool of socially responsible citizens',
-          'Identify the inherent talents of students and give them a platform to show them',
-          'Provide industry-oriented quality education and training',
-          'Provide a holistic environment for overall personal development',
-          'Help every student reach their full potential',
+          'Provide practical technical education relevant to industry.',
+          'Make technical education accessible to rural students.',
+          'Encourage enterprise, responsibility and personal development.',
+          'Help students discover and develop their abilities.'
         ],
       },
       {
@@ -219,7 +214,7 @@ export const collegePages: PageContent[] = [
         title: principal ? `Principal: ${principal.name}, ${principal.qualification}` : 'Principal',
         paras: [
           ...(principal ? [`${principal.name} has ${experience(principal)} of experience in technical education.`] : []),
-          'The Principal’s message to students puts their academic success alongside their social and emotional well-being. The college prepares students for work or for further study, with qualified and dedicated faculty, well-equipped laboratories, a seminar hall, an auditorium, a library and a computer lab with internet access.',
+          'The Principal’s published message emphasises academic learning and student well-being. The college provides laboratories, a library, a seminar hall and an auditorium to support study.',
         ],
         needs: ['poly-principal'],
       },
@@ -229,15 +224,14 @@ export const collegePages: PageContent[] = [
         title: 'The Maruthi Educational Trust',
         variant: 'alt',
         paras: [
-          'The Trust was formed in 1996 and runs the polytechnic, Maruthi Matriculation Higher Secondary School and Maruthi College of Education on the Maruthi campus near Attur. Its members come from farming, industry and teaching.',
-          'The names of the current office-bearers will be added here once the Trust confirms them.',
+          'The Trust was founded in 1995 and runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.',
         ],
         needs: ['trust-leadership'],
       },
       {
         kind: 'links',
         items: [
-          { label: 'Faculty', href: '/faculty/', text: 'Heads of department and teaching staff for each branch.' },
+          { label: 'Faculty', href: '/faculty/', text: 'College office staff records, by branch.' },
           { label: 'Statutory Committees', href: '/committees/', text: 'Anti-ragging, grievance, ICC and SC/ST committees.' },
           { label: 'Maruthi Institutions', href: 'https://maruthiinstitutions.org/', text: 'The group of institutions on the Maruthi campus.' },
         ],
@@ -249,14 +243,14 @@ export const collegePages: PageContent[] = [
     path: '/faculty/',
     title: 'Faculty',
     parent: about,
-    description: `Faculty of Maruthi Polytechnic College for ${aicteApproval.academicYear}: name, qualification, designation and experience of every teacher, by branch.`,
+    description: `Faculty of Maruthi Polytechnic College for ${aicteApproval.academicYear}: name, qualification, designation and experience as reported by the college, by branch.`,
     heading: 'Meet the people who teach',
-    lede: `Every branch has its own Head of Department and lecturers. First-year subjects (English, Tamil, physics, chemistry and mathematics) are taught by the General Engineering department.`,
+    lede: `The college office supplied the following staff details for 2026–27. First-year subjects (English, Tamil, physics, chemistry and mathematics) are taught by the General Engineering department.`,
     photo: photos.polyComputerProgramming,
     primary: visit,
     secondary: enquiry,
     blocks: [facultyTable('faculty')],
-    cta: { headline: 'Want to meet the faculty?', text: 'Visit with your parents and talk to the head of the branch you are interested in.', primary: visit, secondary: enquiry },
+    cta: { headline: 'Want to meet the faculty?', text: 'Arrange a visit and ask to meet teaching staff in the branch you are considering.', primary: visit, secondary: enquiry },
   },
 
   {
@@ -264,7 +258,7 @@ export const collegePages: PageContent[] = [
     title: 'Campus Life',
     description: 'Life at Maruthi Polytechnic College: NSS, Youth Red Cross, Red Ribbon Club, sports, industrial visits, alumni meets and hostel accommodation.',
     heading: 'More than *classrooms*',
-    lede: 'Service schemes, sports, industrial visits and alumni meets give students room to grow beyond the syllabus.',
+    lede: 'Campus activities include sports, industrial visits and alumni meets.',
     photo: photos.polyKabaddi,
     blocks: [
       {
@@ -272,8 +266,7 @@ export const collegePages: PageContent[] = [
         id: 'nss',
         title: 'National Service Scheme (NSS)',
         paras: [
-          'NSS is a Government of India programme, run by the Department of Youth Affairs and Sports since 1969. Students take part in service in the villages around the college, and learn to understand a community’s needs and work on them together.',
-          'It builds confidence, leadership, discipline and a sense of civic responsibility.',
+          'The National Service Scheme focuses on student community service. Ask the college about current activities.',
         ],
         needs: ['poly-clubs'],
       },
@@ -283,14 +276,14 @@ export const collegePages: PageContent[] = [
         variant: 'alt',
         title: 'Youth Red Cross and Red Ribbon Club',
         items: [
-          { title: 'Youth Red Cross (YRC)', text: '<span id="yrc"></span>Promotes health and hygiene and service to others, and builds a spirit of service and duty, with friendship towards all.' },
-          { title: 'Red Ribbon Club (RRC)', text: '<span id="rrc"></span>Spreads awareness of HIV/AIDS and safe blood donation, with a focus on reaching the villages through students.' },
+          { title: 'Youth Red Cross (YRC)', text: '<span id="yrc"></span>Focuses on health awareness and community service.' },
+          { title: 'Red Ribbon Club (RRC)', text: '<span id="rrc"></span>Focuses on HIV/AIDS awareness and safe blood donation. Ask the college about current events.' },
         ],
         needs: ['poly-clubs'],
       },
       {
         kind: 'photos',
-        title: 'Moments from the year',
+        title: 'Campus activity photographs',
         photos: [
           { photo: photos.polyKabaddi, caption: 'The polytechnic kabaddi team' },
           { photo: polyWork.visitBrakes2, caption: 'Industrial visit to Brakes India, Chennai, 2026' },
@@ -373,7 +366,7 @@ export const collegePages: PageContent[] = [
     parent: disclosures,
     description: `AICTE approval of Maruthi Polytechnic College for ${aicteApproval.academicYear} (permanent ID ${aicteApproval.permanentId}): approved courses, intake, labs and earlier approval orders since 1996.`,
     heading: `Approved by AICTE for ${aicteApproval.academicYear}`,
-    lede: `AICTE has extended the college’s approval for ${aicteApproval.academicYear}, for six diploma programmes with ${totalIntake} first-year seats. The college has held AICTE approval since it opened in 1996–97.`,
+    lede: `AICTE has extended the college’s approval for ${aicteApproval.academicYear}, for six diploma programmes with ${totalIntake} first-year seats. The college opened in 1996–97.`,
     primary: enquiry,
     secondary: disclosures,
     blocks: [
@@ -399,8 +392,8 @@ export const collegePages: PageContent[] = [
     title: 'Statutory Committees',
     parent: disclosures,
     description: 'Statutory committees of Maruthi Polytechnic College: Anti-Ragging Committee and Squad, Grievance Redressal Committee, Internal Complaints Committee and SC/ST Committee.',
-    heading: 'Committees that keep students safe and heard',
-    lede: 'As an AICTE-approved college, Maruthi Polytechnic has committees to prevent ragging, hear grievances, deal with complaints of harassment and support SC/ST students. Here is what each one does and how to reach it.',
+    heading: 'Statutory committees and reporting contacts',
+    lede: 'The committees listed below address ragging, student grievances, harassment complaints and SC/ST student support. Contact the college for the current committee members and direct reporting contacts.',
     blocks: [
       {
         kind: 'prose',
@@ -429,7 +422,7 @@ export const collegePages: PageContent[] = [
     title: 'Mandatory Disclosure',
     description: `AICTE mandatory disclosure for Maruthi Polytechnic College, ${aicteApproval.academicYear}: institution details, approval, courses and intake, labs, faculty and committees.`,
     heading: 'Mandatory disclosure',
-    lede: `What AICTE asks every approved institution to publish, for ${aicteApproval.academicYear}. Ask the office for any document you need a copy of.`,
+    lede: `Available institutional information for ${aicteApproval.academicYear}. The college office can help you request documents not yet listed here.`,
     primary: { label: 'AICTE Approvals', href: '/aicte/' },
     secondary: { label: 'Statutory Committees', href: '/committees/' },
     blocks: [
@@ -442,11 +435,11 @@ export const collegePages: PageContent[] = [
         title: 'Also part of the disclosure',
         items: [
           { label: 'Statutory Committees', href: '/committees/', text: 'Anti-ragging, grievance redressal, ICC and SC/ST committees.' },
-          { label: 'Placement reports', href: '/placements/', text: 'Year-by-year placement reports from 2020–21.' },
+          { label: 'Placement reports', href: '/placements/', text: 'Published placement records for selected academic years.' },
           { label: 'Admissions', href: '/admissions/', text: 'Eligibility, documents and the admission steps.' },
         ],
       },
-      { kind: 'needs', needs: ['poly-disclosure-extra'] },
+      { kind: 'prose', title: 'Documents still to be supplied', paras: ['The current approval and affiliation documents, student–faculty and cadre ratios, audited financial statements for the last three financial years, faculty service details, fees and refund policy, and committee rosters are awaiting publication. Contact the office to request the available records.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
       officialSources,
     ],
     cta: { headline: 'Need an official document?', text: 'Tell us the document and academic year, and the office will share the current copy.', primary: { label: 'Contact the office', href: '/contact/' } },

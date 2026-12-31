@@ -14,7 +14,7 @@ import { diplomaBranches } from '../programmes';
 import { branchOffice, firstYearLabs, type BranchSlug } from '../polytechnicOffice';
 
 const inst = 'polytechnic' as const;
-const enquiry = { label: 'Ask about a seat', href: '/admissions/#enquire' };
+const enquiry = { label: 'Admission enquiry', href: '/admissions/#enquire' };
 const eligibility = { label: 'Check eligibility', href: '/admissions/#eligibility' };
 const visit = { label: 'Visit campus', href: '/contact/' };
 const dote = { label: 'Directorate of Technical Education, Tamil Nadu', href: 'https://dte.tn.gov.in/' };
@@ -58,7 +58,7 @@ export const polytechnicPages: PageContent[] = [
         items: [
           'You have passed Class 10 (SSLC) <strong>and</strong> a two-year ITI course.',
           'Your ITI trade suits the diploma branch you want, as per the DoTE rules for the admission year.',
-          'Direct second-year seats are 10% of each branch’s intake: 6 in most branches and 12 in Mechanical, shared with Class 12 students. Ask early.',
+          'Direct second-year places are based on 10% of each branch’s approved intake: up to 6 in most branches and 12 in Mechanical, shared with eligible Class 12 applicants. Confirm availability.',
           'There is no age limit.',
         ],
         note: 'Tell us your ITI trade and year of passing on WhatsApp, and we will check which branches you can apply for.',
@@ -94,7 +94,7 @@ export const polytechnicPages: PageContent[] = [
     title: 'Learn by Doing',
     description: 'Practical learning at Maruthi Polytechnic College: laboratories, workshops, projects and industrial training as part of the DoTE diploma curriculum.',
     heading: 'Practical learning is built into the diploma',
-    lede: 'Students learn through laboratories, workshops, technical exercises and projects alongside classroom study, so they can do the work, not just describe it.',
+    lede: 'The diploma combines classroom study with laboratories, workshops, technical exercises and projects.',
     photo: photos.polyAutoServicing,
     institution: inst,
     primary: enquiry,
@@ -207,7 +207,7 @@ export const polytechnicPages: PageContent[] = [
           'Ask the admissions office about room availability, fees, meals and supervision before admission.',
         ],
       },
-      { kind: 'transport', id: 'transport', title: 'College buses', intro: 'Maruthi runs its own buses for students from the towns and villages around Attur, Thalaivasal and Chinnasalem. Routes and timings are set each academic year.', variant: 'alt', needs: ['transport-routes', 'transport-fees'] },
+      { kind: 'transport', id: 'transport', title: 'College buses', intro: 'Maruthi runs its own buses for students from the towns and villages around Attur, Thalaivasal and Chinnasalem. ', variant: 'alt', needs: ['transport-routes', 'transport-fees'] },
       {
         kind: 'contact',
         title: 'Is there a bus near you?',
@@ -223,7 +223,7 @@ export const polytechnicPages: PageContent[] = [
     title: 'Projects & Industry',
     description: 'Industry exposure at Maruthi Polytechnic College: campus recruitment drives, industrial visits, projects and the placement order distribution function.',
     heading: 'Meeting industry before you graduate',
-    lede: 'Final-year projects, industrial visits and internships connect what students learn with how industry works. Here is what each branch did this year.',
+    lede: 'Examples of final-year projects, visits and training from the college’s 2026 records.',
     photo: photos.polyCampusInterview,
     photoFrame: 'wide',
     photoPos: '50% 20%',
@@ -241,14 +241,14 @@ export const polytechnicPages: PageContent[] = [
       {
         kind: 'table',
         title: 'Industrial visits and internships, 2026',
-        intro: 'Second-year students visit a working plant. Third-year students train in industry for 15 days in May.',
+        intro: 'Examples of second-year visits and 15-day third-year training in May 2026.',
         variant: 'alt',
         head: ['Branch', 'Second year: industrial visit', 'Third year: internship or training'],
         rows: office.map(([slug, o]) => {
-          const cell = (y: 'Second year' | 'Third year') => o.visits.filter((x) => x.year === y).map((x) => `${x.where}<br><small>${x.when}, ${x.duration.toLowerCase()}</small>`).join('<br>') || '–';
+          const cell = (y: 'Second year' | 'Third year') => o.visits.filter((x) => x.year === y).map((x) => `${x.where}<br><small>${x.when}, ${x.duration.toLowerCase()}</small>`).join('<br>') || 'Record not supplied';
           return [branchName(slug), cell('Second year'), cell('Third year')];
         }),
-        note: 'Mechanical and Automobile students did their internship at vehicle dealerships and service workshops. Computer students took a 15-day course in AI tools and prompt engineering.',
+        note: 'Mechanical and Automobile students trained at vehicle dealerships and workshops. Computer students took a 15-day AI tools and prompt engineering course. Civil third-year training details were not supplied.',
       },
       {
         kind: 'cards',

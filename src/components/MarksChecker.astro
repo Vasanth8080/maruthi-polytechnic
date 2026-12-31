@@ -28,7 +28,7 @@ const communityNames = { OC: 'OC (open)', BCM: 'BC Muslim', BC: 'BC', MBC: 'MBC 
   </form>
 
   <div class="out">
-    <p class="sum" data-sum role="status">{open.length} of these colleges took a student with {start.average}% or less in {lateralEntry.cutoffYear}.</p>
+    <p class="sum" data-sum role="status">{open.length} listed colleges had a recorded admission minimum of {start.average}% or less in {lateralEntry.cutoffYear}.</p>
     <div class="table-wrap" data-open-wrap tabindex="0" role="region" aria-label="Colleges and the lowest average they admitted">
       <table>
         <thead><tr><th scope="col">College</th><th scope="col">Lowest average admitted</th></tr></thead>
@@ -38,11 +38,11 @@ const communityNames = { OC: 'OC (open)', BCM: 'BC Muslim', BC: 'BC', MBC: 'MBC 
       </table>
     </div>
     <div data-next-wrap hidden={!next.length}>
-      <h3>Within five marks of you</h3>
+      <h3>Within five percentage points above your target</h3>
       <ul data-next>{next.map((h) => <li>{h.college.name}, {h.college.place}: <b>{h.lowest.toFixed(1)}%</b></li>)}</ul>
     </div>
     <p class="fine">
-      Explore {collegeMarks.length} selected colleges using the official {lateralEntry.cutoffYear} counselling record. The starting value is an example; try your own target. Figures are rounded up to one decimal. Future cut-offs vary by branch, community and available seats. Open-category seats are accessible to all communities. Your inputs stay in this calculator.{' '}
+      Explore {collegeMarks.length} selected colleges using the official {lateralEntry.cutoffYear} counselling record. The starting value is an example; try your own target. Figures are rounded up to one decimal. Future cut-offs vary by branch, community and available seats. Open-category seats are accessible to all communities. Your inputs stay in this calculator; the figures do not predict a seat.{' '}
       <a href={lateralEntry.sources.cutoffs.href} target="_blank" rel="noopener">Full official list (PDF)</a>
     </p>
   </div>
@@ -85,8 +85,8 @@ const communityNames = { OC: 'OC (open)', BCM: 'BC Muslim', BC: 'BC', MBC: 'MBC 
         : !allowed
           ? `You need an average of at least ${least}% to apply.`
           : open.length
-            ? `${open.length} of these colleges took a student with ${average}% or less in ${lateralEntry.cutoffYear}.`
-            : `None of these colleges took a student with ${average}% in this branch in ${lateralEntry.cutoffYear}. Try another branch, or check the full official list.`;
+            ? `${open.length} listed colleges had a recorded admission minimum of ${average}% or less in ${lateralEntry.cutoffYear}.`
+            : `No listed college has a recorded ${lateralEntry.cutoffYear} minimum at or below ${average}% for this branch and category. Try another branch, or check the full official list.`;
       find('open').replaceChildren(...open.map(row));
       find('open-wrap').hidden = !open.length;
       find('next').replaceChildren(...next.map(item));

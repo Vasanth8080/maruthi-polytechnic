@@ -4,13 +4,11 @@ import PageHero from '../components/PageHero.astro';
 import Section from '../components/Section.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { photos } from '../data/media';
-import { placementYears } from '../data/records';
-import { publishable } from '../lib/verify';
+import { latestPlacement as latest } from '../lib/placements';
 import { lateralEntry } from '../data/lateralEntry';
 
-const latest = publishable(placementYears)[0];
 const rows = [
-  { label: 'Years to a B.E.', diploma: '3 + 3 = 6 years', school: '2 + 4 = 6 years' },
+  { label: 'Years to a B.E.', diploma: '3 + 3 = 6 years, if admitted directly to year 2', school: '2 + 4 = 6 years' },
   { label: 'You start engineering', diploma: 'Straight after Class 10', school: 'After Class 12' },
   { label: 'What ranks you for B.E.', diploma: 'Your average over the whole diploma', school: 'Class 12 marks in Maths, Physics and Chemistry' },
   { label: 'Seats in B.E.', diploma: 'Second-year seats: up to 10% extra, and any left empty in the first year', school: 'The main first-year seats. There are many more of these' },
@@ -28,9 +26,9 @@ const rows = [
   crumbs={[{ label: 'Why a diploma' }]}
 >
   <PageHero
-    title="The same six years to a B.E., with a *diploma in hand* after three"
-    lede="Start engineering straight after Class 10. When you finish, explore technical employment or apply for the second year of B.E./B.Tech on your diploma marks."
-    primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }}
+    title="Two routes to *B.E./B.Tech* after Class 10"
+    lede="A three-year diploma followed by direct second-year degree admission normally takes six years after Class 10. You can also apply for technical jobs after the diploma."
+    primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }}
     secondary={{ label: 'Compare the six branches', href: '/programmes/' }}
     image={photos.polyElectronicsBench.src}
     imageAlt={photos.polyElectronicsBench.alt}
@@ -63,11 +61,11 @@ const rows = [
   {latest && (
     <Section title={`${latest.placedStudents} of our diploma students were placed in ${latest.academicYear}`}>
       <p class="prose">{latest.recruiters.map((r) => `${r.name} (${r.placed})`).join(', ')}.</p>
-      <p><a class="link-arrow" href="/placements/">See every year</a></p>
+      <p><a class="link-arrow" href="/placements/">See published placement records</a></p>
     </Section>
   )}
 
-  <CtaBand headline="Talk it through with us" text="Bring your Class 10 marks, or your questions before the results." primary={{ label: 'Ask about a seat', href: '/admissions/#enquire' }} secondary={{ label: 'Visit campus', href: '/contact/' }} />
+  <CtaBand headline="Talk it through with us" text="Bring your Class 10 marks, or your questions before the results." primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Visit campus', href: '/contact/' }} />
 </BaseLayout>
 
 <style>

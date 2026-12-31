@@ -2,9 +2,7 @@ import { placementYears } from '../data/records';
 
 /** Only verified placement reports are used in public or preview totals. */
 export const verifiedPlacementYears = placementYears.filter(y => y.status === 'VERIFIED');
-export const reportedPlacements = verifiedPlacementYears.reduce((sum, y) => sum + y.placedStudents, 0);
 export const latestPlacement = verifiedPlacementYears[0];
-export const previousPlacement = verifiedPlacementYears[1];
 
 /** The four companies that took the most students, with "Ltd., Chennai" and the like trimmed off. */
 export const topRecruiters = (latestPlacement?.recruiters ?? [])

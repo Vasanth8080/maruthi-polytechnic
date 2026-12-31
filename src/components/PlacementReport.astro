@@ -3,15 +3,15 @@
  * Placement outcomes — only publishable academic years render (IA §5, §20).
  * Every figure is shown with its academic year and a link to the source report.
  */
-import { placementYears } from '../data/records';
-import { publishable, showPending } from '../lib/verify';
+import { verifiedPlacementYears } from '../lib/placements';
+import { showPending } from '../lib/verify';
 
 interface Props {
   /** Compact: latest year headline + link only (for home / overview pages). */
   compact?: boolean;
 }
 const { compact = false } = Astro.props;
-const years = publishable(placementYears).sort((a, b) => b.academicYear.localeCompare(a.academicYear));
+const years = [...verifiedPlacementYears].sort((a, b) => b.academicYear.localeCompare(a.academicYear));
 const latest = years[0];
 const earlier = years.slice(1);
 const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
@@ -60,7 +60,7 @@ const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
 
           {earlier.length > 0 && (
             <>
-              <h3 class="sub">Earlier years</h3>
+              <h3 class="sub">Earlier published records</h3>
               <div class="table-wrap years">
                 <table>
                   <thead>
