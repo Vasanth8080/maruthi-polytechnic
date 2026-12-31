@@ -2,6 +2,8 @@
 import type { GetStaticPaths } from 'astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import PageJumpLinks from '../../components/PageJumpLinks.astro';
+import { whatsappUrl } from '../../data/site';
 import Section from '../../components/Section.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { diplomaBranches, type DiplomaBranch } from '../../data/programmes';
@@ -62,11 +64,12 @@ const example = learningExamples[b.slug];
 <BaseLayout title={b.officialName} description={`${b.officialName} at Maruthi Polytechnic College: what you'll learn, labs and workshops, and career routes.`} crumbs={[{ label: 'Diploma Programmes', href: '/programmes/' }, { label: b.shortName }]}>
   <PageHero title={b.officialName} lede={`${b.interest} ${b.descriptor} Join after Class 10. Eligible Class 12 and ITI candidates can apply for direct second-year admission.`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} />
 
-  <Section tight variant="alt">
+  <PageJumpLinks links={[{label:'Course overview',href:'#overview'},{label:'Labs and equipment',href:'#labs'},{label:'Projects and visits',href:'#work'},{label:'Subjects by year',href:'#subjects'},{label:'Fees and scholarships',href:'/scholarships/'}]} />
+  <Section tight variant="alt" id="overview">
     <dl class="facts-row">
       <div><dt>Duration</dt><dd>{duration ?? '3 years'}</dd></div>
       <div><dt>Entry</dt><dd>After Class 10, or direct second year for eligible Class 12 and ITI candidates</dd></div>
-      {intake ? <div><dt>Seats ({b.activeYear})</dt><dd>{intake} in the first year, approved by AICTE</dd></div> : null}
+      {intake ? <div><dt>Seats ({b.activeYear})</dt><dd>{intake} in the first year, sanctioned intake approved by AICTE; subject to current rules</dd></div> : null}
       <div><dt>Direct second year</dt><dd>Up to {b.lateralSeats} places, subject to eligibility and availability</dd></div>
     </dl>
   </Section>
@@ -95,7 +98,7 @@ const example = learningExamples[b.slug];
     <p class="fine">First-year labs (physics, chemistry, English communication, engineering practice and drafting) are shared by every branch. <a href="/facilities/">All labs and workshops</a></p>
   </Section>
 
-  <Section variant="alt" title={`Recent work by ${b.shortName} students`}>
+  <Section variant="alt" id="work" title={`Recent work by ${b.shortName} students`}>
     <div class:list={['grid', workCards > 2 ? 'grid-3' : 'grid-2']}>
       <div class="card">
         {work.project && <div class="work-img"><FramedPhoto photo={work.project} ratio="4 / 3" /></div>}
@@ -117,7 +120,7 @@ const example = learningExamples[b.slug];
     <p class="fine"><a href="/projects-industry/">Projects and industry visits in every branch</a></p>
   </Section>
 
-  <Section title="What you study, year by year" intro="From the State syllabus for all Tamil Nadu polytechnics (Regulation 2023). These are the main subjects, not the full list.">
+  <Section id="subjects" title="What you study, year by year" intro="From the State syllabus for all Tamil Nadu polytechnics (Regulation 2023). These are the main subjects, not the full list.">
     <ol class="steps years">
       <li><strong>First year, common to every branch</strong><span>Maths, Physics, Chemistry, English, Tamil, drawing, workshop practice and computer skills.</span></li>
       <li><strong>Second year</strong><span>{b.subjects.second.join(', ')}.</span></li>
@@ -143,7 +146,7 @@ const example = learningExamples[b.slug];
     <ul class="chips">{others.map((o) => <li><a href={o.url}>{o.shortName}</a></li>)}</ul>
   </Section>
 
-  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Placement results', href: '/placements/' }} />
+  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: `Ask about ${b.shortName} on WhatsApp`, href: whatsappUrl(`Hello, I would like to know about admission to the ${b.officialName} at Maruthi Polytechnic College.`) }} secondary={{ label: 'Admission eligibility and fees', href: '/admissions/' }} />
 </BaseLayout>
 
 <style>
