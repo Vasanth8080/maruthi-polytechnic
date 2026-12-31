@@ -777,3 +777,23 @@ tr:last-child td {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Approved Manrope and blue-green reference direction. Inner pages retain content, structure and routes. */
+@font-face{font-family:Manrope;src:url('/fonts/manrope.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{
+  --f-sans:Manrope,Arial,sans-serif;--f-display:var(--f-sans);--f-serif:var(--f-sans);
+  --concrete:#fff;--concrete-2:#edf4ef;--graphite:#142d32;--steel:#526665;--steel-2:#647870;
+  --blueprint:#28564b;--blueprint-deep:#183f41;--shop:#244b4c;--shop-2:#183c3b;
+  --amber:#d5e9b8;--amber-hover:#cde7b1;--hivis:#d5e9b8;--hivis-hover:#cde7b1;
+  --crest:#183f41;--crest-hover:#123438;--crest-sky:#e6f1e7;--gold:#d5e9b8;--gold-hover:#cde7b1;
+  --night:#183b3e;--slate:#526665;--ink-2:#345a51;--tint:#e6f1e7;--line:#e1e9e6;--line-2:#8ca09a;--line-input:#657675;--focus:#28564b;
+  --lc-ink-3:#183b3e;--lc-text:#edf6f1;--lc-text-2:#deebe3;--lc-muted:#d0e5d9;--frame-rgb:24 63 65;--shade-rgb:24 63 65;--brand-green-tint:#e6f1e7;--c-poly-on-dark:#d5e9b8;
+  --r-sm:10px;--r:16px;--r-lg:24px;--chamfer:0px;
+}
+body{font-variation-settings:normal;font-variant-numeric:normal}
+h1,h2,h3,h4{font-variation-settings:normal;line-height:1.15;color:var(--night)}
+h1,h2{font-weight:700;letter-spacing:-.04em}
+h1{font-size:var(--fs-3xl)}h2{font-size:var(--fs-2xl)}
+.btn{border-radius:40px;clip-path:none}
+a{ text-decoration-color:#56796e}
