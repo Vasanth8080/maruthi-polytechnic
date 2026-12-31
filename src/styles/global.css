@@ -777,3 +777,8 @@ tr:last-child td {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Keep keyboard focus above the 64px fixed phone action bar. */
+@media(max-width:899px){html{scroll-padding-bottom:80px}}
+.graph:not(.on-dark) .btn--secondary{--_fg:var(--graphite);--_bd:var(--graphite)}
+.graph:not(.on-dark) .btn--secondary:hover{--_bg:var(--graphite);--_fg:#fff;--_bd:var(--graphite)}

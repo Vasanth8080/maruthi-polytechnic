@@ -11,7 +11,7 @@ import { branchPhotos } from '../data/media';
 
 interface Props {
   /** Show the "interest" line instead of the project (for the programmes page). */
-  detail?: 'project' | 'interest';
+  detail?: 'project' | 'interest' | 'labs';
 }
 const { detail = 'project' } = Astro.props;
 const rows = diplomaBranches.map((b) => {
@@ -24,16 +24,16 @@ const rows = diplomaBranches.map((b) => {
 <div class:list={["parts", `parts--${detail}`]} data-parts>
   <ol class="rows">
     <li class="head" aria-hidden="true">
-      <span>Code</span><span>Branch</span><span>Seats</span><span>Labs</span><span>{detail === 'project' ? 'Final-year project, 2026' : 'Pick it if'}</span>
+      <span>Code</span><span>Branch</span><span>Seats</span><span>Labs</span><span>{detail === 'project' ? 'Final-year project, 2026' : detail === 'labs' ? 'Labs include' : 'Pick it if'}</span>
     </li>
     {
       rows.map((r, i) => (
         <li class="row" data-photo={r.photo.src} data-alt={r.photo.alt} data-active={i === 0 ? '' : undefined}>
           <span class="code">{r.code}</span>
           <a class="name" href={r.b.url}>{r.b.officialName.replace('Diploma in ', '')}</a>
-          <span class="num seats"><b>{r.o.intake}</b><small>+{r.o.lateral} join in year 2</small></span>
+          <span class="num seats"><b>{r.o.intake}</b><small>up to {r.o.lateral} in <span class="keep-year">year 2</span></small></span>
           <span class="num labs"><b>{r.o.labs.length}</b><small>labs</small></span>
-          <span class="what">{detail === 'project' ? r.o.project.title : r.b.interest}</span>
+          <span class="what">{detail === 'project' ? r.o.project.title : detail === 'labs' ? `Labs include ${r.o.labs.slice(0,2).map(l=>l.replace(/\s*\(.*\)$/, '')).join(' and ')}.` : r.b.interest}</span>
           <img class="row-photo" src={r.photo.src} alt="" loading="lazy" decoding="async" width="640" height="480" />
         </li>
       ))
@@ -52,7 +52,7 @@ const rows = diplomaBranches.map((b) => {
     const rows = [...root.querySelectorAll<HTMLElement>('.row')];
     const show = (row: HTMLElement) => {
       rows.forEach((r) => r.toggleAttribute('data-active', r === row));
-      if (img && row.dataset.photo && img.getAttribute('src') !== row.dataset.photo) img.src = row.dataset.photo;
+      if (img && row.dataset.photo && img.getAttribute('src') !== row.dataset.photo) { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = row.dataset.photo; }
       if (cap) cap.textContent = row.dataset.alt ?? '';
     };
     rows.forEach((row) => {
@@ -214,4 +214,22 @@ const rows = diplomaBranches.map((b) => {
       background: none;
     }
   }
+
+  .parts--labs{gap:2rem}
+  .parts--labs .rows{border-top:3px solid var(--crest)}
+  .parts--labs .keep-year{white-space:nowrap}
+  .parts--labs .head,.parts--labs .row{grid-template-columns:3.5rem minmax(0,1fr) 7rem 3.6rem;gap:.3rem .9rem;align-items:start}
+  .parts--labs .head span:last-child{display:none}
+  .parts--labs .row .what{grid-column:2/5;font-size:.82rem;line-height:1.35;max-width:45ch}
+  .parts--labs .row .name{font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.12;color:var(--night)}
+  .parts--labs .row .num b{color:var(--crest);font-size:1.3rem}
+  .parts--labs .row[data-active]{background:var(--paper)}
+  .parts--labs .row[data-active] .name{color:var(--crest);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+  .parts--labs .row:focus-within{outline:3px solid var(--crest);outline-offset:2px}
+  .parts--labs .name{min-width:0;overflow-wrap:break-word}
+  .parts--labs .panel{background:var(--crest);overflow:hidden;border-radius:1.5rem}
+  .parts--labs .panel img{aspect-ratio:4/3;object-fit:cover}
+  .parts--labs .panel figcaption{background:var(--crest);color:var(--on-crest);padding:.8rem 1rem;font-size:var(--fs-sm)}
+  @media(min-width:1100px){.parts--labs{grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);gap:2rem;align-items:start}}
+  @media(max-width:1099px){.parts--labs .head{display:none}.parts--labs .row{grid-template-columns:5.6rem minmax(0,1fr) minmax(0,1fr);grid-template-areas:'photo code code' 'photo name name' 'photo seats labs' 'photo what what';gap:.35rem .8rem;padding:1rem .3rem}.parts--labs .row .what{grid-area:what;grid-column:2/4}.parts--labs .row-photo{grid-area:photo;display:block;width:100%;aspect-ratio:1;object-fit:cover;align-self:start;border-radius:.55rem}.parts--labs .name{grid-area:name}.parts--labs .code{grid-area:code}.parts--labs .seats{grid-area:seats}.parts--labs .labs{grid-area:labs}.parts--labs .row[data-active]{background:transparent}}
 </style>

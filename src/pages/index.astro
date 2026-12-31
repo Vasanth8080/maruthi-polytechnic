@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
+import PartsList from '../components/PartsList.astro';
 import { photos, polyWork, placementReports, type Photo } from '../data/media';
 import { diplomaBranches } from '../data/programmes';
 import { faqJsonLd, marketingPolytechnicFaqs } from '../data/collegeFaqs';
@@ -105,7 +106,7 @@ const cutout = {
   <section class="hero flood" aria-labelledby="hero-h">
     <div class="hero-in">
       <div class="hero-copy">
-        <h1 id="hero-h">Start engineering after Class 10.</h1>
+        <h1 id="hero-h">Start engineering <span>after Class 10.</span></h1>
         <p class="hero-line">
           Six engineering diplomas near Attur. Learn in labs and workshops, prepare for an industry career, or apply for B.E./B.Tech lateral entry.
         </p>
@@ -130,7 +131,7 @@ const cutout = {
           }
           <p class="fact fact-degree">
             <b>{degreeEntries}</b>
-            <span>B.E./B.Tech admissions, 5 colleges (2023–26)</span>
+            <span>recorded B.E./B.Tech admissions, five colleges, 2023–26 batches</span>
           </p>
         </div>
         <div class="notch notch-end">
@@ -155,29 +156,24 @@ const cutout = {
 
   <section class="path" aria-labelledby="path-h">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="path-h">Find your starting point</h2>
-        <p>Choose the route that matches your qualifications. Up to {totalLateral} direct second-year places are based on the {aicteApproval.academicYear} approved intake, subject to eligibility and availability.</p>
+      <div class="sec-head sec-head-row">
+        <div class="sec-text"><h2 id="path-h">Find your starting point</h2><p>Choose the route that matches your qualifications. Up to {totalLateral} direct second-year places are based on the {aicteApproval.academicYear} approved intake, subject to eligibility and availability.</p></div>
+        <p class="links"><a href="/admissions/#eligibility">Check full eligibility</a></p>
       </div>
-      <ol class="route">
-        {
-          stops.map((s) => (
-            <li class="stop">
-              <span class="route-n">
-                {s.n}
-              </span>
-              <img src={s.photo.src} alt={s.photo.alt} width="640" height="480" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
-              <h3>{s.title}</h3>
-              <p class="route-text">{s.text}</p>
-              <p class="links">
-                {s.links.map((l) => (
-                  <a href={l.href}>{l.label}</a>
-                ))}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
+      <div class="route-sheet">
+        <div class="route-scale" aria-hidden="true"><span>Entry route</span><div><span>Year 1</span><span>Year 2</span><span>Year 3</span></div></div>
+        <ol class="route-drawing">
+          {stops.map((s,i)=><li class:list={['route-row',{'later':i>0}]}>
+            <div class="entry"><h3>{s.title}</h3><p>{s.text}</p></div>
+            <div class="route-track">
+              <div class="sem-track" aria-hidden="true">{[1,2,3,4,5,6].map(n=><span>{n}</span>)}</div>
+              <div class="route-bar"><span>{i===0?'3-year diploma':'2-year diploma, eligible direct second-year entry'}</span></div>
+              <p class="links">{s.links.map(l=><a href={l.href}>{l.label}</a>)}</p>
+            </div>
+          </li>)}
+        </ol>
+      </div>
+      <p class="route-foot">After a diploma, you can apply for technical jobs or eligible direct second-year B.E./B.Tech admission. <a href="/diploma-to-engineering/">See the engineering pathway</a>.</p>
     </div>
   </section>
 
@@ -190,65 +186,44 @@ const cutout = {
         </div>
         <p class="links"><a href="/programmes/">Compare the six diplomas</a></p>
       </div>
-      <ul class="course-grid">
-        {
-          branches.map((b) => (
-            <li class="course">
-              <div class="course-ph">
-                <img src={b.photo.src} alt="" width="640" height="480" loading="lazy" decoding="async" style={`object-position:${b.pos}`} />
-                <p class="badges">
-                  <span class="badge badge-seats">{b.seats} seats</span>
-                  <span class="badge badge-labs">{b.labs} labs</span>
-                </p>
-              </div>
-              <h3>
-                <a href={b.url}>{b.name}</a>
-              </h3>
-              <p class="course-labs">
-                Labs include the {b.labNames[0]} and the {b.labNames[1]}.
-              </p>
-            </li>
-          ))
-        }
-      </ul>
+      <PartsList detail="labs" />
     </div>
   </section>
 
   <section class="practice" aria-labelledby="practice-h">
-    <div class="wrap practice-grid">
-      <figure class="practice-photo">
-        <img src={polyWork.internMech2.src} alt={polyWork.internMech2.alt} width="640" height="480" loading="lazy" decoding="async" />
-        <figcaption>Mechanical student during the May 2026 internship</figcaption>
-      </figure>
-      <div>
-        <h2 id="practice-h">Learn by doing</h2>
-        <p>Laboratories, workshops and technical projects are part of the diploma curriculum. The final semester includes <strong>540 hours</strong> of internship, industrial training or project work.</p>
-        <p class="links"><a href="/learn-by-doing/">See how you will learn</a><a href="/projects-industry/">Explore projects and industry visits</a></p>
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div class="sec-text"><h2 id="practice-h">Learn by doing</h2><p>Laboratories, workshops and technical projects are part of the diploma curriculum.</p></div>
+        <p class="links"><a href="/learn-by-doing/">See how you will learn</a></p>
       </div>
+      <div class="workbench">
+        <figure class="work-main"><img src={polyWork.internAuto2.src} alt={polyWork.internAuto2.alt} width="1153" height="843" loading="lazy" decoding="async"/><figcaption>Automobile student during the May 2026 internship</figcaption></figure>
+        <article class="work-hours"><strong>540</strong><h3>hours in the final semester</h3><p>Internship, industrial training or project work under the current curriculum.</p><a href="/learn-by-doing/">Explore the curriculum</a></article>
+        <figure class="work-project"><img src={polyWork.projectMech.src} alt={polyWork.projectMech.alt} width="960" height="1280" loading="lazy" decoding="async"/><figcaption><strong>Coconut dehusker</strong><span>Mechanical student project, 2026</span></figcaption></figure>
+        <figure class="work-project"><img src={polyWork.projectAuto.src} alt={polyWork.projectAuto.alt} width="999" height="900" loading="lazy" decoding="async"/><figcaption><strong>Solar EV charging</strong><span>Automobile student project, 2026</span></figcaption></figure>
+      </div>
+      <p class="links work-links"><a href="/projects-industry/">Explore projects and industry visits</a></p>
     </div>
   </section>
 
   <section class="hired flood" aria-labelledby="hired-h">
     <div class="wrap">
-      <div class="hired-head">
-        <h2 id="hired-h">Two routes after your diploma</h2>
-        <p>These are recorded student outcomes, not guaranteed jobs or degree seats.</p>
-      </div>
-      <div class="outcomes-grid">
-        <article class="outcome">
+      <div class="hired-head"><h2 id="hired-h">Two routes after your diploma</h2><p>These are recorded student outcomes, not guaranteed jobs or degree seats.</p></div>
+      <div class="outcome-records">
+        <article class="record">
           <h3>Build an industry career</h3>
-          {latestPlacement && <p>{placed} students placed in {latestPlacement.academicYear}:</p>}
-          <ul class="firms">
-            {hiredBy.map((h) => <li class="firm"><span>{h.name}</span><strong>{h.placed}</strong></li>)}
-          </ul>
+          {latestPlacement && <div class="record-number"><b>{placed}</b><span>students placed<br/>in {latestPlacement.academicYear}</span></div>}
+          <figure class="record-image"><img src={photos.polyPlacementOffers.src} alt={photos.polyPlacementOffers.alt} width="590" height="393" loading="lazy" decoding="async"/><figcaption>Maruthi Polytechnic students with their placement offer letters.</figcaption></figure>
+          <h4>Recruiting companies ({latestPlacement?.academicYear})</h4>
+          <ul class="firms">{hiredBy.map(h=><li class="firm"><span>{h.name}</span><strong>{h.placed}</strong></li>)}</ul>
           <p class="links"><a href="/placements/">Explore placement records</a>{report && <a href={report.href}>{report.year} report (PDF)</a>}</p>
         </article>
-        <article class="outcome">
+        <article class="record record-study">
           <h3>Continue to B.E./B.Tech</h3>
-          <p>{degreeEntries} recorded admissions at these five institutions across the {degreePeriod}:</p>
-          <ul class="degree-colleges">
-            {beProgression.colleges.map((c) => <li>{c.name}</li>)}
-          </ul>
+          <div class="record-number"><b>{degreeEntries}</b><span>recorded admissions at five institutions across the {degreePeriod}</span></div>
+          <figure class="record-image study-photo"><img src={photos.polyGuidanceHall.src} alt={photos.polyGuidanceHall.alt} width="1280" height="960" loading="lazy" decoding="async"/><figcaption>A student guidance programme at the college.</figcaption></figure>
+          <h4>Where diploma holders went</h4>
+          <ul class="degree-colleges">{beProgression.colleges.map(c=><li>{c.name}</li>)}</ul>
           <p class="links"><a href="/diploma-to-engineering/">Explore lateral entry and degree admissions</a></p>
         </article>
       </div>
@@ -933,161 +908,6 @@ const cutout = {
     }
   }
 
-  /* ---------- Where you start ---------- */
-  .path {
-    background: var(--paper);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 4rem);
-    border-top: 1px solid var(--line);
-  }
-  .route {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 2.75rem;
-  }
-  .stop {
-    display: grid;
-    align-content: start;
-    gap: 0.8rem;
-    min-width: 0;
-  }
-  .route-n {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    min-height: 2rem;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    background: var(--crest);
-    color: var(--on-crest);
-    font-weight: 750;
-    font-size: var(--fs-sm);
-  }
-  .stop img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 1.5rem;
-    background: var(--crest-sky);
-  }
-  .stop h3 {
-    margin: 0.35rem 0 0;
-    font-weight: 800;
-    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-  .route-text {
-    margin: 0;
-    color: var(--slate);
-    max-width: 44ch;
-  }
-  @media (min-width: 900px) {
-    .route {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2.5rem;
-    }
-  }
-
-  /* ---------- The six branches: crest blue and gold only, on white. ---------- */
-  .courses {
-    background: #fff;
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
-  }
-  .course-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 2.25rem 1.5rem;
-  }
-  .course {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: 0.6rem;
-  }
-  .course-ph {
-    position: relative;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    background: var(--crest-sky);
-  }
-  .course-ph img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-  .badges {
-    position: absolute;
-    left: 0.75rem;
-    bottom: 0.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-  }
-  .badge {
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    font-weight: 750;
-    line-height: 1.2;
-    color: var(--night);
-    background: #fff;
-  }
-  .badge-seats {
-    background: var(--gold);
-  }
-  .course h3 {
-    margin: 0.4rem 0 0;
-    font-weight: 800;
-    font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .course h3 a {
-    color: var(--night);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
-  }
-  /* The whole card opens the branch page. */
-  .course h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 1.5rem;
-  }
-  .course:hover h3 a {
-    color: var(--crest);
-    text-decoration-color: var(--gold);
-  }
-  .course h3 a:focus-visible {
-    outline: none;
-  }
-  .course h3 a:focus-visible::after {
-    outline: 3px solid var(--crest);
-    outline-offset: 4px;
-  }
-  .course-labs {
-    margin: 0;
-    font-size: var(--fs-sm);
-    color: var(--slate);
-    max-width: 40ch;
-  }
-  @media (min-width: 640px) {
-    .course-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1024px) {
-    .course-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3rem 2rem;
-    }
-  }
-
   /* ---------- Approval strip ---------- */
   .proof {
     background: var(--paper);
@@ -1192,7 +1012,7 @@ const cutout = {
       height: 54%;
       overflow: visible;
       padding: var(--gap) 0 0 var(--gap);
-      background: var(--crest);
+      background: var(--night);
       border-radius: calc(var(--r) + var(--gap)) 0 0 0;
     }
     .campus-walk img {
@@ -1204,7 +1024,7 @@ const cutout = {
       position: absolute;
       width: var(--r);
       height: var(--r);
-      background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), var(--crest) var(--r));
+      background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), var(--night) var(--r));
     }
     .campus-walk::before {
       bottom: 100%;
@@ -1490,4 +1310,74 @@ const cutout = {
       gap: 1.8rem;
     }
   }
+
+  /* Live identity, amplified. One engineered photo notch and a single evidence rail. */
+  .hero h1 span{color:var(--gold);display:block}
+  .hero-art .frame::before{background-color:var(--crest-sky);background-image:linear-gradient(to right,transparent 49.8%,rgb(24 63 150 / .07) 50%,transparent 50.2%),linear-gradient(to bottom,transparent 49.8%,rgb(24 63 150 / .07) 50%,transparent 50.2%);background-size:42px 42px}
+  .notch-start{gap:0}
+  .notch-start .fact:first-child{border-radius:var(--r) 0 0 var(--r)}
+  .notch-start .fact:last-child{border-radius:0 var(--r) var(--r) 0;border-left:1px solid var(--line)}
+  .notch-start .fact{background:var(--on-crest);padding-inline:1rem;max-width:11rem}
+  .fact-degree span{font-size:.85em}
+  .fact-aicte{border-radius:var(--r)}
+  @media(min-width:600px){.notch-start .fact{width:10.8rem}.notch-start .fact b{font-size:2.35rem}.notch-start .fact-degree{width:11.2rem}}
+  @media(min-width:1024px) and (max-width:1279px){.notch-start .fact{width:8.3rem}.notch-start .fact-degree{width:9.5rem}.notch-start .fact b{font-size:2rem}}
+  @media(max-width:599px){.hero-art{column-gap:0;row-gap:.6rem}.notch-start .fact{padding:.65rem .55rem;max-width:none}.fact-jobs{border-radius:.8rem 0 0 .8rem!important}.fact-degree{border-radius:0!important}.fact-aicte{border-radius:0 .8rem .8rem 0}.fact-aicte b{font-size:1.15rem}.hero h1 span{display:inline}}
+  .decision{padding-bottom:clamp(2rem,2vw,3rem)}
+  /* Three entry routes drawn with calibrated semester cells, not repeated promo cards. */
+  .path{background:var(--paper);padding-block:clamp(2.5rem,2vw + 1rem,4rem);border-top:1px solid var(--line)}
+  .route-sheet{border-top:3px solid var(--crest);border-bottom:1px solid var(--line)}
+  .route-scale{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);gap:2rem;text-align:left;border-bottom:1px solid var(--line);padding:.9rem 0;font-size:.85rem;font-weight:750;color:var(--crest)}
+  .route-scale>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:1px}
+  .route-drawing{margin:0;padding:0;list-style:none}
+  .route-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.28fr);align-items:center;gap:2rem;padding:1.35rem 0;border-bottom:1px solid var(--line)}
+  .route-row:last-child{border-bottom:0}
+  .entry h3{font-size:clamp(1.35rem,1.7vw,1.9rem);margin:0 0 .45rem;line-height:1.15}
+  .entry p{margin:0;color:var(--slate);font-size:var(--fs-sm);max-width:44ch}
+  .route-track{min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative}
+  .sem-track{grid-area:1/1/2/7;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px}
+  .sem-track span{background:var(--on-crest);border-bottom:1px solid var(--line);border-top:1px solid var(--line);padding:.35rem .2rem;text-align:center;line-height:1.15;font-size:.72rem;color:var(--slate)}
+  .route-bar{grid-area:2/1/3/7;background:var(--crest);color:var(--on-crest);min-height:42px;display:grid;place-items:center;text-align:center;font-weight:750;font-size:.84rem;padding:.45rem .6rem;line-height:1.25}
+  .route-row.later .route-bar{grid-column:3/7;background:var(--gold);color:var(--night)}
+  .route-track .links{grid-column:1/-1;margin-top:.6rem;justify-content:flex-start;font-size:.86rem}
+  .route-foot{margin:1.2rem 0 0;max-width:75ch;font-size:var(--fs-sm);color:var(--slate)}
+  .route-foot a{font-weight:700;color:var(--crest)}
+  @media(max-width:700px){.route-scale{display:none}.route-row{grid-template-columns:1fr;gap:.8rem;padding:1.2rem 0}.route-bar{font-size:.78rem}.route-track .links{margin-top:.5rem}}
+  .courses{background:var(--on-crest);padding-block:clamp(3.2rem,2.5rem + 3vw,6rem)}
+  /* Real projects: one asymmetric workbench, a single measurement and two smaller proof photos. */
+  .practice{background:var(--paper);padding-block:clamp(3rem,2rem + 4vw,5.5rem)}
+  .workbench{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,.7fr);grid-template-rows:minmax(172px,auto) minmax(200px,auto);gap:12px}
+  .workbench figure{margin:0;min-width:0;position:relative;overflow:hidden;background:var(--crest-sky)}
+  .work-main{grid-row:1/3;border-radius:1.5rem 0 0 1.5rem;min-height:460px}
+  .work-main img{width:100%;height:100%;object-fit:cover}
+  .work-main figcaption{position:absolute;left:0;right:0;bottom:0;background:var(--night);color:var(--on-crest);padding:.7rem 1rem;font-size:var(--fs-sm)}
+  .work-hours{grid-column:2/4;background:var(--gold);padding:clamp(1.1rem,2vw,1.75rem);align-content:start;display:grid;gap:.35rem;border-radius:0 1.5rem 0 0}
+  .work-hours strong{font-size:clamp(3.2rem,5vw,5.1rem);letter-spacing:-.04em;line-height:.9;color:var(--night);font-weight:850}
+  .work-hours h3{font-size:1.35rem;margin:0;font-weight:800;line-height:1.2}
+  .work-hours p{margin:0;color:var(--night);font-size:var(--fs-sm);max-width:40ch}
+  .work-hours a{color:var(--night);font-weight:750;font-size:var(--fs-sm);margin-top:.35rem;display:inline-block}
+  .work-project img{height:180px;object-fit:contain;width:100%;background:var(--concrete-2)}
+  .work-project figcaption{padding:.7rem .8rem;background:var(--crest);color:var(--on-crest);font-size:.82rem;line-height:1.3}
+  .work-project figcaption strong{display:block;color:var(--on-crest);font-size:1rem;margin-bottom:.2rem}
+  .work-project:last-child{border-radius:0 0 1.5rem 0}
+  .work-links{margin-top:1.4rem;justify-content:flex-end}
+  @media(max-width:760px){.workbench{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:8px}.work-main{grid-column:1/-1;grid-row:auto;border-radius:1rem 1rem 0 0;min-height:0;height:300px}.work-hours{grid-column:1/-1;border-radius:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.75rem;align-items:center}.work-hours strong{grid-row:1/3;font-size:3.4rem}.work-hours h3,.work-hours p,.work-hours a{grid-column:2}.work-project img{height:150px}.work-project:last-child{border-radius:0 0 1rem 0}.work-project:nth-last-child(2){border-radius:0 0 0 1rem}.work-links{justify-content:flex-start}}
+  /* Outcomes as a paired record, not generic tiles. Both use exactly scoped evidence. */
+  .outcome-records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,4.5rem)}
+  .record{display:grid;align-content:start;gap:.85rem;min-width:0;border-top:2px solid var(--on-crest);padding-top:1.2rem}
+  .record h3{color:var(--on-crest);font-size:clamp(1.35rem,1.75vw,1.8rem);margin:0}
+  .record-number{display:flex;align-items:center;gap:1.25rem;color:var(--on-crest);min-height:112px}
+  .record-number b{font-size:clamp(3.7rem,6vw,5.8rem);font-weight:850;color:var(--gold);letter-spacing:-.04em;line-height:1}
+  .record-number span{font-size:var(--fs-sm);line-height:1.45;max-width:27ch;color:var(--on-crest)}
+  .record-image{margin:0;display:grid;gap:.55rem}
+  .record-image img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.25rem}
+  .record-image figcaption{color:var(--on-crest-2);font-size:.85rem;line-height:1.4}
+  .study-photo img{object-position:50% 42%}
+  .record h4{color:var(--on-crest);font-size:1.05rem;margin:.55rem 0 0}
+  .record .links{margin-top:.55rem}
+  @media(max-width:760px){.outcome-records{grid-template-columns:1fr;gap:2.5rem}.record-number{min-height:0;gap:.8rem}.record-number b{font-size:4rem}.record-image img{border-radius:1rem}.record-study{padding-top:1.4rem}}
+  /* Preserve the live campus interlock, change the section's rhythm to the deep institutional ink. */
+  .campus{background:var(--night)}
+  .campus-photos .campus-walk{background:var(--night)}
+
 </style>
