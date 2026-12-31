@@ -1,0 +1,74 @@
+---
+/** Adapt the six-interest radio interaction from PR #6. Kept off the approved homepage hero.
+ * All facts and photos now come from current verified data; plain links remain without JS.
+ */
+import { diplomaBranches } from '../data/programmes';
+import { branchCode, branchOffice, type BranchSlug } from '../data/polytechnicOffice';
+import { photos, type Photo } from '../data/media';
+const interests: {slug:BranchSlug;label:string;photo:Photo;caption:string;pos:string}[] = [
+  {slug:'mechanical-engineering',label:'Machines',photo:photos.polyMilling,caption:'Mechanical machine shop',pos:'60% 45%'},
+  {slug:'electrical-electronics-engineering',label:'Power and motors',photo:photos.polyElectricalMachines,caption:'Electrical machines lab',pos:'62% 55%'},
+  {slug:'electronics-communication-engineering',label:'Circuits and devices',photo:photos.polyElectronicsBench,caption:'Electronics lab',pos:'70% 45%'},
+  {slug:'automobile-engineering',label:'Cars and bikes',photo:photos.polyAutoServicing,caption:'Automobile workshop',pos:'46% 50%'},
+  {slug:'computer-engineering',label:'Software',photo:photos.polyComputerLab,caption:'Computer lab',pos:'62% 35%'},
+  {slug:'civil-engineering',label:'Buildings and roads',photo:photos.polySurveying,caption:'Civil surveying practice',pos:'58% 30%'},
+];
+const choices=interests.map(p=>({...p,branch:diplomaBranches.find(b=>b.slug===p.slug)!,office:branchOffice[p.slug],code:branchCode[p.slug]}));
+---
+<div class="picker" data-interest-picker>
+  <fieldset class="choices" hidden data-picker-choices>
+    <legend>What interests you?</legend>
+    <p class="hint">Choose one to explore. This is a starting point, not an eligibility check.</p>
+    <div class="choice-grid">
+      {choices.map((p,i)=><label class="choice"><input type="radio" name="diploma-interest" value={p.slug} checked={i===0} /><span>{p.label}<small>{p.branch.shortName}</small></span></label>)}
+    </div>
+    <p class="sr-only" aria-live="polite" data-picker-live></p>
+  </fieldset>
+  <div class="results">
+    {choices.map(p=><article class="result" data-result={p.slug}>
+      <figure><img src={p.photo.src} alt={p.photo.alt} loading="lazy" decoding="async" style={`object-position:${p.pos}`} /><figcaption>{p.caption}</figcaption></figure>
+      <div class="result-copy">
+        <h3>{p.branch.officialName}</h3><p>{p.branch.descriptor}</p>
+        <dl><div><dt>DoTE course code</dt><dd>{p.code}</dd></div><div><dt>First-year intake ({p.branch.activeYear})</dt><dd>{p.office.intake}</dd></div><div><dt>Direct second-year places*</dt><dd>Up to {p.office.lateral}</dd></div><div><dt>Labs and workshops</dt><dd>{p.office.labs.length}</dd></div></dl>
+        <p class="result-note">*Calculated from sanctioned intake; subject to eligibility and availability.</p>
+        <a class="btn btn--primary" href={p.branch.url}>Explore {p.branch.shortName} diploma</a>
+      </div>
+    </article>)}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-interest-picker]').forEach(root=>{
+    const fieldset=root.querySelector<HTMLFieldSetElement>('[data-picker-choices]');
+    const radios=[...root.querySelectorAll<HTMLInputElement>('input[type=radio]')];
+    const results=[...root.querySelectorAll<HTMLElement>('[data-result]')];
+    const live=root.querySelector<HTMLElement>('[data-picker-live]');
+    if(!fieldset||!radios.length||results.length!==radios.length)return;
+    function show(slug:string,announce=false){
+      for(const result of results)result.hidden=result.dataset.result!==slug;
+      if(announce&&live){const active=results.find(r=>r.dataset.result===slug);live.textContent=active?.querySelector('h3')?.textContent+' details shown below.';}
+    }
+    show(radios.find(r=>r.checked)?.value??radios[0].value);
+    fieldset.hidden=false;
+    fieldset.addEventListener('change',()=>{const checked=radios.find(r=>r.checked);if(checked)show(checked.value,true);});
+  });
+</script>
+<style>
+  .picker{display:grid;gap:1rem}.choices{border:0;margin:0;padding:0;min-width:0}.choices[hidden],.result[hidden]{display:none}
+  legend{font:700 1.2rem/1.3 var(--f-sans);color:var(--night);margin-bottom:.35rem}
+  .hint{color:var(--ink-2);font-size:.94rem;margin:0 0 .9rem}
+  .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+  .choice{position:relative;cursor:pointer;display:block;min-width:0}
+  .choice input{position:absolute;opacity:0;width:1px;height:1px}
+  .choice span{display:flex;flex-direction:column;justify-content:center;min-height:74px;height:100%;border:1px solid var(--poly-control);border-radius:14px;padding:.8rem 1rem;background:#f1f5f6;color:#183f41;font-weight:700;line-height:1.3}
+  .choice small{font-size:.76rem;font-weight:400;margin-top:.35rem;color:#526665}
+  .choice input:checked+span{color:white;background:#183f41;border-color:#183f41;box-shadow:inset 0 0 0 2px #d5e9b8}.choice input:checked+span small{color:#d5e9b8}
+  .choice input:focus-visible+span{outline:3px solid var(--poly-focus);outline-offset:3px}
+  .results{display:grid;gap:1rem}.result{background:linear-gradient(140deg,var(--poly-tint),var(--poly-fog-light));border-radius:19px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  figure{position:relative;margin:0;min-height:280px;background:#183f41}figure img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+  figcaption{position:absolute;bottom:0;left:0;right:0;background:#183f41e8;padding:.65rem .9rem;color:white;font-size:.82rem}
+  .result-copy{min-width:0;padding:clamp(1rem,3vw,2rem);display:flex;align-items:flex-start;flex-direction:column;gap:.75rem}.result-copy h3{font-size:clamp(1.32rem,2vw,1.75rem);margin:0;line-height:1.2}.result-copy p{margin:0;color:#345a51}
+  dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;width:100%;margin:0;padding:1rem 0;border-block:1px solid #c9dadd}
+  dt{font-size:.78rem;color:#526665;line-height:1.4}dd{margin:4px 0 0;font-size:1.12rem;font-weight:700;color:#183f41;line-height:1.3}
+  .result-note{font-size:.78rem;line-height:1.45}
+  @media(max-width:700px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.choice span{padding:.75rem;min-height:68px}.result{grid-template-columns:1fr}figure{min-height:215px}.result-copy{gap:.6rem}.result-copy .btn{max-width:100%;white-space:normal}}
+</style>

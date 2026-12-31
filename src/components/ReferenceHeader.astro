@@ -1,0 +1,33 @@
+---
+import { primaryNav, site } from '../data/site';
+import '../styles/pilot.css';
+const items = [
+  {label:'About us',href:'/about/', group:'About'},
+  {label:'Diploma courses',href:'/programmes/', group:'Programmes'},
+  {label:'Campus',href:'/facilities/',group:'Facilities'},
+  {label:'Placements',href:'/placements/',group:'Placements'},
+  {label:'Admissions',href:'/admissions/',group:'Admissions'}
+];
+---
+<div class="pilot-container">
+  <header class="pilot-header">
+    <a class="brand" href="/"><img src="/images/logos/polytechnic-200.webp" alt="" /><span><strong>Maruthi</strong><small>POLYTECHNIC COLLEGE</small></span></a>
+    <nav class="pilot-nav" aria-label="Main navigation">
+      {items.map(item => <div class="pilot-nav-item"><a href={item.href}>{item.label}</a><div class="pilot-menu-panel">{primaryNav.find(n=>n.label===item.group)?.groups?.flatMap(g=>g.links).map(l=><a href={l.href}>{l.label}</a>)}{item.group==='About' && <><a href='/mandatory-disclosure/'>Mandatory disclosure</a><a href='/aicte/'>AICTE approvals</a><a href='/committees/'>Statutory committees</a><a href='/contact/'>Contact</a></>}</div></div>)}
+    </nav>
+    <a class="pilot-btn header-btn" href="/admissions/#enquire">Enquire now <span class="arr" aria-hidden="true"><svg class="arrow-icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 12.5 3.5M6 3.5h6.5V10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <button class="m-menu" aria-label="Open menu" aria-controls="pilot-drawer" aria-expanded="false">≡</button>
+  </header>
+  <nav id="pilot-drawer" class="pilot-drawer" aria-label="Mobile navigation" hidden>
+    {primaryNav.map(item=><details><summary>{item.label}</summary><a href={item.href}>All {item.label}</a>{item.groups?.flatMap(g=>g.links).map(l=><a href={l.href}>{l.label}</a>)}</details>)}
+    <a href="/admissions/#enquire">Enquire now</a><a href={`tel:${site.primaryPhone.tel}`}>Call {site.primaryPhone.display}</a>
+  </nav>
+</div>
+<script>
+const button=document.querySelector<HTMLButtonElement>('.m-menu');
+const drawer=document.querySelector<HTMLElement>('#pilot-drawer');
+function menu(open:boolean){ if(!button||!drawer) return;drawer.hidden=!open;button.setAttribute('aria-expanded',String(open));button.setAttribute('aria-label',open?'Close menu':'Open menu');button.textContent=open?'×':'≡';}
+button?.addEventListener('click',()=>menu(drawer?.hasAttribute('hidden')??true));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer&&!drawer.hasAttribute('hidden')){menu(false);button?.focus();}});
+window.matchMedia('(min-width: 1150px)').addEventListener('change',e=>{if(e.matches)menu(false)});
+</script>

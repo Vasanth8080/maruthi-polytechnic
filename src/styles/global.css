@@ -777,3 +777,37 @@ tr:last-child td {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Approved Manrope and blue-green reference direction. Inner pages retain content, structure and routes. */
+@font-face{font-family:Manrope;src:url('/fonts/manrope.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url('/fonts/manrope-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{
+  --f-sans:Manrope,Arial,sans-serif;--f-display:var(--f-sans);--f-serif:var(--f-sans);
+  --concrete:#fff;--concrete-2:#eef4f5;--graphite:#142d32;--steel:#526665;--steel-2:#536b71;
+  --blueprint:#28564b;--blueprint-deep:#183f41;--shop:#244b4c;--shop-2:#183c3b;
+  --amber:#d5e9b8;--amber-hover:#cde7b1;--hivis:#d5e9b8;--hivis-hover:#cde7b1;
+  --crest:#183f41;--crest-hover:#123438;--crest-sky:#e3eef1;--gold:#d5e9b8;--gold-hover:#cde7b1;
+  --night:#183b3e;--slate:#526665;--ink-2:#345a51;--tint:#e3eef1;--line:#dce6e8;--line-2:#718a8e;--line-input:#657675;--focus:#205a77;
+  --lc-ink-3:#183b3e;--lc-text:#edf6f1;--lc-text-2:#deebe3;--lc-muted:#d0e5d9;--frame-rgb:24 63 65;--shade-rgb:24 63 65;--brand-green-tint:#e3eef1;--c-poly-on-dark:#d5e9b8;
+  --r-sm:10px;--r:16px;--r-lg:24px;--chamfer:0px;
+}
+body{font-variation-settings:normal;font-variant-numeric:normal}
+h1,h2,h3,h4{font-variation-settings:normal;line-height:1.15;color:var(--night)}
+h1,h2{font-weight:700;letter-spacing:-.04em}
+h1{font-size:var(--fs-3xl)}h2{font-size:var(--fs-2xl)}
+.btn{border-radius:40px;clip-path:none}
+a{ text-decoration-color:#56796e}
+
+/* Semantic color roles: technical blue-grey fog, teal ink, restrained sage action.
+   Trend accent is deliberately confined to cool support surfaces and focus (not primary text). */
+:root{--poly-fog:#eef4f5;--poly-tint:#e3eef1;--poly-fog-light:#f4f7f8;--poly-fog-card:#eaf1f3;--poly-control:#718a8e;--poly-focus:#205a77;--poly-rule:#dce6e8;--poly-link:#28564b;--focus:var(--poly-focus)}
+.btn--primary,.btn--primary:hover,.btn--amber,.btn--amber:hover{--_bd:var(--poly-control)}
+.section--navy .btn--primary,.on-dark .btn--primary{--_bd:var(--amber)}
+.section--navy .btn--primary:hover,.on-dark .btn--primary:hover{--_bd:var(--amber-hover)}
+.graph:not(.on-dark) .btn--secondary{--_fg:var(--graphite);--_bd:var(--graphite)}
+.graph:not(.on-dark) .btn--secondary:hover{--_bg:var(--graphite);--_fg:#fff;--_bd:var(--graphite)}
+.link-arrow{ text-decoration-color:var(--poly-link) }
+.on-dark .link-arrow,.section--navy .link-arrow{ text-decoration-color:var(--amber) }
+.card--link:hover h3 a,.card--link:focus-within h3 a{text-decoration:underline;text-underline-offset:3px}
+html{scroll-padding-bottom:1rem}
+@media(max-width:899px){html{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}}

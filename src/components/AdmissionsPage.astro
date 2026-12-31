@@ -2,6 +2,8 @@
 /** Shared institution admissions template: eligibility, documents, process, enquiry. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from './PageHero.astro';
+import PageJumpLinks from './PageJumpLinks.astro';
+import SemesterLine from './SemesterLine.astro';
 import Section from './Section.astro';
 import EnquiryForm from './EnquiryForm.astro';
 import ContactBlock from './ContactBlock.astro';
@@ -24,7 +26,8 @@ const photo = photos.polyGuidanceHall;
 >
   <PageHero title="How to join Maruthi Polytechnic" lede={a.intro} primary={{ label: 'Admission enquiry', href: '#enquire' }} image={photo.src} imageAlt={photo.alt} />
 
-  <Section tight id="eligibility" title="Who can apply">
+  <PageJumpLinks links={[{label:'Eligibility',href:'#eligibility'},{label:'Documents',href:'#documents'},{label:'Fees',href:'#fees'},{label:'Hostel and transport',href:'#hostel'},{label:'Enquire',href:'#enquire'}]} />
+  <Section tight id="eligibility"  title="Who can apply">
     <div class="table-wrap">
       <table>
         <thead>
@@ -35,7 +38,8 @@ const photo = photos.polyGuidanceHall;
         </tbody>
       </table>
     </div>
-    <p class="fine">{a.note}</p>
+    <p class="fine">{a.note} Not sure which branch to choose? <a href="/programmes/#find-diploma">Explore diplomas by interest</a>.</p>
+    <SemesterLine compact />
   </Section>
 
   <Section variant="alt" title="Admission steps">
@@ -44,14 +48,14 @@ const photo = photos.polyGuidanceHall;
         {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
       </ol>
       <div class="card">
-        <h3>Documents to bring to the office</h3>
+        <h3 id="documents">Documents to bring to the office</h3>
         <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
         <p class="fine">Call ahead to confirm any additional documents or photographs required. Do not send Aadhaar or certificates through a general WhatsApp enquiry.</p>
-        <h3 class="fees-h">Fees</h3>
+        <h3 id="fees" class="fees-h">Fees</h3>
         <p class="fees">Ask for the current diploma fee schedule and any transport or hostel charges in writing. See <a href="/scholarships/">scholarships and fee concessions</a>.</p>
         <p class="fees">The Trust considers fee concessions case by case.</p>
-        <h3 class="fees-h">Hostel accommodation</h3>
-        <p class="fees">{hostelFor('polytechnic')} <a href={hostel.href}>View hostel arrangements</a> and ask the admissions office to confirm availability, fees and residency details.</p>
+        <h3 id="hostel" class="fees-h">Hostel and transport</h3>
+        <p class="fees">{hostelFor('polytechnic')} <a href={hostel.href}>View hostel arrangements</a> and ask the admissions office to confirm availability, fees and residency details. <a href="/facilities/#transport">Check college bus arrangements</a>.</p>
       </div>
     </div>
   </Section>

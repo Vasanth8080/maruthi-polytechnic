@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import PageJumpLinks from '../components/PageJumpLinks.astro';
 import Section from '../components/Section.astro';
 import PlacementReport from '../components/PlacementReport.astro';
 import CtaBand from '../components/CtaBand.astro';
@@ -10,7 +11,8 @@ import { photos, polyWork } from '../data/media';
 
 <BaseLayout title="Placements" description="How many Maruthi Polytechnic College students were placed each year, which companies recruited them, and the source of each figure." crumbs={[{ label: 'Placements' }]}>
   <PageHero title="Where our diploma students got *jobs*" lede="Placement counts and recruiting companies from published college records." image={photos.polyPlacementOffers.src} imageAlt={photos.polyPlacementOffers.alt} imageFrame="wide" imagePos="50% 60%" />
-  <Section tight srTitle="Placement results">
+  <PageJumpLinks links={[{label:"Placement reports",href:"#results"},{label:"Preparation and training",href:"#preparation"},{label:"Further study",href:"/diploma-to-engineering/"},{label:"Admission and fees",href:"/admissions/#fees"}]} />
+  <Section tight id="results" srTitle="Placement results">
     <PlacementReport />
   </Section>
   <Section title="About the placement figures">
@@ -24,9 +26,17 @@ import { photos, polyWork } from '../data/media';
       <figure class="ph"><img src={polyWork.visitTurbo.src} alt={polyWork.visitTurbo.alt} loading="lazy" /><figcaption>Industrial visit to Turbo Energy, one of the recruiters, 2026</figcaption></figure>
     </div>
   </Section>
+  <Section title="How diploma study prepares you for work" id="preparation" intro="The State diploma curriculum and current college records show how practical learning builds towards final-year training.">
+    <ol class="training-steps">
+      <li><span class="step-year">Year 1</span><h3>Build a foundation</h3><p>Maths, science, English, drawing, workshop and computer skills, with practical courses.</p><a href="/learn-by-doing/">How you learn</a></li>
+      <li><span class="step-year">Year 2</span><h3>Apply practical skills</h3><p>Branch-specific practical courses and two weeks (90 hours) of industrial training before Year 3 under the DoTE curriculum.</p><a href="/projects-industry/">2026 industry records</a></li>
+      <li><span class="step-year">Year 3</span><h3>Prepare for next steps</h3><p>The final semester includes 540 hours of internship, industrial training or project work. Final-year placement support includes aptitude practice, interview skills and résumé support.</p><a href="#results">Placement outcomes</a></li>
+    </ol>
+    <p class="training-source">Curriculum: <a href="https://dte.tn.gov.in/diploma-syllabus" target="_blank" rel="noopener">DoTE diploma syllabus, Regulation 2023</a>. These are curriculum milestones, not a claim that a particular trainer or placement programme runs each year.</p>
+  </Section>
   <Section variant="alt" title="How the placement cell helps">
     <div class="grid grid-3">
-      <div class="card"><h3>Preparation</h3><p>Aptitude practice, interview skills and resume support in the final year.</p></div>
+      <div class="card"><h3>Application and interview preparation</h3><p>Ask about final-year support for the branch you are considering and the roles companies recruit for.</p></div>
       <div class="card"><h3>Campus drives</h3><p>Companies visit campus to test and interview eligible students.</p></div>
       <div class="card"><h3>Higher studies guidance</h3><p>Support for students choosing lateral entry into engineering instead.</p></div>
     </div>
@@ -35,6 +45,13 @@ import { photos, polyWork } from '../data/media';
 </BaseLayout>
 
 <style>
+  .training-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
+  .training-steps li{background:var(--poly-fog);padding:1.3rem;border-radius:19px;display:flex;flex-direction:column;align-items:flex-start}
+  .step-year{background:#d5e9b8;color:#183f41;padding:.3rem .8rem;border-radius:25px;font-weight:700;font-size:.82rem;margin-bottom:.8rem}
+  .training-steps h3{font-size:1.22rem;line-height:1.3}.training-steps p{font-size:.96rem;color:#345a51;flex:1}.training-steps a{font-size:.88rem;font-weight:700;color:#28564b}
+  .training-source{font-size:.8rem;color:#526665;margin-top:1rem;max-width:52rem}
+  @media(max-width:760px){.training-steps{grid-template-columns:1fr}}
+
   .ph {
     margin: 0;
   }

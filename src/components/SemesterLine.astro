@@ -13,7 +13,7 @@ const sems = [1, 2, 3, 4, 5, 6];
 ---
 
 <div class:list={['sl', { compact }]}>
-  <div class="track" role="img" aria-label="Six semesters over three years. After Class 10 you join in semester 1 and study three years. Eligible Class 12 or ITI candidates can apply to join semester 3 and study two years. At the end: a job, or B.E./B.Tech second year through lateral entry.">
+  <div class="track" role="img" aria-label="Six semesters over three years. After Class 10 you join in semester 1 and study three years. Eligible Class 12 or ITI candidates can apply to join semester 3 and study two years. After completing the diploma, you can apply for a job or B.E./B.Tech second-year lateral entry.">
     <div class="sems">
       {
         sems.map((s) => (
@@ -34,11 +34,11 @@ const sems = [1, 2, 3, 4, 5, 6];
     </div>
     <div class="dim dim--12">
       <span class="dim-line"></span>
-      <span class="dim-label"><b>Eligible Class 12 or ITI</b> joins at semester 3: 2 years</span>
+      <span class="dim-label"><b>Eligible Class 12 or ITI</b> may enter semester 3: 2 years</span>
     </div>
   </div>
 
-  <div class="exits">
+  {!compact && <div class="exits">
     <div class="exit">
       <h3>Work</h3>
       <p>Technician, supervisor and trainee roles in industry, through campus drives and the placement cell.</p>
@@ -49,7 +49,7 @@ const sems = [1, 2, 3, 4, 5, 6];
       <p>Eligible diploma holders can apply for lateral entry to engineering. Your diploma marks decide your rank.</p>
       <a class="link-arrow" href="/diploma-to-engineering/">Diploma to engineering</a>
     </div>
-  </div>
+  </div>}
 </div>
 
 <style>
@@ -57,6 +57,7 @@ const sems = [1, 2, 3, 4, 5, 6];
     display: grid;
     gap: 2.25rem;
   }
+  .compact { margin-top: 1.5rem; }
   .track {
     position: relative;
   }
@@ -65,6 +66,8 @@ const sems = [1, 2, 3, 4, 5, 6];
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
     background: var(--surface);
   }
   .sem {
@@ -95,7 +98,7 @@ const sems = [1, 2, 3, 4, 5, 6];
   .fill {
     position: absolute;
     inset: 0;
-    background: rgb(244 165 28 / 0.2);
+    background: var(--poly-tint);
     transform-origin: left center;
     transform: scaleX(1);
   }
@@ -133,7 +136,7 @@ const sems = [1, 2, 3, 4, 5, 6];
     --route: var(--ink);
   }
   .dim--12 {
-    --route: var(--amber);
+    --route: #416b64;
   }
   .dim-line {
     display: block;
@@ -237,7 +240,7 @@ const sems = [1, 2, 3, 4, 5, 6];
       right: 2.1rem;
     }
     .bar--12 {
-      --route: var(--amber);
+      --route: #416b64;
       top: calc(100% / 3 + 0.5rem);
       right: 0.9rem;
     }
