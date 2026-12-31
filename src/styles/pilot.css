@@ -67,3 +67,5 @@
 @media(min-width:1024px) and (max-width:1149px){.pilot-home .pilot-nav,.pilot-home .header-btn{display:none}.pilot-home .m-menu{display:block;font-size:24px;border:0;background:none;color:#244c47}}
 
 .pilot-home .arrow-icon{display:inline-block;vertical-align:-2px;flex:none}.pilot-home .arr .arrow-icon{width:14px;height:14px}.pilot-home .branch-arrow .arrow-icon{display:block}.pilot-home .r .arrow-icon,.pilot-home .text-link .arrow-icon{width:12px;height:12px}.pilot-home .tile.info .link .arrow-icon{width:12px;height:12px}.pilot-home footer{line-height:1.6}
+
+.pilot-home .r p{color:#5c6e6b}

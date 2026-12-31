@@ -11,7 +11,7 @@ const items = [
 ---
 <div class="pilot-container">
   <header class="pilot-header">
-    <a class="brand" href="/" aria-label="Maruthi Polytechnic College homepage"><img src="/images/logos/polytechnic-200.webp" alt="" /><span><strong>Maruthi</strong><small>POLYTECHNIC COLLEGE</small></span></a>
+    <a class="brand" href="/"><img src="/images/logos/polytechnic-200.webp" alt="" /><span><strong>Maruthi</strong><small>POLYTECHNIC COLLEGE</small></span></a>
     <nav class="pilot-nav" aria-label="Main navigation">
       {items.map(item => <div class="pilot-nav-item"><a href={item.href}>{item.label}</a><div class="pilot-menu-panel">{primaryNav.find(n=>n.label===item.group)?.groups?.flatMap(g=>g.links).map(l=><a href={l.href}>{l.label}</a>)}{item.group==='About' && <><a href='/mandatory-disclosure/'>Mandatory disclosure</a><a href='/aicte/'>AICTE approvals</a><a href='/committees/'>Statutory committees</a><a href='/contact/'>Contact</a></>}</div></div>)}
     </nav>
