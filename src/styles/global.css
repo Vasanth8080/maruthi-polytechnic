@@ -4,58 +4,58 @@
  * Maruthi Polytechnic College: "built here".
  * The site shows the work itself: real photos used large, one line of text each,
  * plenty of space and one clear action per screen.
- * Colour: off-white paper, near-black ink, steel grey, and Polytechnic blue as the
- * only colour (actions, links, one dark band). One family, Archivo, at two widths.
+ * Colour: the approved Blueprint system: institutional blue, golden accent,
+ * cool paper and slate with deep ink. One family, Archivo, at two widths.
  * The legacy token names (navy, marigold, lc-*) are kept so shared components
  * read the new values without being rewritten.
  */
 :root {
   /* Core palette */
   /* The accent, in two strengths: amber fills (buttons, the tape, bars) and its dark bronze for text and lines on paper. */
-  --blueprint: #9a5800;
-  --blueprint-deep: #143f73;
+  --blueprint: #875000;
+  --blueprint-deep: #123e70;
   --blueprint-line: rgb(255 255 255 / 0.13);
-  --concrete: #f5f5f2;
-  --concrete-2: #eaebe6;
-  --graphite: #16191e;
-  --steel: #5d6670; /* body-secondary on concrete: 5.4:1 */
-  --steel-2: #7e8892;
+  --concrete: #f2f5f7;
+  --concrete-2: #e4ebf1;
+  --graphite: #101b2c;
+  --steel: #52636f; /* secondary copy on cool paper: 5.7:1 */
+  --steel-2: #626f7b;
   /* The workshop floor (home page): dark field, and the amber of the walkway lines painted on Maruthi's workshop floors. */
   --shop: var(--blueprint-deep);
-  --shop-2: #132234;
+  --shop-2: #14243a;
   --shop-line: rgb(255 255 255 / 0.16);
   --shop-text: #d5dde6;
   --shop-muted: #a3b1c0;
-  --amber: #f4a51c;
-  --amber-hover: #ffbb45;
-  --hivis: #f4a51c; /* the accent on dark backgrounds: amber */
-  --hivis-hover: #ffbb45;
+  --amber: var(--gold);
+  --amber-hover: var(--gold-hover);
+  --hivis: var(--gold); /* the accent on dark backgrounds: amber */
+  --hivis-hover: var(--gold-hover);
 
   /*
    * Colour guide (docs/colour-guide.md). One flood colour, one partner, neutrals.
-   * The home page uses these now; other pages still read the older tokens above and below.
+   * All pages share these roles; legacy token names above and below remain aliases.
    */
-  --crest: #183f96; /* Crest blue: flood bands, links and buttons on light grounds. White on it 9.6:1 */
-  --crest-hover: #13347d;
-  --crest-sky: #d6e0f5; /* Crest sky: photo frames only. Crest blue on it 7.2:1 */
-  --gold: #f4a51c; /* Wheat gold: primary buttons, the AICTE card, seat badges, dots. Night on it 8.4:1 */
-  --gold-hover: #ffbb45;
-  --night: #0e1a33; /* Night: headings and text on paper, white, sky and gold. 15.8:1 on paper */
-  --slate: #39414a; /* Slate: body text on paper and white. 9.5:1 on paper */
+  --crest: var(--blueprint-deep); /* Blueprint blue: flood bands, links and buttons. White on it 10.8:1 */
+  --crest-hover: #0d3159;
+  --crest-sky: #d8e6f2; /* Cool photo frames. Blueprint blue on it 8.5:1 */
+  --gold: #f4b942; /* Golden partner: action fills, badges and decorative accents. Ink on it 9.8:1 */
+  --gold-hover: #ffd06a;
+  --night: var(--graphite); /* Blueprint ink: headings and text on light/gold grounds. 15.8:1 on paper */
+  --slate: #384650; /* Cool slate: body text on paper and white. 8.9:1 on paper */
   --on-crest: #ffffff;
-  --on-crest-2: #dbe3f4; /* Soft white: sublines on crest blue. 7.4:1 */
+  --on-crest-2: #dce9f5; /* Soft white: sublines on Blueprint blue. 8.7:1 */
 
   --ink: var(--graphite);
-  --ink-2: #39414a;
+  --ink-2: var(--slate);
   --ink-3: var(--steel);
   --paper: var(--concrete);
   --paper-2: var(--concrete-2);
   --surface: #ffffff;
-  --tint: #fbefd6; /* a warm amber wash behind one section */
-  --line: #d6d9d3;
-  --line-2: #9aa1a3;
-  --line-input: #6b747c;
-  --focus: var(--blueprint);
+  --tint: var(--concrete); /* the cool Blueprint tint */
+  --line: #d4dce3;
+  --line-2: #778591;
+  --line-input: #65737f;
+  --focus: var(--crest);
 
   --navy: var(--blueprint-deep);
   --navy-2: var(--blueprint);
@@ -72,19 +72,19 @@
 
   --lc-ink: var(--ink);
   --lc-ink-2: var(--blueprint);
-  --lc-ink-3: #0e2e55;
+  --lc-ink-3: var(--crest-hover);
   --lc-gold: var(--hivis);
-  --lc-text: #e6edf6;
-  --lc-text-2: #c9d6e8;
-  --lc-muted: #b4c6de;
-  --frame-rgb: 20 63 115;
-  --shade-rgb: 14 46 85;
-  --gold-rgb: 242 197 0;
+  --lc-text: #e6eef5;
+  --lc-text-2: #cbdce9;
+  --lc-muted: #bacddd;
+  --frame-rgb: 18 62 112;
+  --shade-rgb: 13 49 89;
+  --gold-rgb: 244 185 66;
   --brand-green: #2fa866;
   --brand-green-ink: var(--blueprint);
   --brand-green-on-dark: var(--hivis);
-  --brand-green-tint: #dbe6f3;
-  --c-poly-on-dark: #a9c8ee;
+  --brand-green-tint: var(--crest-sky);
+  --c-poly-on-dark: #b9d4ee;
 
   --pending-bg: #fff4c2;
   --pending-ink: #6b4f00;
@@ -133,7 +133,7 @@ select,
 input,
 textarea {
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgb(31 94 168 / 0.15);
+  -webkit-tap-highlight-color: rgb(var(--frame-rgb) / 0.15);
 }
 select {
   background-color: var(--surface);
@@ -370,6 +370,10 @@ p {
 .btn:active {
   transform: scale(0.97);
 }
+/* The unclipped focus ring follows the current surface, including gold actions. */
+.btn:focus-visible {
+  clip-path: none;
+}
 .btn--primary {
   --_bg: var(--amber);
   --_bd: var(--amber);
@@ -544,7 +548,7 @@ p {
   width: 0.95rem;
   height: 0.95rem;
   border: 2px solid var(--blueprint);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.4' fill='none' stroke='%231f5ea8' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center/90% no-repeat;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.4' fill='none' stroke='%23123e70' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E") center/90% no-repeat;
 }
 
 /* Tables: one ink rule on top, hairlines between rows. */
