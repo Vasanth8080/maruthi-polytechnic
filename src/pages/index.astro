@@ -235,17 +235,29 @@ const cutout = {
         <p>These are recorded student outcomes, not guaranteed jobs or degree seats.</p>
       </div>
       <div class="outcomes-grid">
-        <article class="outcome">
+        <article class="outcome outcome--jobs">
           <h3>Build an industry career</h3>
-          {latestPlacement && <p>{placed} students placed in {latestPlacement.academicYear}:</p>}
+          {latestPlacement && (
+            <p class="outcome-stat"><strong>{placed}</strong><span>students placed in {latestPlacement.academicYear}</span></p>
+          )}
+        </article>
+        <figure class="outcome outcome--photo">
+          <img src={photos.polyPlacementOffers.src} alt={photos.polyPlacementOffers.alt} width="590" height="393" loading="lazy" decoding="async" />
+          <figcaption>Maruthi Polytechnic students with their placement offer letters.</figcaption>
+        </figure>
+        <article class="outcome outcome--recruiters">
+          <h3>Recruiting companies {latestPlacement && <span>({latestPlacement.academicYear})</span>}</h3>
           <ul class="firms">
             {hiredBy.map((h) => <li class="firm"><span>{h.name}</span><strong>{h.placed}</strong></li>)}
           </ul>
           <p class="links"><a href="/placements/">Explore placement records</a>{report && <a href={report.href}>{report.year} report (PDF)</a>}</p>
         </article>
-        <article class="outcome">
+        <article class="outcome outcome--degree">
           <h3>Continue to B.E./B.Tech</h3>
-          <p>{degreeEntries} recorded admissions at these five institutions across the {degreePeriod}:</p>
+          <p class="outcome-stat"><strong>{degreeEntries}</strong><span>recorded admissions at five institutions across the {degreePeriod}</span></p>
+        </article>
+        <article class="outcome outcome--colleges">
+          <h3>Where diploma holders went</h3>
           <ul class="degree-colleges">
             {beProgression.colleges.map((c) => <li>{c.name}</li>)}
           </ul>
@@ -888,48 +900,168 @@ const cutout = {
     margin-bottom: 1.75rem;
     align-items: end;
   }
-  .hired-head p, .outcome p:not(.links) {
+  .hired-head p {
     margin: 0;
     color: var(--on-crest-2);
   }
+
+  /* A deliberate evidence bento: the job figure and a documentary photograph
+     lead, then the recruiting companies and the separate degree outcomes.
+     Cards use the existing crest palette, radii and actual source records. */
   .outcomes-grid {
     display: grid;
-    gap: 1.75rem;
+    gap: clamp(0.65rem, 1.2vw, 1rem);
   }
   .outcome {
-    display: grid;
-    align-content: start;
-    gap: 0.8rem;
-    border-top: 1px solid rgb(255 255 255 / 0.25);
-    padding-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(1.1rem, 1.4vw, 1.5rem);
+    border-radius: 1.5rem;
+    color: var(--night);
+    background: var(--surface);
+    --focus: var(--crest);
   }
   .outcome h3 {
-    color: var(--on-crest);
-    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+    color: inherit;
+    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+    font-weight: 750;
     margin: 0;
     line-height: 1.15;
   }
+  .outcome h3 span {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: var(--fs-sm);
+    font-weight: 650;
+    color: var(--slate);
+  }
+  .outcome .links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+    margin: auto 0 0;
+  }
+  .outcome .links a {
+    color: var(--crest);
+    font-size: var(--fs-sm);
+  }
+  .outcome--jobs {
+    background: var(--gold);
+    justify-content: space-between;
+  }
+  .outcome-stat {
+    display: grid;
+    gap: 0.35rem;
+    margin: 1.4rem 0 0;
+  }
+  .outcome-stat strong {
+    display: block;
+    font-size: clamp(4.5rem, 6vw, 6.5rem);
+    font-weight: 850;
+    font-variation-settings: 'wdth' 100;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+  }
+  .outcome-stat span {
+    max-width: 28ch;
+    font-size: clamp(0.97rem, 1.15vw, 1.15rem);
+    font-weight: 650;
+    line-height: 1.4;
+  }
+  .outcome--photo {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 0;
+    overflow: hidden;
+    min-height: 0;
+    background: var(--paper);
+    color: var(--slate);
+  }
+  .outcome--photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: 50% 57%;
+  }
+  .outcome--photo figcaption {
+    padding: 0.65rem 1rem 0.8rem;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+  }
+  .outcome--degree {
+    justify-content: space-between;
+    color: var(--on-crest);
+    background: var(--crest-hover);
+    border: 1px solid rgb(255 255 255 / 0.25);
+    --focus: var(--gold);
+  }
+  .outcome--degree .outcome-stat strong { color: var(--gold); }
+  .outcome--degree .outcome-stat span { color: var(--on-crest-2); }
   .firms, .degree-colleges {
-    margin: 0 0 0.3rem;
+    width: 100%;
+    margin: 0;
     padding: 0;
     list-style: none;
+    color: var(--slate);
+    font-size: var(--fs-sm);
   }
   .firm {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.28rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.15);
+    gap: 0.75rem;
+    padding-block: 0.36rem;
+    border-bottom: 1px solid var(--line);
   }
-  .firm strong { color: var(--gold); }
+  .firm:last-child { border-bottom: 0; }
+  .firm strong { color: var(--night); }
   .degree-colleges li {
-    padding: 0.21rem 0;
+    padding-block: 0.27rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .degree-colleges li:last-child { border-bottom: 0; }
+  @media (min-width: 600px) and (max-width: 899px) {
+    .outcomes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .outcome--recruiters {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      column-gap: clamp(1rem, 3vw, 2rem);
+      align-content: start;
+    }
+    .outcome--recruiters .firms {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+    .outcome--recruiters .links {
+      grid-column: 1;
+    }
+    .outcome--photo img { aspect-ratio: auto; }
   }
   @media (min-width: 900px) {
-    .decision-grid, .practice-grid, .hired-head, .outcomes-grid {
+    .decision-grid, .practice-grid, .hired-head {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: clamp(2rem, 1rem + 3vw, 4rem);
+    }
+    .outcomes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .outcome--jobs, .outcome--photo {
+      min-height: clamp(15rem, 26vw, 21rem);
+    }
+    .outcome--photo {
+      grid-column: span 2;
+    }
+    .outcome--photo img {
+      aspect-ratio: auto;
     }
   }
 
