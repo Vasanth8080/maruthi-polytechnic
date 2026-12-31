@@ -16,7 +16,7 @@ export const polytechnicFaqs: Faq[] = [
   {
     q: 'I passed Class 12 without science. Can I still join?',
     a: ok(
-      'Often, yes. You need a pass with any three subjects from the State’s list. For 2026–27 it includes Computer Science, Biology, Business Studies, Agriculture and vocational subjects, along with Physics, Maths and Chemistry. Send the names of the subjects you passed as text; the office will check eligibility.',
+      'Often, yes. Eligible Class 12 students who passed at least three subjects from the prescribed DoTE list can apply for direct second-year admission. For 2026–27 the list includes Computer Science, Biology, Business Studies, Agriculture and vocational subjects, along with Physics, Maths and Chemistry. Send the names of the subjects you passed as text; the office will check eligibility.',
       'src/data/secondYearEntry.ts (DoTE instructions for 2026–27)',
     ),
   },
