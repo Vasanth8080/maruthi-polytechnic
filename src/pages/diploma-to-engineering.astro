@@ -67,7 +67,7 @@ const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q
         <tfoot><tr><th scope="row">Total</th>{beTotals.map((n) => <td><strong>{n}</strong></td>)}</tr></tfoot>
       </table>
     </div>
-    <p class="note">Figures from the polytechnic office; they cover these five institutions only. The college helps students with the application, choosing a branch and college, counselling and certificates.</p>
+    <p class="note">These college records cover the five institutions listed above. The college helps students with the application, choosing a branch and college, counselling and certificates.</p>
   </Section>
 
   <Section variant="alt">
@@ -103,7 +103,7 @@ const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q
     <Faq items={faqs} name="lateral-faq" openFirst />
   </Section>
 
-  <Section variant="alt" title="Where this comes from" intro={`Rules for ${le.year}. Always check the notice for the year you apply, at tnlea.com.`}>
+  <Section variant="alt" title="Official rules and references" intro={`Rules for ${le.year}. Always check the notice for the year you apply, at tnlea.com.`}>
     <ul>
       {[le.sources.rules, le.sources.cutoffs, le.sources.aicte, le.sources.study].map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
     </ul>

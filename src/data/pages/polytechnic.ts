@@ -245,10 +245,10 @@ export const polytechnicPages: PageContent[] = [
         variant: 'alt',
         head: ['Branch', 'Second year: industrial visit', 'Third year: internship or training'],
         rows: office.map(([slug, o]) => {
-          const cell = (y: 'Second year' | 'Third year') => o.visits.filter((x) => x.year === y).map((x) => `${x.where}<br><small>${x.when}, ${x.duration.toLowerCase()}</small>`).join('<br>') || 'Record not supplied';
+          const cell = (y: 'Second year' | 'Third year') => o.visits.filter((x) => x.year === y).map((x) => `${x.where}<br><small>${x.when}, ${x.duration.toLowerCase()}</small>`).join('<br>') || 'Not listed';
           return [branchName(slug), cell('Second year'), cell('Third year')];
         }),
-        note: 'Mechanical and Automobile students trained at vehicle dealerships and workshops. Computer students took a 15-day AI tools and prompt engineering course. Civil third-year training details were not supplied.',
+        note: 'Mechanical and Automobile students trained at vehicle dealerships and workshops. Computer students took a 15-day AI tools and prompt engineering course. Third-year Civil training is not listed in these records.',
       },
       {
         kind: 'cards',
