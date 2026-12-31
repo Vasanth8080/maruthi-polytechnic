@@ -8,15 +8,15 @@ export interface PhoneContact {
 }
 
 /**
- * The group's common admissions line, the same one maruthiinstitutions.org
- * uses for the polytechnic. The old site's mobile (+91 98438 08105), its
- * emails and the 04282 landlines are not shown until the office confirms
- * them (needs 'poly-contacts' and 'contact-phones'; mobile numbers only).
+ * Trust office website data sheet (30 Dec 2026): admissions calls use
+ * 97511 33133 across the four institutions. Shared enquiries and WhatsApp
+ * use 98438 08104. Retain admissions calls, route messages to the named
+ * shared WhatsApp; do not imply the admissions call number is WhatsApp-enabled.
  */
 const admissionsPhone: PhoneContact = {
   display: '+91 97511 33133',
   tel: '+919751133133',
-  whatsapp: '919751133133',
+  whatsapp: '919843808104',
 };
 
 export const contacts = {
@@ -53,8 +53,9 @@ export const site = {
   phones: [{ label: 'Admissions', display: admissionsPhone.display, tel: admissionsPhone.tel }],
   primaryPhone: admissionsPhone,
   whatsapp: admissionsPhone.whatsapp,
-  // The group email until the office confirms the college's own address (need 'poly-contacts').
-  email: 'maruthigroupofinstitution@gmail.com',
+  whatsappDisplay: '+91 98438 08104',
+  // Current Trust office email until the college's own address is confirmed.
+  email: 'maruthiedutrust1995@gmail.com',
   // Office opening hours are awaiting confirmation. Never display an assumed schedule.
   officeHours: 'Please contact the office to confirm opening hours and arrange a visit.',
   social: [

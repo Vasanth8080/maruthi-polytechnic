@@ -48,7 +48,7 @@ const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
 
   <div class="actions">
     <button type="submit" class="btn btn--primary">Send enquiry on WhatsApp</button>
-    <p class="fine">Opens WhatsApp with your details pre-filled for {phone.display}, or call <a href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
+    <p class="fine">Opens WhatsApp with your details pre-filled for {site.whatsappDisplay}, or call <a href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
   </div>
 </form>
 
@@ -179,7 +179,7 @@ const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
         data.get('message') ? `Question: ${data.get('message')}` : '',
       ].filter(Boolean);
 
-      const wa = form.dataset.whatsapp ?? '919751133133';
+      const wa = form.dataset.whatsapp ?? '919843808104';
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
   }

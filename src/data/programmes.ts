@@ -35,7 +35,7 @@ const diploma = (
   shortName,
   descriptor,
   duration: threeYearDiploma,
-  entryLevel: 'After Class 10 (first year), or after Class 12 or ITI (direct second year)',
+  entryLevel: 'After Class 10 (first year), or eligible Class 12 or two-year ITI candidates (direct second year)',
   intake: { value: branchOffice[slug].intake, status: 'VERIFIED', source: aicteSource },
   approvalStatus: {
     value: `AICTE Extension of Approval ${aicteApproval.academicYear} (${aicteApproval.date})`,

@@ -37,8 +37,8 @@ const stops = [
   },
   {
     n: '02',
-    title: 'After Class 12 or ITI, start in Year 2',
-    text: `This is lateral entry: you skip the first year and go straight into the subjects and labs of your branch. There are ${totalLateral} second-year seats across the six branches.`,
+    title: 'Eligible Class 12 or ITI: start in Year 2',
+    text: `This is lateral entry: eligible candidates start directly in their branch’s second year under the DoTE rules. The ${aicteApproval.academicYear} approval records ${totalLateral} second-year seats across six branches.`,
     links: [
       { label: 'Joining after Class 12', href: '/after-12th/' },
       { label: 'Joining after ITI', href: '/after-iti/' },
@@ -100,7 +100,7 @@ const cutout = {
 <BaseLayout
   title={site.name}
   seoTitle="Diploma after Class 10 | Maruthi Polytechnic College, Attur"
-  description="Maruthi Polytechnic College near Attur: AICTE-approved diplomas in Mechanical, EEE, ECE, Automobile, Computer and Civil Engineering. Join after Class 10, or the second year after Class 12 or ITI."
+  description="Maruthi Polytechnic College near Attur: AICTE-approved diplomas in Mechanical, EEE, ECE, Automobile, Computer and Civil Engineering. Join after Class 10, or apply for eligible direct second-year entry after Class 12 or ITI."
   jsonLd={faqJsonLd(marketingPolytechnicFaqs)}
 >
   <section class="hero flood" aria-labelledby="hero-h">
@@ -108,7 +108,7 @@ const cutout = {
       <div class="hero-copy">
         <h1 id="hero-h">A diploma near Attur, then a job or B.E.</h1>
         <p class="hero-line">
-          Three years of engineering. Start after Class 10, or join the second year straight after Class 12 or ITI. Hostel on campus, and college buses from the towns around.
+          Three years of engineering. Start after Class 10, or apply for second-year entry if eligible after Class 12 or ITI. Hostel on campus, and college buses from nearby towns.
         </p>
         <p class="hero-act">
           <a class="btn-main" href="#ask">Ask about a seat</a>
@@ -137,7 +137,7 @@ const cutout = {
         <div class="notch notch-end">
           <p class="fact fact-seats">
             <b>{totalIntake}</b>
-            <span>first-year seats</span>
+            <span>first-year seats, <span class="nowrap">{aicteApproval.academicYear}</span></span>
           </p>
         </div>
       </div>
@@ -310,7 +310,7 @@ const cutout = {
   <section class="ask flood" id="ask" aria-labelledby="ask-h">
     <div class="wrap ask-grid">
       <div>
-        <h2 id="ask-h">Ask us about a seat for {aicteApproval.academicYear}</h2>
+        <h2 id="ask-h">Ask us about your admission</h2>
         <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens with your question already written, so you only press send.</p>
         <p class="ask-call">
           Or call <a href={`tel:${phone.tel}`}>{phone.display}</a>
