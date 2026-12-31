@@ -138,7 +138,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'facts': {
           const rows = b.rows.filter((r) => isPublishable(r.value.status) && r.value.value);
           const pendingRows = showPending ? b.rows.filter((r) => r.value.status === 'PENDING' || !r.value.value) : [];
-          return rows.length || pendingRows.length || b.needs?.length ? (
+          return rows.length || pendingRows.length || (showPending && b.needs?.length) ? (
             <Section {...head}>
               {rows.length > 0 && (
                 <div class="table-wrap">

@@ -58,7 +58,7 @@ const facultyTable = (id: string, variant?: 'alt'): Block => ({
   kind: 'table',
   id,
   title: `Faculty, ${aicteApproval.academicYear}`,
-  intro: `${teachingStaff.length} teaching staff across the six branches and General Engineering, which teaches the first-year subjects. Experience is in years and months, as given by the college office.`,
+  intro: `${teachingStaff.length} teaching staff across the six branches and General Engineering, which teaches the first-year subjects. Experience is shown in years and months.`,
   variant,
   head: staffHead,
   groups: facultyGroups,
@@ -152,7 +152,7 @@ export const collegePages: PageContent[] = [
         items: [
           { label: 'Vision & Mission', href: '/about/vision-mission/', text: 'What the college sets out to do for its students.' },
           { label: 'Leadership', href: '/about/leadership/', text: 'The Principal and the Trust that runs the college.' },
-          { label: 'Faculty', href: '/faculty/', text: 'Staff details provided by the college office, by branch.' },
+          { label: 'Faculty', href: '/faculty/', text: 'Teaching staff, qualifications and experience by branch.' },
           { label: 'Campus Life', href: '/campus-life/', text: 'Campus activities, sports and hostel arrangements.' },
           { label: 'AICTE Approvals', href: '/aicte/', text: `The ${aicteApproval.academicYear} approval and earlier approval orders.` },
           { label: 'Maruthi Institutions', href: 'https://maruthiinstitutions.org/', text: 'The group of institutions on the Maruthi campus.' },
@@ -231,7 +231,7 @@ export const collegePages: PageContent[] = [
       {
         kind: 'links',
         items: [
-          { label: 'Faculty', href: '/faculty/', text: 'College office staff records, by branch.' },
+          { label: 'Faculty', href: '/faculty/', text: 'Teaching staff, qualifications and experience by branch.' },
           { label: 'Statutory Committees', href: '/committees/', text: 'Anti-ragging, grievance, ICC and SC/ST committees.' },
           { label: 'Maruthi Institutions', href: 'https://maruthiinstitutions.org/', text: 'The group of institutions on the Maruthi campus.' },
         ],
@@ -245,7 +245,7 @@ export const collegePages: PageContent[] = [
     parent: about,
     description: `Faculty of Maruthi Polytechnic College for ${aicteApproval.academicYear}: name, qualification, designation and experience as reported by the college, by branch.`,
     heading: 'Meet the people who teach',
-    lede: `The college office supplied the following staff details for 2026–27. First-year subjects (English, Tamil, physics, chemistry and mathematics) are taught by the General Engineering department.`,
+    lede: `Meet the teaching staff for 2026–27. First-year subjects (English, Tamil, physics, chemistry and mathematics) are taught by the General Engineering department.`,
     photo: photos.polyComputerProgramming,
     primary: visit,
     secondary: enquiry,
@@ -422,7 +422,7 @@ export const collegePages: PageContent[] = [
     title: 'Mandatory Disclosure',
     description: `AICTE mandatory disclosure for Maruthi Polytechnic College, ${aicteApproval.academicYear}: institution details, approval, courses and intake, labs, faculty and committees.`,
     heading: 'Mandatory disclosure',
-    lede: `Available institutional information for ${aicteApproval.academicYear}. The college office can help you request documents not yet listed here.`,
+    lede: `Institutional information for ${aicteApproval.academicYear}, including approved intake, faculty and facilities.`,
     primary: { label: 'AICTE Approvals', href: '/aicte/' },
     secondary: { label: 'Statutory Committees', href: '/committees/' },
     blocks: [
@@ -439,9 +439,9 @@ export const collegePages: PageContent[] = [
           { label: 'Admissions', href: '/admissions/', text: 'Eligibility, documents and the admission steps.' },
         ],
       },
-      { kind: 'prose', title: 'Documents still to be supplied', paras: ['The current approval and affiliation documents, student–faculty and cadre ratios, audited financial statements for the last three financial years, faculty service details, fees and refund policy, and committee rosters are awaiting publication. Contact the office to request the available records.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
+      { kind: 'prose', title: 'Request additional institutional documents', paras: ['The following documents are not currently available on this page: approval and affiliation documents, student–faculty and cadre ratios, audited financial statements for the last three financial years, faculty service details, fees and refund policy, and committee rosters. Contact the college office to ask about access to these records.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
       officialSources,
     ],
-    cta: { headline: 'Need an official document?', text: 'Tell us the document and academic year, and the office will share the current copy.', primary: { label: 'Contact the office', href: '/contact/' } },
+    cta: { headline: 'Need an official document?', text: 'Tell us which document and academic year you need. The office can advise on availability.', primary: { label: 'Contact the office', href: '/contact/' } },
   },
 ];
