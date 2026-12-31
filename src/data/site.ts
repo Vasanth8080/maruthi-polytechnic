@@ -202,7 +202,7 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
   {
     heading: 'Admissions & Pathways',
     links: [
-      { label: 'Admissions & Enquiry', href: '/admissions/' },
+      { label: 'How to apply', href: '/admissions/' },
       { label: 'After Class 10', href: '/after-10th/' },
       { label: 'After Class 12', href: '/after-12th/' },
       { label: 'After ITI', href: '/after-iti/' },
@@ -213,7 +213,7 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
   {
     heading: 'Campus & Careers',
     links: [
-      { label: 'Placement Reports', href: '/placements/' },
+      { label: 'Placements 2025–26', href: '/placements/' },
       { label: 'Projects & Industry', href: '/projects-industry/' },
       { label: 'Labs & Workshops', href: '/facilities/' },
       { label: 'Hostel & Buses', href: hostel.href },
