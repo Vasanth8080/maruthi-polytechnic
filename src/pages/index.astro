@@ -10,13 +10,7 @@ import { site } from '../data/site';
 import { hostel } from '../data/hostel';
 import { aicteApproval, branchOffice, firstYearLabs, totalIntake, totalLateral, beProgression, beTotals, type BranchSlug } from '../data/polytechnicOffice';
 
-/*
- * Home page. Colour follows docs/colour-guide.md: crest blue floods the opening, the outcomes, the campus and the
- * WhatsApp question, edge to edge; the other sections sit on paper or white with crest blue and night as ink.
- * The opening: a big white headline on crest blue, and two of our Civil students cut out and standing in a pale sky
- * frame, their heads rising out of its top. Two notches are cut from the frame's bottom corners, and the fact cards sit
- * in them, so the frame and the cards read as one built piece.
- */
+/* Art direction: workshop journal. Real students at work, ruled evidence, course index and clear admissions. */
 
 /** Two documented outcomes, with their own reporting periods and source links. */
 const placed = latestPlacement?.placedStudents ?? 0;
@@ -34,24 +28,18 @@ const stops = [
     title: 'After Class 10',
     text: `Start a three-year diploma. Build your foundation in ${firstYearLabs.length} first-year labs, then study your chosen engineering branch.`,
     links: [{ label: 'Joining after Class 10', href: '/after-10th/' }],
-    photo: photos.polyChemistryLab,
-    pos: '50% 45%',
   },
   {
     n: 'Year 2',
     title: 'After Class 12',
     text: 'Eligible students who passed any three subjects on the DoTE list can apply for direct second-year entry and complete the diploma in two years.',
     links: [{ label: 'Joining after Class 12', href: '/after-12th/' }],
-    photo: photos.polyComputerRows,
-    pos: '50% 40%',
   },
   {
     n: 'Year 2',
     title: 'After ITI',
     text: 'Passed Class 10 and an eligible two-year ITI course? Apply for direct second-year entry in a suitable branch under DoTE rules.',
     links: [{ label: 'Joining after ITI', href: '/after-iti/' }],
-    photo: photos.polyMilling,
-    pos: '50% 35%',
   },
 ];
 
@@ -90,10 +78,6 @@ const moreFaqs = faqs.filter((f) => !firstQs.includes(f.q));
 
 const routes = ['Class 10', 'Class 12', 'ITI'];
 const phone = site.primaryPhone;
-const cutout = {
-  src: '/images/polytechnic/surveying-cutout.webp',
-  alt: 'Two Maruthi Polytechnic Civil Engineering students with a surveying instrument on campus',
-};
 ---
 
 <BaseLayout
@@ -102,153 +86,139 @@ const cutout = {
   description="Maruthi Polytechnic College near Attur: AICTE-approved diplomas in Mechanical, EEE, ECE, Automobile, Computer and Civil Engineering. Join after Class 10, or apply for eligible direct second-year entry after Class 12 or ITI."
   jsonLd={faqJsonLd(marketingPolytechnicFaqs)}
 >
-  <section class="hero flood" aria-labelledby="hero-h">
-    <div class="hero-in">
-      <div class="hero-copy">
-        <h1 id="hero-h">Start engineering after Class 10.</h1>
-        <p class="hero-line">
-          Six engineering diplomas near Attur. Learn in labs and workshops, prepare for an industry career, or apply for B.E./B.Tech lateral entry.
-        </p>
-        <p class="hero-act">
-          <a class="btn-main" href="/programmes/">Explore six diplomas</a>
-          <a class="btn-quiet" href="#ask">Admission enquiry</a>
-        </p>
-      </div>
-
-      <div class="hero-art">
-        <div class="frame">
-          <img class="cut" src={cutout.src} alt={cutout.alt} width="1340" height="993" fetchpriority="high" decoding="async" />
-        </div>
-        <div class="notch notch-start">
-          {
-            latestPlacement && (
-              <p class="fact fact-jobs">
-                <b>{placed}</b>
-                <span>placed in jobs in <span class="nowrap">{latestPlacement.academicYear}</span></span>
-              </p>
-            )
-          }
-          <p class="fact fact-degree">
-            <b>{degreeEntries}</b>
-            <span>B.E./B.Tech admissions, 5 colleges (2023–26)</span>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <p class="hero-kicker">Engineering diploma college <span aria-hidden="true"></span> Attur, Salem</p>
+          <h1 id="hero-h">Start engineering after Class 10.</h1>
+          <p class="hero-line">Six engineering diplomas near Attur. Learn in labs and workshops, prepare for an industry career, or apply for B.E./B.Tech lateral entry.</p>
+          <p class="hero-act">
+            <a class="btn-main" href="/programmes/">Explore six diplomas</a>
+            <a class="btn-quiet" href="#ask">Admission enquiry</a>
           </p>
         </div>
-        <div class="notch notch-end">
-          <p class="fact fact-aicte">
-            <b>AICTE</b>
-            <span>approved for <span class="nowrap">{aicteApproval.academicYear}</span></span>
-          </p>
-        </div>
+        <figure class="hero-photo">
+          <img src={photos.polySurveying.src} alt={photos.polySurveying.alt} width="1600" height="1068" fetchpriority="high" decoding="async" />
+          <figcaption><span class="photo-index">FIELD PRACTICE</span><span>Civil Engineering students using a surveying instrument.</span></figcaption>
+        </figure>
       </div>
-    </div>
-  </section>
-
-  <section class="decision" aria-labelledby="decision-h">
-    <div class="wrap decision-grid">
-      <h2 id="decision-h">Why choose a diploma after Class 10?</h2>
-      <div>
-        <p>Start studying engineering straight after SSLC. After a three-year diploma, you have a technical qualification and can choose to apply for jobs or direct second-year B.E./B.Tech admission, subject to eligibility and available seats.</p>
-        <p class="links"><a href="/why-diploma/">Compare a diploma with Class 11 and 12</a></p>
+      <div class="hero-proof" aria-label="College facts">
+        <div><strong>AICTE</strong><span>Approved for {aicteApproval.academicYear}</span></div>
+        {latestPlacement && <div><strong>{placed}</strong><span>placed in jobs in {latestPlacement.academicYear}</span></div>}
+        <div><strong>{degreeEntries}</strong><span>B.E./B.Tech admissions, 5 colleges (2023–26)</span></div>
       </div>
     </div>
   </section>
 
   <section class="path" aria-labelledby="path-h">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 id="path-h">Find your starting point</h2>
+      <div class="section-head">
+        <div>
+          <p class="section-index"><span>01</span> / Entry routes</p>
+          <h2 id="path-h">Find your starting point.</h2>
+        </div>
         <p>Choose the route that matches your qualifications. Up to {totalLateral} direct second-year places are based on the {aicteApproval.academicYear} approved intake, subject to eligibility and availability.</p>
       </div>
       <ol class="route">
-        {
-          stops.map((s) => (
-            <li class="stop">
-              <span class="route-n">
-                {s.n}
-              </span>
-              <img src={s.photo.src} alt={s.photo.alt} width="640" height="480" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
-              <h3>{s.title}</h3>
-              <p class="route-text">{s.text}</p>
-              <p class="links">
-                {s.links.map((l) => (
-                  <a href={l.href}>{l.label}</a>
-                ))}
-              </p>
-            </li>
-          ))
-        }
+        {stops.map((s, i) => (
+          <li class="stop">
+            <div class="route-year"><span>{s.n}</span>{i === 0 ? '3-year diploma' : 'Direct second year'}</div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <p class="links">{s.links.map((l) => <a href={l.href}>{l.label}</a>)}</p>
+          </li>
+        ))}
       </ol>
+      <aside class="decision">
+        <h3>Why choose a diploma after Class 10?</h3>
+        <div><p>Start studying engineering straight after SSLC. After a three-year diploma, you have a technical qualification and can choose to apply for jobs or direct second-year B.E./B.Tech admission, subject to eligibility and available seats.</p><p class="links"><a href="/why-diploma/">Compare a diploma with Class 11 and 12</a></p></div>
+      </aside>
     </div>
   </section>
 
   <section class="courses" aria-labelledby="courses-h">
     <div class="wrap">
-      <div class="sec-head sec-head-row">
-        <div class="sec-text">
-          <h2 id="courses-h">Six diplomas to choose from</h2>
-          <p>All six are approved by AICTE for {aicteApproval.academicYear}, with {totalIntake} first-year seats in all. Each branch has its own labs.</p>
+      <div class="section-head">
+        <div>
+          <p class="section-index"><span>02</span> / Programme index</p>
+          <h2 id="courses-h">Six engineering diplomas.</h2>
         </div>
-        <p class="links"><a href="/programmes/">Compare the six diplomas</a></p>
+        <div><p>All six are approved by AICTE for {aicteApproval.academicYear}, with {totalIntake} first-year seats in all. Each branch has its own labs.</p><p class="links"><a href="/programmes/">Compare the six diplomas</a></p></div>
       </div>
-      <ul class="course-grid">
-        {
-          branches.map((b) => (
-            <li class="course">
-              <div class="course-ph">
-                <img src={b.photo.src} alt="" width="640" height="480" loading="lazy" decoding="async" style={`object-position:${b.pos}`} />
-                <p class="badges">
-                  <span class="badge badge-seats">{b.seats} seats</span>
-                  <span class="badge badge-labs">{b.labs} labs</span>
-                </p>
-              </div>
-              <h3>
-                <a href={b.url}>{b.name}</a>
-              </h3>
-              <p class="course-labs">
-                Labs include the {b.labNames[0]} and the {b.labNames[1]}.
-              </p>
-            </li>
-          ))
-        }
-      </ul>
+      <ol class="course-grid">
+        {branches.map((b, i) => (
+          <li class="course">
+            <div class="course-thumb">
+              <img src={b.photo.src} alt="" width="640" height="480" loading="lazy" decoding="async" style={`object-position:${b.pos}`} />
+            </div>
+            <div class="course-text">
+              <p class="course-meta"><span class="course-number">{String(i + 1).padStart(2, '0')}</span><span>{b.seats} seats</span><span>{b.labs} labs</span></p>
+              <h3><a href={b.url}>{b.name}</a></h3>
+              <p class="course-labs">Labs include {b.labNames[0]} and {b.labNames[1]}.</p>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="practice" aria-labelledby="practice-h">
-    <div class="wrap practice-grid">
-      <figure class="practice-photo">
-        <img src={polyWork.internMech2.src} alt={polyWork.internMech2.alt} width="640" height="480" loading="lazy" decoding="async" />
-        <figcaption>Mechanical student during the May 2026 internship</figcaption>
-      </figure>
-      <div>
-        <h2 id="practice-h">Learn by doing</h2>
-        <p>Laboratories, workshops and technical projects are part of the diploma curriculum. The final semester includes <strong>540 hours</strong> of internship, industrial training or project work.</p>
-        <p class="links"><a href="/learn-by-doing/">See how you will learn</a><a href="/projects-industry/">Explore projects and industry visits</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="hired flood" aria-labelledby="hired-h">
+  <section class="practice flood" aria-labelledby="practice-h">
     <div class="wrap">
-      <div class="hired-head">
-        <h2 id="hired-h">Two routes after your diploma</h2>
+      <div class="section-head">
+        <div>
+          <p class="section-index"><span>03</span> / Workshops &amp; projects</p>
+          <h2 id="practice-h">Learn by doing.</h2>
+        </div>
+        <p>Laboratories, workshops and technical projects are part of the diploma curriculum.</p>
+      </div>
+      <div class="practice-grid">
+        <figure class="practice-photo">
+          <img src={polyWork.internAuto2.src} alt={polyWork.internAuto2.alt} width="1153" height="843" loading="lazy" decoding="async" />
+          <figcaption><span class="photo-index">INDUSTRY EXPERIENCE</span><span>Automobile student during the May 2026 internship.</span></figcaption>
+        </figure>
+        <div class="practice-details">
+          <div class="practice-fact">
+            <strong>540<span> hours</span></strong>
+            <p>of internship, industrial training or project work in the final semester.</p>
+            <p class="links"><a href="/learn-by-doing/">See how you will learn</a></p>
+          </div>
+          <div class="projects">
+            <h3>Student project examples</h3>
+            <figure><img src={polyWork.projectMech.src} alt={polyWork.projectMech.alt} width="960" height="1280" loading="lazy" decoding="async" /><figcaption><b>Mechanical Engineering</b><span>Pneumatic coconut de-husking machine prototype</span></figcaption></figure>
+            <figure><img src={polyWork.projectAuto.src} alt={polyWork.projectAuto.alt} width="999" height="900" loading="lazy" decoding="async" /><figcaption><b>Automobile Engineering</b><span>Solar-powered EV charging station prototype</span></figcaption></figure>
+            <p class="links"><a href="/projects-industry/">Explore projects and industry visits</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hired" aria-labelledby="hired-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="section-index"><span>04</span> / Recorded outcomes</p>
+          <h2 id="hired-h">Two routes after your diploma.</h2>
+        </div>
         <p>These are recorded student outcomes, not guaranteed jobs or degree seats.</p>
       </div>
       <div class="outcomes-grid">
         <article class="outcome">
           <h3>Build an industry career</h3>
-          {latestPlacement && <p>{placed} students placed in {latestPlacement.academicYear}:</p>}
-          <ul class="firms">
-            {hiredBy.map((h) => <li class="firm"><span>{h.name}</span><strong>{h.placed}</strong></li>)}
-          </ul>
-          <p class="links"><a href="/placements/">Explore placement records</a>{report && <a href={report.href}>{report.year} report (PDF)</a>}</p>
+          {latestPlacement && <p class="outcome-stat"><strong>{placed}</strong><span>students placed in {latestPlacement.academicYear}</span></p>}
+          <h4>Recruiting companies {latestPlacement && <span>({latestPlacement.academicYear})</span>}</h4>
+          <ul class="firms">{hiredBy.map((h) => <li class="firm"><span>{h.name}</span><strong>{h.placed}</strong></li>)}</ul>
+          <div class="placement-evidence">
+            <figure><img src={photos.polyPlacementOffers.src} alt={photos.polyPlacementOffers.alt} width="590" height="393" loading="lazy" decoding="async" /><figcaption>Maruthi students with their offer letters.</figcaption></figure>
+            <p class="links"><a href="/placements/">Explore placement records</a>{report && <a href={report.href}>{report.year} report (PDF)</a>}</p>
+          </div>
         </article>
         <article class="outcome">
           <h3>Continue to B.E./B.Tech</h3>
-          <p>{degreeEntries} recorded admissions at these five institutions across the {degreePeriod}:</p>
-          <ul class="degree-colleges">
-            {beProgression.colleges.map((c) => <li>{c.name}</li>)}
-          </ul>
+          <p class="outcome-stat"><strong>{degreeEntries}</strong><span>recorded admissions at five institutions across the {degreePeriod}</span></p>
+          <h4>Where diploma holders went</h4>
+          <ul class="degree-colleges">{beProgression.colleges.map((c) => <li>{c.name}</li>)}</ul>
           <p class="links"><a href="/diploma-to-engineering/">Explore lateral entry and degree admissions</a></p>
         </article>
       </div>
@@ -257,50 +227,31 @@ const cutout = {
 
   <section class="proof" aria-label="Approval and affiliation">
     <ul class="wrap">
-      <li><b><a href="/aicte/">AICTE approval</a></b> dated {aicteApproval.date}</li>
-      <li><b>DoTE college code</b> {aicteApproval.doteCode}</li>
-      <li><b>DoTE listing</b> Tamil Nadu Directorate of Technical Education</li>
-      <li><b>Since {site.established}</b> on NH 79, near Attur</li>
+      <li><b><a href="/aicte/">AICTE approval</a></b><span>Dated {aicteApproval.date}</span></li>
+      <li><b>DoTE college code {aicteApproval.doteCode}</b><span>Tamil Nadu Directorate of Technical Education listing</span></li>
+      <li><b>Since {site.established}</b><span>On NH 79, near Attur</span></li>
     </ul>
   </section>
 
-  <section class="campus flood" aria-labelledby="campus-h">
+  <section class="campus" aria-labelledby="campus-h">
     <div class="wrap">
-      <div class="campus-top">
-        <h2 id="campus-h">Plan your study and stay</h2>
-        <div class="campus-copy">
-          <dl class="campus-list">
-            <div>
-              <dt>Fees and scholarships</dt>
-              <dd>Ask the admissions office for current fees in writing and explore government assistance schemes for eligible students.</dd>
-            </div>
-            <div>
-              <dt>Hostel for boys and girls</dt>
-              <dd>{hostel.separate}</dd>
-            </div>
-            <div>
-              <dt>College buses</dt>
-              <dd>From the towns and villages around Attur, Thalaivasal and Chinnasalem. Routes are set each year, so ask us about yours.</dd>
-            </div>
-            <div>
-              <dt>On the highway</dt>
-              <dd>The campus is on NH 79, near Attur in Salem district.</dd>
-            </div>
-          </dl>
-          <p class="links">
-            <a href="/scholarships/">Scholarships</a>
-            <a href={hostel.href}>Hostel and buses</a>
-            <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a>
-          </p>
+      <div class="section-head">
+        <div>
+          <p class="section-index"><span>05</span> / Campus &amp; support</p>
+          <h2 id="campus-h">Plan your study and stay.</h2>
         </div>
+        <p>The campus is on NH 79, near Attur in Salem district.</p>
       </div>
-      <div class="campus-photos">
-        <figure class="campus-aerial">
-          <img src={photos.campusAerialBuses.src} alt={photos.campusAerialBuses.alt} width="1600" height="900" loading="lazy" decoding="async" sizes="(min-width: 1024px) 58vw, 100vw" />
-        </figure>
-        <figure class="campus-walk">
-          <img src={photos.polyStudents.src} alt={photos.polyStudents.alt} width="1280" height="854" loading="lazy" decoding="async" sizes="(min-width: 1024px) 40vw, 100vw" />
-        </figure>
+      <div class="campus-grid">
+        <figure class="campus-photo"><img src={photos.polyBuilding.src} alt={photos.polyBuilding.alt} width="1280" height="960" loading="lazy" decoding="async" /><figcaption><span class="photo-index">MARUTHI POLYTECHNIC</span><span>College building and grounds.</span></figcaption></figure>
+        <div>
+          <dl class="campus-list">
+            <div><dt>Fees and scholarships</dt><dd>Ask the admissions office for current fees in writing and explore government assistance schemes for eligible students.</dd></div>
+            <div><dt>Hostel for boys and girls</dt><dd>{hostel.separate}</dd></div>
+            <div><dt>College buses</dt><dd>From towns and villages around Attur, Thalaivasal and Chinnasalem. Routes are set each year, so ask us about yours.</dd></div>
+          </dl>
+          <p class="links"><a href="/scholarships/">Scholarships</a><a href={hostel.href}>Hostel and buses</a><a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a></p>
+        </div>
       </div>
     </div>
   </section>
@@ -308,6 +259,7 @@ const cutout = {
   <section class="faq-sec" id="faq" aria-labelledby="faq-h">
     <div class="wrap faq-grid">
       <div>
+        <p class="section-index"><span>06</span> / Student &amp; parent questions</p>
         <h2 id="faq-h">What parents ask us</h2>
         <p class="faq-call">
           More questions? Call <a href={`tel:${phone.tel}`}>{phone.display}</a>.
@@ -330,6 +282,7 @@ const cutout = {
   <section class="ask flood" id="ask" aria-labelledby="ask-h">
     <div class="wrap ask-grid">
       <div>
+        <p class="section-index"><span>07</span> / Admissions</p>
         <h2 id="ask-h">Ask us about your admission</h2>
         <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens a draft with your question. Press Send there to contact us.</p>
         <p class="ask-call">
@@ -399,1095 +352,223 @@ const cutout = {
 </script>
 
 <style>
-  /*
-   * Colour: docs/colour-guide.md. Crest blue is the one flood colour; wheat gold is its one partner; night, slate,
-   * paper and white are the neutrals; crest sky is for photo frames only. Green is WhatsApp's own, on its button alone.
-   * Never more than two colours in one section: crest blue and gold on a flood band, crest blue and gold as ink and
-   * badges on a light one.
-   * Type: Archivo, one plain width for the big headings, normal width for reading.
-   */
-  .hero,
-  .hired,
-  .decision,
-  .practice,
-  .path,
-  .courses,
-  .proof,
-  .campus,
-  .faq-sec,
-  .ask {
-    --pad: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
-    --focus: var(--crest);
-    --wa: #0f7a3e; /* white on it 5.4:1 */
-    --wa-hover: #0b6332;
-  }
-  /* A flood band: crest blue edge to edge, white text, a gold focus ring (4.7:1 on crest blue). */
-  .flood {
-    background: var(--crest);
-    color: var(--on-crest);
-    --focus: var(--gold);
-  }
-  .wrap {
-    width: 100%;
-    max-width: 84rem;
-    margin-inline: auto;
-    padding-inline: var(--pad);
-  }
-  h2 {
-    font-variation-settings: 'wdth' 100;
-    font-weight: 800;
-    font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem);
-    line-height: 1;
-    letter-spacing: -0.035em;
-    color: var(--night);
-    max-width: 18ch;
-    margin: 0;
-    text-wrap: balance;
-  }
-  .flood h2 {
-    color: var(--on-crest);
-  }
-  h3 {
-    color: var(--night);
-  }
-  img {
-    width: 100%;
-    display: block;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.75rem;
-    margin: 0;
-  }
-  /* Links: crest blue on light grounds, white on flood bands; the gold underline is a second cue, never the only one. */
-  .links a {
-    font-weight: 700;
-    color: var(--crest);
-    text-decoration-color: var(--gold);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
-  }
-  .flood .links a {
-    color: var(--on-crest);
-  }
-  .links a:hover {
-    text-decoration-color: currentColor;
-  }
-  .sec-head {
-    display: grid;
-    gap: 1.25rem;
-    margin-bottom: clamp(2rem, 1.25rem + 2.5vw, 3.5rem);
-  }
-  .sec-text {
-    display: grid;
-    gap: 1.25rem;
-  }
-  .sec-head p {
-    margin: 0;
-    max-width: 52ch;
-    color: var(--slate);
-    font-size: var(--fs-lg);
-  }
-  @media (min-width: 900px) {
-    .sec-head-row {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: end;
-      gap: 3rem;
-    }
-  }
-  .nowrap {
-    white-space: nowrap;
-  }
+  /* Workshop journal: existing crest blue, night, wheat gold, paper and Archivo.
+     Squared industrial rules, editorial sections and real, captioned photos. */
+  .wrap { width: min(100%, 84rem); margin-inline: auto; padding-inline: clamp(1.25rem, .8rem + 2.4vw, 3rem); }
+  .path, .courses, .practice, .hired, .campus, .faq-sec, .ask { padding-block: clamp(3.25rem, 2rem + 4vw, 6rem); }
+  .hero, .path, .courses, .practice, .hired, .campus, .faq-sec, .ask, .proof { --focus: var(--crest); color: var(--night); }
+  .hero, .flood { color: var(--on-crest); background: var(--night); --focus: var(--gold); }
+  .path, .hired, .faq-sec { background: var(--paper); }
+  .courses, .campus { background: var(--surface); }
+  h2 { margin: 0; color: inherit; font-weight: 820; font-variation-settings: 'wdth' 98; font-size: clamp(2.1rem, 1.25rem + 3vw, 3.9rem); letter-spacing: -.045em; line-height: 1.04; max-width: 21ch; text-wrap: balance; }
+  h3, h4 { margin: 0; color: inherit; line-height: 1.2; font-weight: 750; }
+  p { margin: 0; }
+  .section-head { display: grid; width: 100%; max-width: none; gap: 1rem; align-items: end; margin-bottom: clamp(1.8rem, 1.1rem + 2vw, 3rem); }
+  .section-head > p, .section-head > div:last-child > p:not(.links) { max-width: 54ch; color: var(--slate); font-size: var(--fs-lg); line-height: 1.55; }
+  .section-head .links { margin-top: .8rem; }
+  .section-index { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.1rem; font-weight: 750; letter-spacing: .065em; text-transform: uppercase; font-size: .75rem; line-height: 1.4; color: var(--crest); }
+  .section-index span { display: inline-grid; place-items: center; min-width: 2rem; padding: .3rem .45rem; border: 1px solid currentColor; font-variant-numeric: tabular-nums; }
+  .flood .section-index { color: var(--gold); }
+  .flood .section-head > p { color: var(--on-crest-2); }
+  .links { display: flex; flex-wrap: wrap; gap: .55rem 1rem; margin: 0; }
+  .links a { color: var(--crest); text-decoration: underline; text-decoration-color: var(--crest); text-underline-offset: .22em; text-decoration-thickness: 1px; font-weight: 700; line-height: 1.4; padding-block: .35rem; }
+  .links a:hover { text-decoration-thickness: 2px; }
+  .flood .links a { color: var(--on-crest); text-decoration-color: var(--gold); }
+  .links a:focus-visible, .course a:focus-visible, .proof a:focus-visible, .btn-main:focus-visible, .btn-quiet:focus-visible, .wa-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 
-  /* ---------- Opening ---------- */
-  .hero {
-    overflow: clip;
-  }
-  .hero-in {
-    max-width: 84rem;
-    margin-inline: auto;
-    padding: clamp(2rem, 1rem + 4vw, 4.5rem) var(--pad) clamp(2rem, 1rem + 3vw, 3.5rem);
-    display: grid;
-    gap: clamp(1.25rem, 1rem + 2vw, 2.5rem);
-  }
-  .hero h1 {
-    margin: 0;
-    font-variation-settings: 'wdth' 100;
-    font-weight: 800;
-    font-size: clamp(2.2rem, 1.3rem + 4.5vw, 6.25rem);
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-    word-spacing: 0.04em;
-    color: var(--on-crest);
-    max-width: 16ch;
-    text-wrap: balance;
-  }
-  .hero-line {
-    margin: clamp(0.85rem, 0.65rem + 0.7vw, 1.5rem) 0 0;
-    max-width: 42ch;
-    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-    line-height: 1.5;
-    color: var(--on-crest-2);
-  }
-  .hero-act {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: clamp(1.05rem, 0.9rem + 0.7vw, 1.8rem) 0 0;
-  }
-  .btn-main,
-  .btn-quiet {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 54px;
-    padding: 0.8rem clamp(1.1rem, 0.7rem + 1.4vw, 1.75rem);
-    border-radius: 999px;
-    font-weight: 750;
-    font-size: clamp(1rem, 0.95rem + 0.3vw, 1.0625rem);
-    line-height: 1.15;
-    text-decoration: none;
-    transition:
-      background-color 160ms var(--ease),
-      color 160ms var(--ease),
-      transform 160ms var(--ease);
-  }
-  /* Primary: gold with night text. Secondary: a white outline on crest blue. */
-  .btn-main {
-    background: var(--gold);
-    color: var(--night);
-  }
-  .btn-main:hover {
-    background: var(--gold-hover);
-  }
-  .btn-quiet {
-    color: var(--on-crest);
-    box-shadow: inset 0 0 0 2px var(--on-crest);
-  }
-  .btn-quiet:hover {
-    background: var(--on-crest);
-    color: var(--crest);
-  }
-  .btn-main:active,
-  .btn-quiet:active {
-    transform: scale(0.98);
-  }
+  /* Opening: human work, not a stock photograph. Solid frame and one gold action. */
+  .hero { padding-block: 0 1.75rem; }
+  .hero-main { display: grid; align-items: stretch; }
+  .hero-copy { padding-block: clamp(2rem, 1.25rem + 3vw, 4.25rem); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .hero-kicker { color: var(--gold); font-size: .75rem; font-weight: 750; text-transform: uppercase; letter-spacing: .075em; display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.3rem; }
+  .hero-kicker span { display: block; width: 1.4rem; height: 1px; background: currentColor; }
+  .hero h1 { margin: 0; max-width: 12ch; color: var(--on-crest); font-weight: 850; font-variation-settings: 'wdth' 97; font-size: clamp(2.65rem, 1.75rem + 3vw, 5.1rem); line-height: .97; letter-spacing: -.05em; text-wrap: balance; }
+  .hero-line { color: var(--on-crest-2); max-width: 42ch; line-height: 1.55; margin: 1.35rem 0 1.55rem; font-size: clamp(1rem, .85rem + .45vw, 1.24rem); }
+  .hero-act { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+  .btn-main, .btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; min-height: 48px; padding: .75rem 1rem; line-height: 1.25; font-size: .94rem; font-weight: 750; text-decoration: none; text-align: center; }
+  .btn-main { color: var(--night); background: var(--gold); border: 1px solid var(--gold); }
+  .btn-main:hover { background: var(--gold-hover); }
+  .btn-quiet { background: transparent; color: var(--on-crest); border: 1px solid var(--on-crest-2); }
+  .btn-quiet:hover { background: rgb(255 255 255 / 0.1); }
+  figure { margin: 0; }
+  img { display: block; max-width: 100%; }
+  .hero-photo { display: grid; grid-template-rows: minmax(0,1fr) auto; background: var(--crest); min-width: 0; }
+  .hero-photo img { width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 46%; }
+  .hero-photo figcaption, .practice-photo figcaption, .campus-photo figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1rem; padding: .8rem .9rem; background: var(--crest); color: var(--on-crest); font-size: .85rem; line-height: 1.35; }
+  .photo-index { color: var(--gold); font-size: .68rem; text-transform: uppercase; letter-spacing: .055em; font-weight: 750; }
+  .hero-proof { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 1.25rem; border-top: 1px solid rgb(255 255 255 / .35); border-bottom: 1px solid rgb(255 255 255 / .35); }
+  .hero-proof div { padding: .9rem clamp(.45rem, 1.4vw, 1.3rem); border-inline-start: 1px solid rgb(255 255 255 / .28); min-width: 0; }
+  .hero-proof div:first-child { border-inline-start: 0; padding-inline-start: 0; }
+  .hero-proof strong { display: block; color: var(--gold); font-weight: 850; font-size: clamp(1.45rem, 1.15rem + 2.1vw, 2.75rem); line-height: 1; letter-spacing: -.035em; }
+  .hero-proof span { display: block; margin-top: .42rem; color: var(--on-crest-2); font-size: clamp(.74rem, .68rem + .45vw, 1rem); line-height: 1.4; }
 
-  /*
-   * The picture. The frame box has the cut-out's own shape. Its sky fill starts 40% of the way down, at the students'
-   * chests, so their heads and the instrument rise above it onto crest blue. The cut-out is clipped at the frame's
-   * rounded bottom corners. The notches are crest blue blocks laid over the frame's bottom corners; the two small
-   * quarter-circles beside each one round the frame's edge into it, so the frame looks cut to fit the cards.
-   */
-  .hero-art {
-    --r: 1.5rem;
-    --gap: 0.5rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    position: relative;
-  }
-  .frame {
-    grid-area: 1 / 1;
-    position: relative;
-    aspect-ratio: 1340 / 993;
-  }
-  .frame::before {
-    content: '';
-    position: absolute;
-    inset: 37% 0 0;
-    background: var(--crest-sky);
-    border-radius: var(--r);
-  }
-  .cut {
-    position: relative;
-    height: 100%;
-    max-width: none;
-    clip-path: inset(0 round 0 0 var(--r) var(--r));
-  }
-  .notch {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    gap: var(--gap);
-    margin: 0;
-  }
-  .notch::before,
-  .notch::after {
-    content: '';
-    position: absolute;
-    width: var(--r);
-    height: var(--r);
-  }
-  .notch-end {
-    grid-area: 1 / 1;
-    justify-self: end;
-    align-self: end;
-    background: var(--crest);
-    padding: var(--gap) 0 0 var(--gap);
-    border-top-left-radius: calc(var(--r) + var(--gap));
-  }
-  .notch-end::before,
-  .notch-end::after {
-    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), var(--crest) var(--r));
-  }
-  .notch-end::before {
-    bottom: 100%;
-    right: 0;
-  }
-  .notch-end::after {
-    right: 100%;
-    bottom: 0;
-  }
-  /* Phones: all three facts sit below the photograph instead of covering it. */
-  .notch-start {
-    margin-top: var(--gap);
-  }
-  .notch-start::before,
-  .notch-start::after {
-    display: none;
-  }
-  .notch-start .fact {
-    flex: 1 1 0;
-  }
+  /* Entry routes: a readable decision index, not another photo gallery. */
+  .route { list-style: none; display: grid; margin: 0; padding: 0; border-top: 2px solid var(--crest); }
+  .stop { padding: 1.25rem 0; border-bottom: 1px solid var(--line-2); display: grid; gap: .65rem; align-content: start; }
+  .route-year { display: flex; align-items: center; gap: .6rem; font-size: .82rem; color: var(--slate); font-weight: 650; }
+  .route-year span { background: var(--crest); color: white; font-weight: 750; padding: .35rem .55rem; }
+  .stop h3 { font-size: clamp(1.4rem,1.2rem + .8vw,1.95rem); letter-spacing: -.025em; }
+  .stop > p:not(.links) { color: var(--slate); line-height: 1.55; }
+  .stop .links { margin-top: .2rem; }
+  .decision { display: grid; gap: .85rem; margin-top: clamp(1.5rem,3vw,2.65rem); padding: clamp(1rem,1rem + 1vw,1.75rem); background: var(--surface); border-inline-start: 4px solid var(--gold); }
+  .decision h3 { font-size: clamp(1.2rem,1.05rem + .6vw,1.55rem); }
+  .decision p:not(.links) { color: var(--slate); font-size: .98rem; line-height: 1.55; margin-bottom: .6rem; }
 
-  .fact {
-    display: grid;
-    align-content: start;
-    gap: 0.25rem;
-    margin: 0;
-    padding: 0.7rem 0.9rem 0.8rem;
-    border-radius: var(--r);
-    background: #fff;
-    color: var(--slate);
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.25;
+  /* A numbered course index: documentary photos are supporting evidence. */
+  .course-grid { list-style: none; margin: 0; padding: 0; display: grid; border-top: 2px solid var(--crest); }
+  .course { display: grid; grid-template-columns: minmax(0, 34%) minmax(0,1fr); align-items: start; gap: .85rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+  .course-thumb { display: block; background: var(--paper); }
+  .course-thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .course-text { min-width: 0; }
+  .course-meta { display: flex; flex-wrap: wrap; gap: .26rem .55rem; align-items: baseline; font-size: .73rem; color: var(--slate); font-weight: 650; margin-bottom: .45rem; line-height: 1.25; }
+  .course-number { color: var(--crest); font-variant-numeric: tabular-nums; font-weight: 850; }
+  .course h3 { font-size: clamp(1.08rem, .95rem + .55vw,1.45rem); letter-spacing: -.018em; }
+  .course h3 a { color: var(--night); text-decoration: underline; text-decoration-color: var(--line-2); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .course h3 a:hover { text-decoration: underline; text-decoration-color: var(--crest); text-underline-offset: .2em; }
+  .course-arrow { display: inline-block; color: var(--crest); font-size: .85em; }
+  .course-labs { color: var(--slate); font-size: .86rem; line-height: 1.45; margin-top: .5rem; }
+
+  /* Training: one actual human image, one curricular measure, two modest project photographs. */
+  .practice { background: var(--crest); }
+  .practice-grid { display: grid; gap: 1rem; align-items: start; }
+  .practice-photo { background: var(--night); display: grid; grid-template-rows: minmax(0,1fr) auto; }
+  .practice-photo img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 50% 48%; }
+  .practice-photo figcaption { background: var(--night); }
+  .practice-details { display: grid; gap: 1.25rem; }
+  .practice-fact { padding: 1.1rem 0 1.2rem; border-top: 2px solid var(--gold); border-bottom: 1px solid rgb(255 255 255 / .3); }
+  .practice-fact strong { display: block; color: var(--gold); font-size: clamp(3.15rem,2.4rem + 3vw,5.6rem); line-height: 1; font-weight: 850; letter-spacing: -.04em; }
+  .practice-fact strong span { font-size: .43em; letter-spacing: -.025em; }
+  .practice-fact > p:not(.links) { margin: .65rem 0; color: var(--on-crest-2); line-height: 1.55; }
+  .projects h3 { margin-bottom: .75rem; font-size: 1.15rem; }
+  .projects figure { display: grid; grid-template-columns: 6rem minmax(0,1fr); gap: 1rem; align-items: center; border-top: 1px solid rgb(255 255 255 / .3); padding-block: .7rem; }
+  .projects figure img { width: 100%; height: 5.5rem; object-fit: contain; background: var(--night); }
+  .projects figure figcaption { font-size: .89rem; color: var(--on-crest-2); line-height: 1.4; }
+  .projects figure figcaption b { display: block; color: white; }
+  .projects figure figcaption span { display: block; margin-top: .2rem; }
+  .projects .links { margin-top: .35rem; }
+
+  /* Outcomes are two parallel, dated evidence lanes. Low-res archival image
+     remains small and does not imply those students are the latest cohort. */
+  .outcomes-grid { display: grid; gap: 1.8rem; }
+  .outcome { border-top: 2px solid var(--crest); padding-top: 1rem; min-width: 0; }
+  .outcome h3 { font-size: clamp(1.35rem,1.1rem + .7vw,1.75rem); }
+  .outcome-stat { display: flex; gap: 1rem; align-items: flex-end; margin: 1rem 0 1.4rem; }
+  .outcome-stat strong { color: var(--crest); font-weight: 850; font-variant-numeric: tabular-nums; font-size: clamp(4.1rem,3.4rem + 3vw,6.5rem); line-height: .84; letter-spacing: -.055em; }
+  .outcome-stat span { font-size: clamp(.88rem,.82rem + .35vw,1.08rem); font-weight: 650; line-height: 1.4; max-width: 25ch; }
+  .outcome h4 { font-size: .92rem; margin: 1rem 0 .65rem; }
+  .outcome h4 span { color: var(--slate); font-weight: 550; }
+  .firms, .degree-colleges { list-style: none; padding: 0; margin: 0 0 .9rem; }
+  .firm, .degree-colleges li { border-top: 1px solid var(--line); padding-block: .62rem; font-size: .94rem; color: var(--slate); line-height: 1.35; }
+  .firm { display: flex; justify-content: space-between; align-items: baseline; gap: .75rem; }
+  .firm strong { color: var(--night); font-variant-numeric: tabular-nums; }
+  .firm:last-child, .degree-colleges li:last-child { border-bottom: 1px solid var(--line); }
+  .placement-evidence { display: grid; grid-template-columns: minmax(0,8.6rem) minmax(0,1fr); gap: 1rem; align-items: center; padding-top: .3rem; }
+  .placement-evidence figure img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+  .placement-evidence figcaption { font-size: .72rem; color: var(--slate); line-height: 1.35; margin-top: .3rem; }
+  .placement-evidence .links { flex-direction: column; align-items: flex-start; gap: .15rem; font-size: .85rem; }
+
+  .proof { background: var(--crest); color: white; padding-block: 1.45rem; --focus: var(--gold); }
+  .proof ul { list-style: none; display: grid; gap: 1rem; margin-block: 0; }
+  .proof li { display: grid; gap: .3rem; }
+  .proof b { color: white; font-weight: 750; }
+  .proof a { color: white; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: .2em; }
+  .proof span { color: var(--on-crest-2); font-size: .9rem; line-height: 1.45; }
+
+  /* Parents can see the real building and practical support by type. */
+  .campus-grid { display: grid; gap: 1.5rem; align-items: start; }
+  .campus-photo { display: grid; grid-template-rows: minmax(0,1fr) auto; background: var(--crest); }
+  .campus-photo img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 45%; }
+  .campus-list { margin: 0 0 1rem; border-top: 2px solid var(--crest); }
+  .campus-list > div { padding: 1rem 0; border-bottom: 1px solid var(--line-2); }
+  .campus-list dt { font-weight: 750; font-size: 1.08rem; }
+  .campus-list dd { margin: .35rem 0 0; color: var(--slate); line-height: 1.55; font-size: .96rem; }
+
+  .faq-grid, .ask-grid { display: grid; align-items: start; gap: 1.5rem; }
+  .faq-call { color: var(--slate); margin-top: 1rem; line-height: 1.5; }
+  .faq-call a { color: var(--crest); font-weight: 650; }
+  .more-q { margin-top: 1rem; }
+  .more-q > summary { cursor: pointer; font-weight: 750; color: var(--crest); padding-block: .6rem; min-height: 44px; }
+  .ask { background: var(--night); }
+  .ask-lede { max-width: 40ch; color: var(--on-crest-2); line-height: 1.6; margin-top: 1rem; }
+  .ask-call { margin-top: 1rem; color: var(--on-crest-2); }
+  .ask-call a { color: white; font-weight: 750; }
+  .ask-form { display: grid; gap: 1.2rem; padding: clamp(1rem,1rem + 1vw,1.85rem); background: white; color: var(--night); --focus: var(--crest); }
+  .seg { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .seg legend, .pick-branch > span { font-weight: 750; display: block; margin-bottom: .55rem; color: var(--night); }
+  .seg > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .4rem; }
+  .seg label { position: relative; cursor: pointer; min-width: 0; }
+  .seg input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .seg label span { display: grid; place-items: center; min-height: 48px; text-align: center; padding: .45rem .25rem; font-weight: 700; font-size: .88rem; border: 1px solid var(--line-2); color: var(--night); }
+  .seg input:checked + span { color: white; background: var(--crest); border-color: var(--crest); }
+  .seg input:focus-visible + span { outline: 2px solid var(--crest); outline-offset: 2px; }
+  .pick-branch select { width: 100%; min-height: 48px; border: 1px solid var(--line-2); padding: .65rem; font-size: .98rem; color: var(--night); }
+  .preview { background: var(--paper); border-left: 3px solid var(--gold); color: var(--slate); padding: .9rem; font-size: .91rem; line-height: 1.5; }
+  .wa-btn { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; width: 100%; min-height: 52px; border: 0; background: #0f7a3e; color: white; font-weight: 750; font-size: 1rem; cursor: pointer; padding: .8rem 1rem; }
+  .wa-btn:hover { background: #0b6332; }
+  .wa-btn svg { width: 1.35rem; height: 1.35rem; }
+
+  @media (min-width: 600px) {
+    .hero-proof div { padding-block: 1.05rem; }
+    .course { grid-template-columns: minmax(0,35%) minmax(0,1fr); gap: 1rem; }
+    .course-grid { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 1rem; }
+    .proof ul { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .proof li + li { border-inline-start: 1px solid rgb(255 255 255 / .3); padding-inline-start: 1rem; }
   }
-  .fact b {
-    font-weight: 850;
-    font-size: 1.85rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--night);
+  @media (min-width: 600px) and (max-width: 859px) {
+    .hero-copy { padding-block: 1.6rem 1.1rem; }
+    .hero h1 { max-width: 17ch; font-size: clamp(2.8rem, 6vw, 3.8rem); }
+    .hero-line { max-width: 58ch; margin-block: 1rem; }
+    .hero-photo img { aspect-ratio: 2 / 1; object-position: 50% 40%; }
   }
-  .fact-aicte {
-    background: var(--gold);
-    color: var(--night);
+  @media (min-width: 860px) {
+    .hero { padding-block: clamp(1.6rem,2vw,2.5rem) 1.75rem; }
+    .hero-main { grid-template-columns: minmax(0, .95fr) minmax(0,1.1fr); gap: clamp(1.3rem,3vw,3.75rem); }
+    .hero-copy { padding-block: 1.2rem 1.65rem; }
+    .hero-photo img { aspect-ratio: auto; min-height: 0; }
+    .hero-photo { min-height: 23rem; }
+    .hero-proof { margin-top: 1.5rem; }
+    .section-head { grid-template-columns: minmax(0,1fr) minmax(0, .77fr); gap: 2.5rem; }
+    .route { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .stop { padding: 1.5rem 1rem 1.35rem; }
+    .stop:first-child { padding-inline-start: 0; }
+    .stop:last-child { padding-inline-end: 0; }
+    .stop + .stop { border-inline-start: 1px solid var(--line-2); }
+    .stop .links { align-self: end; }
+    .decision { grid-template-columns: minmax(0, .65fr) minmax(0,1fr); gap: 1.75rem; align-items: center; }
+    .course-grid { column-gap: clamp(1.8rem,3vw,3rem); }
+    .course { grid-template-columns: minmax(0,32%) minmax(0,1fr); gap: 1.1rem; padding-block: 1.35rem; align-items: center; }
+    .course-meta { gap: .35rem .7rem; font-size: .8rem; }
+    .course-labs { font-size: .935rem; }
+    .practice-grid { grid-template-columns: minmax(0,1.08fr) minmax(0, .88fr); gap: clamp(1.6rem,3vw,3.5rem); align-items: stretch; }
+    .practice-photo img { aspect-ratio: auto; min-height: 0; }
+    .practice-details { align-content: start; }
+    .outcomes-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1.8rem,4vw,4.25rem); }
+    .outcome + .outcome { border-inline-start: 1px solid var(--line-2); padding-inline-start: 1.5rem; }
+    .placement-evidence { grid-template-columns: minmax(0,10rem) minmax(0,1fr); }
+    .campus-grid { grid-template-columns: minmax(0,1.05fr) minmax(0,.9fr); gap: clamp(1.75rem,3vw,3.5rem); align-items: stretch; }
+    .campus-photo img { aspect-ratio: auto; }
+    .faq-grid, .ask-grid { grid-template-columns: minmax(0,.8fr) minmax(0,1fr); gap: clamp(2rem,4vw,4.5rem); }
   }
-  .fact-aicte b {
-    font-size: 1.45rem;
-    letter-spacing: -0.01em;
-  }
-  .notch-end .fact {
-    width: 7.5rem;
+  @media (max-width: 359px) {
+    .hero-kicker { font-size: .63rem; letter-spacing: .045em; }
   }
   @media (max-width: 599px) {
-    .hero-in {
-      padding-top: 1.5rem;
-      padding-bottom: 1.5rem;
-      gap: 1.1rem;
-    }
-    .hero-act {
-      gap: 0.45rem;
-    }
-    .btn-main, .btn-quiet {
-      padding: 0.65rem 0.7rem;
-      min-height: 48px;
-      font-size: 0.875rem;
-    }
-    .hero-art {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.45rem;
-      --r: 0.9rem;
-    }
-    .frame {
-      grid-area: 1 / 1 / 2 / -1;
-    }
-    .notch {
-      display: contents;
-    }
-    .notch::before, .notch::after {
-      display: none;
-    }
-    .fact {
-      min-width: 0;
-      width: auto;
-      padding: 0.5rem;
-      font-size: 0.75rem;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-    }
-    .fact b { font-size: 1.55rem; }
-    .fact-aicte b { font-size: 1.1rem; }
-    .notch-end .fact { width: auto; }
-  }
-
-  /* Tablets and up: outcomes on the left, recognition on the right, integrated into the photo. */
-  @media (min-width: 600px) {
-    .hero-art {
-      --r: 1.75rem;
-      --gap: 0.75rem;
-      max-width: 46rem;
-    }
-    .notch-start {
-      grid-area: 1 / 1;
-      justify-self: start;
-      align-self: end;
-      margin: 0;
-      background: var(--crest);
-      padding: var(--gap) var(--gap) 0 0;
-      border-top-right-radius: calc(var(--r) + var(--gap));
-    }
-    .notch-start::before,
-    .notch-start::after {
-      display: block;
-      background: radial-gradient(circle at 100% 0, transparent calc(var(--r) - 0.5px), var(--crest) var(--r));
-    }
-    .notch-start::before {
-      bottom: 100%;
-      left: 0;
-    }
-    .notch-start::after {
-      left: 100%;
-      bottom: 0;
-    }
-    .notch-start .fact {
-      flex: none;
-      width: 9.75rem;
-    }
-    .fact {
-      padding: 0.9rem 1.1rem 1rem;
-      font-size: 0.9375rem;
-    }
-    .fact b {
-      font-size: 2.25rem;
-    }
-    .fact-aicte b {
-      font-size: 1.75rem;
-    }
-    .notch-end .fact {
-      width: 8.75rem;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .hero-in {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      column-gap: clamp(2rem, 1rem + 2vw, 3.5rem);
-      align-items: center;
-      padding-top: clamp(2rem, 1rem + 2.5vw, 3.5rem);
-    }
-    .hero-art {
-      max-width: none;
-    }
-    .hero-copy {
-      padding-bottom: 0.5rem;
-    }
-    .hero h1 {
-      font-size: clamp(3.5rem, 0.9rem + 4.1vw, 4.85rem);
-      max-width: 16ch;
-      text-wrap: wrap;
-    }
-  }
-  @media (min-width: 1024px) and (max-width: 1279px) {
-    .notch-start .fact {
-      width: 8.75rem;
-    }
-    .notch-end .fact {
-      width: 8rem;
-    }
-    .fact b {
-      font-size: 2.1rem;
-    }
-    .fact-aicte b {
-      font-size: 1.6rem;
-    }
-  }
-
-  /* One moment on arrival: the frame rises, the students step up into it, and the cards land in their notches. */
-  @media (prefers-reduced-motion: no-preference) {
-    .frame::before {
-      animation: rise 700ms var(--ease) both;
-      transform-origin: 50% 100%;
-    }
-    .cut {
-      animation: step 700ms var(--ease) both;
-    }
-    .fact {
-      animation: land 500ms var(--ease) both;
-    }
-    .fact-jobs {
-      animation-delay: 520ms;
-    }
-    .fact-degree {
-      animation-delay: 620ms;
-    }
-    .fact-aicte {
-      animation-delay: 720ms;
-    }
-    @keyframes rise {
-      from {
-        transform: scaleY(0.85);
-      }
-    }
-    /* No fade: the students show with the frame from the first paint, and only settle into it. */
-    @keyframes step {
-      from {
-        transform: translateY(3%);
-      }
-    }
-    @keyframes land {
-      from {
-        opacity: 0;
-        transform: translateY(0.75rem);
-      }
-    }
-  }
-
-  /* ---------- Decision, practical training and documented outcomes ---------- */
-  .decision {
-    background: var(--paper);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 4rem);
-  }
-  .decision-grid, .practice-grid {
-    display: grid;
-    gap: 1.25rem;
-    align-items: center;
-  }
-  .decision h2 {
-    font-size: clamp(1.9rem, 1.3rem + 2vw, 2.75rem);
-  }
-  .decision p:not(.links), .practice p:not(.links) {
-    max-width: 62ch;
-    color: var(--slate);
-    margin: 0 0 1rem;
-  }
-  .practice {
-    background: var(--paper);
-    padding-block: clamp(3rem, 2rem + 4vw, 5rem);
-  }
-  .practice h2 { margin-bottom: 1rem; }
-  .practice-photo { margin: 0; }
-  .practice-photo img {
-    aspect-ratio: 4/3;
-    object-fit: cover;
-    border-radius: 1.5rem;
-  }
-  .practice-photo figcaption {
-    color: var(--slate);
-    font-size: var(--fs-sm);
-    margin-top: 0.5rem;
-  }
-  .hired {
-    padding-block: clamp(2.5rem, 1.75rem + 3vw, 4rem);
-  }
-  .hired-head {
-    display: grid;
-    gap: 0.75rem;
-    margin-bottom: 1.75rem;
-    align-items: end;
-  }
-  .hired-head p, .outcome p:not(.links) {
-    margin: 0;
-    color: var(--on-crest-2);
-  }
-  .outcomes-grid {
-    display: grid;
-    gap: 1.75rem;
-  }
-  .outcome {
-    display: grid;
-    align-content: start;
-    gap: 0.8rem;
-    border-top: 1px solid rgb(255 255 255 / 0.25);
-    padding-top: 1.25rem;
-  }
-  .outcome h3 {
-    color: var(--on-crest);
-    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
-    margin: 0;
-    line-height: 1.15;
-  }
-  .firms, .degree-colleges {
-    margin: 0 0 0.3rem;
-    padding: 0;
-    list-style: none;
-  }
-  .firm {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-block: 0.28rem;
-    border-bottom: 1px solid rgb(255 255 255 / 0.15);
-  }
-  .firm strong { color: var(--gold); }
-  .degree-colleges li {
-    padding: 0.21rem 0;
-  }
-  @media (min-width: 900px) {
-    .decision-grid, .practice-grid, .hired-head, .outcomes-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(2rem, 1rem + 3vw, 4rem);
-    }
-  }
-
-  /* ---------- Where you start ---------- */
-  .path {
-    background: var(--paper);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 4rem);
-    border-top: 1px solid var(--line);
-  }
-  .route {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 2.75rem;
-  }
-  .stop {
-    display: grid;
-    align-content: start;
-    gap: 0.8rem;
-    min-width: 0;
-  }
-  .route-n {
-    justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    min-height: 2rem;
-    padding: 0.3rem 0.8rem;
-    border-radius: 999px;
-    background: var(--crest);
-    color: var(--on-crest);
-    font-weight: 750;
-    font-size: var(--fs-sm);
-  }
-  .stop img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 1.5rem;
-    background: var(--crest-sky);
-  }
-  .stop h3 {
-    margin: 0.35rem 0 0;
-    font-weight: 800;
-    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-    line-height: 1.15;
-    letter-spacing: -0.015em;
-  }
-  .route-text {
-    margin: 0;
-    color: var(--slate);
-    max-width: 44ch;
-  }
-  @media (min-width: 900px) {
-    .route {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2.5rem;
-    }
-  }
-
-  /* ---------- The six branches: crest blue and gold only, on white. ---------- */
-  .courses {
-    background: #fff;
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
-  }
-  .course-grid {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 2.25rem 1.5rem;
-  }
-  .course {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: 0.6rem;
-  }
-  .course-ph {
-    position: relative;
-    border-radius: 1.5rem;
-    overflow: hidden;
-    background: var(--crest-sky);
-  }
-  .course-ph img {
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-  .badges {
-    position: absolute;
-    left: 0.75rem;
-    bottom: 0.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-  }
-  .badge {
-    padding: 0.35rem 0.8rem;
-    border-radius: 999px;
-    font-size: 0.875rem;
-    font-weight: 750;
-    line-height: 1.2;
-    color: var(--night);
-    background: #fff;
-  }
-  .badge-seats {
-    background: var(--gold);
-  }
-  .course h3 {
-    margin: 0.4rem 0 0;
-    font-weight: 800;
-    font-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  .course h3 a {
-    color: var(--night);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
-  }
-  /* The whole card opens the branch page. */
-  .course h3 a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 1.5rem;
-  }
-  .course:hover h3 a {
-    color: var(--crest);
-    text-decoration-color: var(--gold);
-  }
-  .course h3 a:focus-visible {
-    outline: none;
-  }
-  .course h3 a:focus-visible::after {
-    outline: 3px solid var(--crest);
-    outline-offset: 4px;
-  }
-  .course-labs {
-    margin: 0;
-    font-size: var(--fs-sm);
-    color: var(--slate);
-    max-width: 40ch;
-  }
-  @media (min-width: 640px) {
-    .course-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1024px) {
-    .course-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 3rem 2rem;
-    }
-  }
-
-  /* ---------- Approval strip ---------- */
-  .proof {
-    background: var(--paper);
-    color: var(--slate);
-    border-top: 1px solid var(--line);
-  }
-  .proof ul {
-    list-style: none;
-    margin: 0 auto;
-    padding-block: 1.25rem;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.75rem 1.5rem;
-    font-size: var(--fs-sm);
-    line-height: 1.35;
-  }
-  .proof b {
-    color: var(--crest);
-    font-weight: 750;
-  }
-  @media (min-width: 900px) {
-    .proof ul {
-      grid-template-columns: repeat(4, auto);
-      justify-content: space-between;
-      padding-block: 1.5rem;
-    }
-  }
-
-  /* ---------- Campus: a flood band, photos in big rounded frames on it. ---------- */
-  .campus {
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 7rem);
-  }
-  .campus-top {
-    display: grid;
-    gap: 1.5rem;
-    margin-bottom: clamp(2rem, 1rem + 2.5vw, 3rem);
-  }
-  .campus-list {
-    margin: 0 0 1.5rem;
-    display: grid;
-    gap: 1.1rem;
-  }
-  .campus-list dt {
-    font-weight: 800;
-    color: var(--on-crest);
-    font-size: 1.15rem;
-  }
-  .campus-list dd {
-    margin: 0.2rem 0 0;
-    color: var(--on-crest-2);
-    max-width: 44ch;
-  }
-  .campus-photos {
-    display: grid;
-    gap: 0.75rem;
-  }
-  .campus-photos figure {
-    margin: 0;
-    overflow: hidden;
-    border-radius: 1.75rem;
-    background: var(--crest-sky);
-  }
-  .campus-photos img {
-    height: 100%;
-    object-fit: cover;
-  }
-  .campus-aerial img {
-    aspect-ratio: 16 / 9;
-  }
-  .campus-walk img {
-    aspect-ratio: 3 / 2;
-    object-position: 50% 40%;
-  }
-  /*
-   * Tablets and up: one big aerial frame, with the walking photo set into a notch cut from its bottom-right corner,
-   * the same interlock as the opening. The notch is a crest blue block; its two quarter-circle ears round the aerial
-   * frame's edges into it.
-   */
-  @media (min-width: 760px) {
-    .campus-photos {
-      --r: 1.75rem;
-      --gap: 0.85rem;
-      grid-template-columns: minmax(0, 1fr);
-      height: clamp(22rem, 46vw, 38rem);
-      gap: 0;
-    }
-    .campus-photos img {
-      aspect-ratio: auto;
-    }
-    .campus-aerial {
-      grid-area: 1 / 1;
-    }
-    .campus-aerial img {
-      object-position: 46% 60%;
-    }
-    .campus-photos .campus-walk {
-      grid-area: 1 / 1;
-      justify-self: end;
-      align-self: end;
-      position: relative;
-      width: 40%;
-      height: 54%;
-      overflow: visible;
-      padding: var(--gap) 0 0 var(--gap);
-      background: var(--crest);
-      border-radius: calc(var(--r) + var(--gap)) 0 0 0;
-    }
-    .campus-walk img {
-      border-radius: var(--r);
-    }
-    .campus-walk::before,
-    .campus-walk::after {
-      content: '';
-      position: absolute;
-      width: var(--r);
-      height: var(--r);
-      background: radial-gradient(circle at 0 0, transparent calc(var(--r) - 0.5px), var(--crest) var(--r));
-    }
-    .campus-walk::before {
-      bottom: 100%;
-      right: 0;
-    }
-    .campus-walk::after {
-      right: 100%;
-      bottom: 0;
-    }
-  }
-  @media (min-width: 1024px) {
-    .campus-top {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 4rem;
-      align-items: start;
-    }
-    .campus-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-    }
-  }
-
-  /* ---------- Questions ---------- */
-  .faq-sec {
-    --lc-ink: var(--crest);
-    --line-2: var(--crest);
-    background: #fff;
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
-  }
-  .faq-grid {
-    display: grid;
-    gap: 1.5rem;
-  }
-  .faq-sec h2 {
-    margin: 0 0 0.75rem;
-  }
-  .faq-call {
-    color: var(--slate);
-  }
-  .faq-call a {
-    color: var(--crest);
-    font-weight: 800;
-  }
-  .faq-sec :global(.faq summary) {
-    color: var(--night);
-  }
-  .more-q {
-    margin-top: 0.5rem;
-  }
-  .more-q > summary {
-    cursor: pointer;
-    font-weight: 700;
-    color: var(--crest);
-    padding-block: 0.9rem;
-    text-decoration: underline;
-    text-decoration-color: var(--gold);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
-  }
-  @media (min-width: 1024px) {
-    .faq-grid {
-      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-      gap: 4rem;
-    }
-  }
-
-  /* ---------- Ask on WhatsApp: the last flood band, edge to edge, with the form on a white card. ---------- */
-  .ask {
-    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
-  }
-  .ask-grid {
-    display: grid;
-    gap: 2rem;
-  }
-  .ask h2 {
-    margin-bottom: 1.25rem;
-    font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4.5rem);
-    max-width: 14ch;
-  }
-  .ask-lede {
-    font-size: var(--fs-lg);
-    max-width: 40ch;
-    color: var(--on-crest-2);
-  }
-  .ask-call {
-    margin: 0;
-    font-weight: 600;
-  }
-  .ask-call a {
-    color: var(--on-crest);
-    font-weight: 800;
-    text-decoration-color: var(--gold);
-    text-decoration-thickness: 3px;
-    text-underline-offset: 5px;
-  }
-  .ask-form {
-    --focus: var(--crest);
-    background: #fff;
-    color: var(--night);
-    border-radius: 1.75rem;
-    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
-    display: grid;
-    gap: 1.25rem;
-  }
-  .seg {
-    border: 0;
-    padding: 0;
-    margin: 0;
-    min-width: 0;
-  }
-  .seg legend,
-  .pick-branch > span {
-    display: block;
-    padding: 0;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-    color: var(--night);
-  }
-  .seg > div {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-  .seg label {
-    position: relative;
-  }
-  .seg input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .seg span {
-    display: grid;
-    place-items: center;
-    min-height: 50px;
-    border-radius: 999px;
-    box-shadow: inset 0 0 0 2px var(--crest);
-    font-weight: 700;
-    color: var(--crest);
-    cursor: pointer;
-  }
-  .seg input:checked + span {
-    background: var(--crest);
-    color: var(--on-crest);
-    box-shadow: none;
-  }
-  .seg input:focus-visible + span {
-    outline: 3px solid var(--crest);
-    outline-offset: 3px;
-  }
-  .pick-branch select {
-    width: 100%;
-    min-height: 52px;
-    padding: 0.6rem 0.9rem;
-    border: 2px solid var(--slate);
-    border-radius: 12px;
-    font: inherit;
-    color: var(--night);
-    background-color: #fff;
-  }
-  .preview {
-    margin: 0;
-    padding: 0.9rem 1rem;
-    background: var(--paper);
-    border-radius: 16px 16px 16px 4px;
-    color: var(--night);
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-  }
-  .preview:has([data-preview]:empty) {
-    display: none;
-  }
-  .wa-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    min-height: 56px;
-    padding: 0.8rem 1.5rem;
-    border: 0;
-    border-radius: 999px;
-    background: var(--wa);
-    color: #fff;
-    font: 800 1.05rem / 1.2 var(--f-sans);
-    cursor: pointer;
-    transition:
-      background-color 160ms var(--ease),
-      transform 160ms var(--ease);
-  }
-  .wa-btn svg {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-  .wa-btn:hover {
-    background: var(--wa-hover);
-  }
-  .wa-btn:active {
-    transform: scale(0.98);
-  }
-  @media (min-width: 1024px) {
-    .ask-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
-      gap: 4rem;
-      align-items: center;
-    }
-  }
-
-  /* Intermediate widths: a balanced single-column cover on tablets, then a
-     compact two-column composition before the full desktop art direction. */
-  @media (min-width: 600px) and (max-width: 1023px) {
-    .hero-in {
-      max-width: 48rem;
-      padding-block: 2rem;
-      gap: 1.5rem;
-    }
-    .hero h1 { font-size: clamp(3rem, 2rem + 3vw, 4.4rem); }
-    .hero-art {
-      width: 100%;
-      max-width: none;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.6rem;
-      --r: 1rem;
-    }
-    .frame { grid-area: 1 / 1 / 2 / -1; }
-    .notch { display: contents; }
-    .notch::before, .notch::after { display: none; }
-    .notch-start .fact, .notch-end .fact {
-      width: auto;
-      min-width: 0;
-      padding: 0.7rem;
-      font-size: 0.8125rem;
-    }
-    .fact b { font-size: 1.8rem; }
-    .fact-aicte b { font-size: 1.3rem; }
-    .decision-grid {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-      max-width: 48rem;
-    }
-    .decision h2 { max-width: 24ch; }
-    .route { grid-template-columns: 1fr; gap: 2rem; }
-    .stop {
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      grid-template-rows: auto auto auto 1fr;
-      gap: 0.4rem 1.3rem;
-      align-items: start;
-    }
-    .stop img {
-      grid-area: 1 / 1 / 5 / 2;
-      width: 100%;
-      align-self: start;
-    }
-    .stop h3 { margin-top: 0; }
-    .stop .links { margin-top: 0.3rem; }
-  }
-  @media (min-width: 860px) and (max-width: 1023px) {
-    .hero-in {
-      max-width: 84rem;
-      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-      align-items: center;
-      gap: 1.5rem;
-    }
-    .hero h1 {
-      font-size: clamp(3rem, 4.8vw, 3.35rem);
-      text-wrap: wrap;
-    }
-    .hero-act { gap: 0.6rem; }
-    .hero-act a {
-      font-size: 0.9rem;
-      padding-inline: 0.9rem;
-      min-height: 48px;
-    }
-    .hero-art { gap: 0.45rem; }
-    .notch-start .fact, .notch-end .fact { padding: 0.6rem; }
-    .decision-grid {
-      max-width: 84rem;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-      align-items: start;
-      gap: 1.8rem;
-    }
+    .hero h1 { font-size: clamp(2.45rem, 8.7vw, 3rem); max-width: 15ch; }
+    .hero-copy { padding-block: 1.55rem 1.25rem; }
+    .hero-kicker { margin-bottom: .85rem; font-size: .69rem; line-height: 1.4; }
+    .hero-line { margin-block: .85rem 1rem; line-height: 1.45; }
+    .hero-act { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); width: 100%; gap: .45rem; }
+    .btn-main, .btn-quiet { min-height: 48px; font-size: .82rem; padding: .65rem .7rem; gap: .3rem; }
+    .hero-photo figcaption { padding: .55rem .65rem; font-size: .76rem; gap: .3rem .6rem; }
+    .hero-proof { margin-top: .8rem; }
+    .hero-proof strong { font-size: clamp(1.5rem,6vw,1.85rem); }
+    .hero-proof div { padding-block: .65rem; }
+    .path, .courses, .practice, .hired, .campus, .faq-sec, .ask { padding-block: 2.75rem; }
+    .section-head > p, .section-head > div:last-child > p:not(.links) { font-size: 1rem; }
+    .course-grid { gap: 0; }
+    .course { grid-template-columns: minmax(0,31%) minmax(0,1fr); }
+    .course-thumb img { aspect-ratio: 1 / 1; }
+    .outcome-stat { align-items: center; gap: .8rem; }
+    .proof li + li { border-top: 1px solid rgb(255 255 255 / .25); padding-top: .9rem; }
   }
 </style>
