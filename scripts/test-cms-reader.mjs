@@ -37,7 +37,7 @@ try {
  run(root+'/node_modules/.bin/astro',['dev','--host','127.0.0.1','--port','4573','--ignore-lock'],{MARUTHI_CONTENT_API_URL:''});
  await ready(disabled+'/news/');
  let r=await fetch(disabled+'/news/');assert.equal(r.status,200);assert.match(await r.text(),/Maruthi Institutions news page/);
- r=await fetch(disabled+'/about/leadership/');assert.equal(r.status,200);assert.match(await r.text(),/Who leads the college/);
+ r=await fetch(disabled+'/about/leadership/');assert.equal(r.status,200);assert.match(await r.text(),/College leadership and the Trust/);
  r=await fetch(disabled+'/news/poly-event/');assert.equal(r.status,404);
  console.log('No-env existing leadership and new group news link verified');
 } finally { for(const child of children)child.kill('SIGTERM'); }

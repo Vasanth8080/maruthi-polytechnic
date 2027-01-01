@@ -6,7 +6,7 @@ const { inverse = false } = Astro.props;
 ---
 
 <a href="/" class:list={['logo', { inverse }]}>
-  <img src="/images/logos/polytechnic-200.webp" alt="" width="44" height="44" />
+  <img src="/images/logos/polytechnic-200.webp" alt="" width={inverse ? 64 : 44} height={inverse ? 64 : 44} />
   <span class="logo-text">
     <span class="logo-name">Maruthi</span>
     <span class="logo-sub">Polytechnic College</span>
@@ -52,7 +52,17 @@ const { inverse = false } = Astro.props;
   .inverse:hover {
     color: #fff;
   }
-  .inverse .logo-sub {
-    color: var(--lc-muted);
+  .inverse { gap: .8rem; align-items:center; }
+  .inverse img {
+    width: 64px; height: 64px; padding: 5px;
+    background: #f8fafb;
+    border: 1px solid var(--crest-sky);
+    border-radius: 3px;
   }
+  .inverse .logo-name { color: #fff; }
+  .inverse .logo-sub {
+    color: var(--lc-text);
+    line-height: 1.25;
+  }
+  .inverse:focus-visible { outline-color: var(--gold); }
 </style>

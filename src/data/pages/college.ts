@@ -166,7 +166,7 @@ export const collegePages: PageContent[] = [
     title: 'Vision & Mission',
     parent: about,
     description: 'The vision and mission of Maruthi Polytechnic College, Attur: practical, value-based technical education for rural students.',
-    heading: 'Our vision and mission',
+    heading: 'Vision and mission',
     lede: 'The aims of Maruthi Polytechnic College, summarised from its published vision and mission.',
     photo: photos.polyStudents,
     blocks: [
@@ -204,7 +204,7 @@ export const collegePages: PageContent[] = [
     title: 'Leadership',
     parent: about,
     description: `Leadership of Maruthi Polytechnic College: Principal ${principal?.name ?? ''} and the Maruthi Educational Trust.`,
-    heading: 'Who leads the college',
+    heading: 'College leadership and the Trust',
     lede: 'The college is run by the Maruthi Educational Trust. The Principal leads the teaching staff and the day-to-day work of the college.',
     photo: photos.polyGuidanceHall,
     blocks: [
@@ -244,7 +244,7 @@ export const collegePages: PageContent[] = [
     title: 'Faculty',
     parent: about,
     description: `Faculty of Maruthi Polytechnic College for ${aicteApproval.academicYear}: name, qualification, designation and experience as reported by the college, by branch.`,
-    heading: 'Meet the people who teach',
+    heading: 'Faculty by academic department',
     lede: `Meet the teaching staff for 2026–27. First-year subjects (English, Tamil, physics, chemistry and mathematics) are taught by the General Engineering department.`,
     photo: photos.polyComputerProgramming,
     primary: visit,
@@ -257,8 +257,8 @@ export const collegePages: PageContent[] = [
     path: '/campus-life/',
     title: 'Campus Life',
     description: 'Life at Maruthi Polytechnic College: NSS, Youth Red Cross, Red Ribbon Club, sports, industrial visits, alumni meets and hostel accommodation.',
-    heading: 'More than *classrooms*',
-    lede: 'Campus activities include sports, industrial visits and alumni meets.',
+    heading: 'Life on the Polytechnic campus',
+    lede: 'Sport, campus activities, industrial visits and accommodation are part of daily college life.',
     photo: photos.polyKabaddi,
     blocks: [
       {
@@ -266,7 +266,7 @@ export const collegePages: PageContent[] = [
         id: 'nss',
         title: 'National Service Scheme (NSS)',
         paras: [
-          'The National Service Scheme focuses on student community service. Ask the college about current activities.',
+          'The National Service Scheme focuses on student community service.',
         ],
         needs: ['poly-clubs'],
       },
@@ -277,7 +277,7 @@ export const collegePages: PageContent[] = [
         title: 'Youth Red Cross and Red Ribbon Club',
         items: [
           { title: 'Youth Red Cross (YRC)', text: '<span id="yrc"></span>Focuses on health awareness and community service.' },
-          { title: 'Red Ribbon Club (RRC)', text: '<span id="rrc"></span>Focuses on HIV/AIDS awareness and safe blood donation. Ask the college about current events.' },
+          { title: 'Red Ribbon Club (RRC)', text: '<span id="rrc"></span>Focuses on HIV/AIDS awareness and safe blood donation.' },
         ],
         needs: ['poly-clubs'],
       },
@@ -301,7 +301,7 @@ export const collegePages: PageContent[] = [
         variant: 'alt',
         paras: [
           `Hostel arrangements are provided for students of the polytechnic. ${hostel.separate} ${hostel.college}`,
-          'Before admission, ask the office about room availability, fees, meals and supervision.',
+          'Arrange residential accommodation with the admissions office. <a href="/facilities/#hostel">Hostel information</a> · <a href="/facilities/#transport">College bus routes</a>.',
         ],
       },
     ],
@@ -312,7 +312,7 @@ export const collegePages: PageContent[] = [
     title: 'Scholarships',
     parent: { label: 'Admissions', href: '/admissions/' },
     description: 'Scholarships diploma students at Maruthi Polytechnic College may be eligible for (AICTE Pragati and Saksham, Tamil Nadu schemes), Trust fee concessions and the documents you usually need.',
-    heading: 'Understand the support you may be eligible for',
+    heading: 'Scholarships and fee concessions',
     lede: 'Scholarships depend on the scheme rules, family income and other eligibility conditions. Ask the college office which application process applies to you.',
     photo: photos.polyLibrary,
     primary: { label: 'Ask about scholarships', href: '/contact/' },
@@ -399,7 +399,7 @@ export const collegePages: PageContent[] = [
     parent: disclosures,
     description: 'Statutory committees of Maruthi Polytechnic College: Anti-Ragging Committee and Squad, Grievance Redressal Committee, Internal Complaints Committee and SC/ST Committee.',
     heading: 'Statutory committees and reporting contacts',
-    lede: 'The committees listed below address ragging, student grievances, harassment complaints and SC/ST student support. Contact the college for the current committee members and direct reporting contacts.',
+    lede: 'Reporting contacts for ragging, student grievances, harassment complaints and SC/ST student support.',
     blocks: [
       {
         kind: 'prose',
@@ -445,7 +445,7 @@ export const collegePages: PageContent[] = [
           { label: 'Admissions', href: '/admissions/', text: 'Eligibility, documents and the admission steps.' },
         ],
       },
-      { kind: 'prose', title: 'Request additional institutional documents', paras: ['For the full mandatory disclosure record, contact the college office: approval and affiliation documents, student–faculty and cadre ratios, audited financial statements for the last three financial years, faculty service details, approved fees and refund policy, and current committee rosters. This page does not yet contain those documents.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
+      { kind: 'prose', title: 'Statutory disclosure record', paras: ['The verified information and documents published here form part of the college’s current statutory disclosure record. Additional required records are not yet published on this website.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
       officialSources,
     ],
     cta: { headline: 'Need an official document?', text: 'Tell us which document and academic year you need. The office can advise on availability.', primary: { label: 'Contact the office', href: '/contact/' } },

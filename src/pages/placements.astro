@@ -11,14 +11,14 @@ const reportedPlacements = verifiedPlacementYears.reduce((sum, year) => sum + ye
 ---
 
 <BaseLayout title="Placements" description="How many Maruthi Polytechnic College students were placed each year, which companies recruited them, and the source of each figure." crumbs={[{ label: 'Placements' }]}>
-  <PageHero title="Where our diploma students got *jobs*" lede="Placement counts and recruiting companies from published college records." image={photos.polyPlacementOffers.src} imageAlt={photos.polyPlacementOffers.alt} imageFrame="wide" imagePos="50% 60%" />
-  <Section tight srTitle="Placement results">
+  <PageHero title="Placement results, with the records" lede="Explore the latest reported placements, recruiting companies and earlier verified college records." image={photos.polyPlacementOffers.src} imageAlt={photos.polyPlacementOffers.alt} imageFrame="wide" imagePos="50% 60%" links={[{label:"Latest results",href:"#results"},{label:"About the figures",href:"#basis"},{label:"Campus recruitment",href:"#training"}]} />
+  <Section id="results" tight title="Latest placement results">
     <PlacementReport />
   </Section>
-  <Section title="About the placement figures">
-    <div class="prose"><p>The college report records 179 students placed in 2025–26. The {verifiedPlacementYears.length} selected academic years from 2014–15 to 2025–26 record {reportedPlacements.toLocaleString('en-IN')} placements in total. This is not a count of distinct students across all years. The table excludes years for which the figures are incomplete or do not agree. The counts are not placement rates or guarantees of employment.</p><p>Ask the placement team about roles in your preferred branch. If you want to continue studying, see <a href="/diploma-to-engineering/">the B.E./B.Tech lateral-entry route</a>.</p></div>
+  <Section id="basis" variant="alt" title="Understanding the reported figures">
+    <div class="prose"><p>The college report records 179 students placed in 2025–26. The {verifiedPlacementYears.length} selected academic years from 2014–15 to 2025–26 record {reportedPlacements.toLocaleString('en-IN')} placements in total. This is not a count of distinct students across all years. These are selected reporting years, not a complete annual series, placement rate or employment guarantee.</p><p>Ask the placement team about roles in your preferred branch. If you want to continue studying, see <a href="/diploma-to-engineering/">the B.E./B.Tech lateral-entry route</a>.</p></div>
   </Section>
-  <Section tight>
+  <Section title="Recruitment and college activity">
     <div class="grid grid-2">
       <figure class="ph"><img src={photos.polyAlumniMeet.src} alt={photos.polyAlumniMeet.alt} loading="lazy" /><figcaption>Alumni Meet 2024</figcaption></figure>
       <figure class="ph"><img src={photos.polyCampusInterview.src} alt={photos.polyCampusInterview.alt} loading="lazy" /><figcaption>A campus interview on the polytechnic campus</figcaption></figure>
@@ -26,7 +26,7 @@ const reportedPlacements = verifiedPlacementYears.reduce((sum, year) => sum + ye
       <figure class="ph"><img src={polyWork.visitTurbo.src} alt={polyWork.visitTurbo.alt} loading="lazy" /><figcaption>Industrial visit to Turbo Energy, one of the recruiters, 2026</figcaption></figure>
     </div>
   </Section>
-  <Section variant="alt" title="How the placement cell helps">
+  <Section id="training" variant="alt" title="Preparing for employment or further study">
     <div class="grid grid-3">
       <div class="card"><h3>Preparation</h3><p>Aptitude practice, interview skills and resume support in the final year.</p></div>
       <div class="card"><h3>Campus drives</h3><p>Companies visit campus to test and interview eligible students.</p></div>

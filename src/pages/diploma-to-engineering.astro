@@ -43,12 +43,13 @@ const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q
   jsonLd={faqJsonLd(lateralFaqs)}
 >
   <PageHero
-    title="Apply for B.E./B.Tech in the *second year* with your diploma marks"
+    title="From a diploma to B.E. or B.Tech"
     lede="Eligible diploma holders can apply for direct second-year B.E./B.Tech admission. Tamil Nadu ranks eligible applicants using their diploma average, not Class 12 marks; a seat depends on counselling and availability."
     primary={{ label: 'Compare 2025 admission marks', href: '#marks' }}
     secondary={{ label: 'Plan it with us on WhatsApp', href: planUrl }}
     image={photos.polyStudents.src}
     imageAlt={photos.polyStudents.alt}
+    links={[{label:"Marks checker",href:"#marks"},{label:"Where students went",href:"#our-students"},{label:"Plan your route",href:"#plan"},{label:"FAQs",href:"#faq"}]}
   />
 
   <Section id="marks" title="Compare 2025 lateral-entry admission marks" intro={`To apply you need an average of ${le.minimum.general}%, or ${le.minimum.reserved}% for BC (including BC Muslim), MBC/DNC and SC/SCA/ST applicants. Other conditions, including nativity, apply. Compare the 2025 historical data below.`}>

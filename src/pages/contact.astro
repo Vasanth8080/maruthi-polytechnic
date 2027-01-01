@@ -8,8 +8,8 @@ import { site, whatsappUrl } from '../data/site';
 ---
 
 <BaseLayout title="Contact" description="Contact Maruthi Polytechnic College, NH 79, Manivizhundhan South, Thalaivasal, Attur, Salem. Admissions phone, WhatsApp, email and directions." crumbs={[{ label: 'Contact' }]}>
-  <PageHero title="*Visit*, call or message us" lede="The college is on NH 79 near Attur, on the Maruthi campus. Call or WhatsApp to arrange a visit and see the labs." image={photos.campusAerialWide.src} imageAlt={photos.campusAerialWide.alt} imageFrame="wide" />
-  <Section tight srTitle="Ways to reach us">
+  <PageHero title="Visit, call or message the college" lede="The college is on NH 79 near Attur, on the Maruthi campus. Call or WhatsApp to arrange a visit and see the labs." image={photos.campusAerialWide.src} imageAlt={photos.campusAerialWide.alt} imageFrame="wide" links={[{label:"Contact details",href:"#reach"},{label:"Map",href:"#map"},{label:"Enquiry",href:"#enquire"}]} />
+  <Section id="reach" tight title="Contact and directions">
     <div class="grid grid-3">
       <div class="card">
         <h3>Visit</h3>
@@ -26,7 +26,7 @@ import { site, whatsappUrl } from '../data/site';
         <ul class="plain">
           {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
         </ul>
-        <p class="muted">{site.officeHours}</p>
+        <p><a class="link-arrow" href={`tel:${site.transportPhone.tel}`}>Transport desk: {site.transportPhone.display}</a></p>
       </div>
       <div class="card">
         <h3>Message</h3>
@@ -45,7 +45,7 @@ import { site, whatsappUrl } from '../data/site';
       </div>
     </div>
   </Section>
-  <Section tight>
+  <Section id="map" tight srTitle="Campus map">
     <div class="map">
       <iframe
         title="Map showing Maruthi Polytechnic College, Manivizhundhan South, Attur"
@@ -54,7 +54,7 @@ import { site, whatsappUrl } from '../data/site';
         referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </Section>
-  <Section variant="alt" title="Ask about admission">
+  <Section id="enquire" variant="alt" title="Ask about admission">
     <div style="max-width:48rem"><EnquiryForm /></div>
   </Section>
 </BaseLayout>
@@ -118,9 +118,5 @@ import { site, whatsappUrl } from '../data/site';
     height: 100%;
     border: 0;
     display: block;
-  }
-  .muted {
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
   }
 </style>

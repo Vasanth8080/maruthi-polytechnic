@@ -32,9 +32,10 @@ const rows = [
     secondary={{ label: 'Compare the six branches', href: '/programmes/' }}
     image={photos.polyElectronicsBench.src}
     imageAlt={photos.polyElectronicsBench.alt}
+    links={[{label:"Compare routes",href:"#compare"},{label:"Does it suit you?",href:"#fit"},{label:"Placement records",href:"#results"}]}
   />
 
-  <Section title="The two routes side by side">
+  <Section id="compare" title="Two routes to an engineering degree">
     <div class="table-wrap">
       <table class="cmp">
         <thead><tr><td></td><th scope="col">Diploma, then B.E.</th><th scope="col">Class 11 and 12, then B.E.</th></tr></thead>
@@ -48,18 +49,18 @@ const rows = [
     <p class="fine">B.E. rules here are for {lateralEntry.year}. Admission depends on marks and available seats. <a href="/diploma-to-engineering/#marks">See the marks engineering colleges accepted last year</a></p>
   </Section>
 
-  <Section variant="alt" title="A diploma is a good fit if you">
+  <Section id="fit" variant="alt" title="Is a diploma right for you?">
     <ul class="checklist prose">
       <li>learn better by making, testing and repairing things than from books alone</li>
       <li>want a qualification you can work with in three years, and still have B.E. ahead of you</li>
       <li>do better with steady work through the year than with one big exam</li>
       <li>already know you like machines, electricity, electronics, vehicles, computers or construction</li>
     </ul>
-    <p class="other">If you want medicine, arts, commerce or pure science, or you are not yet sure about engineering, Class 11 and 12 is the better choice.</p>
+    <p class="other">If you want medicine, arts, commerce or pure science, or you are not yet sure about engineering, Class 11 and 12 may offer a wider set of options.</p>
   </Section>
 
   {latest && (
-    <Section title={`${latest.placedStudents} of our diploma students were placed in ${latest.academicYear}`}>
+    <Section id="results" title={`${latest.placedStudents} of our diploma students were placed in ${latest.academicYear}`}>
       <p class="prose">{latest.recruiters.map((r) => `${r.name} (${r.placed})`).join(', ')}.</p>
       <p><a class="link-arrow" href="/placements/">See published placement records</a></p>
     </Section>

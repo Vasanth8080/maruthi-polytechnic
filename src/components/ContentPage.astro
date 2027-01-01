@@ -25,6 +25,8 @@ const { page } = Astro.props;
 const phone = site.primaryPhone;
 const title = page.title ?? page.heading;
 const crumbs = [...(page.parent ? [page.parent] : []), { label: title }];
+const blockId = (b: PageContent['blocks'][number], i: number) => b.id ?? (b.title ? 'section-' + (i+1) : undefined);
+const links = page.blocks.flatMap((b,i)=> b.title && blockId(b,i) && !['sources','needs','admissionBanner','contact'].includes(b.kind) ? [{label:b.title,href:'#'+blockId(b,i)}] : []).slice(0,5);
 const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions team can answer it by phone or WhatsApp.', primary: { label: 'Admission enquiry', href: '/admissions/#enquire' }, secondary: { label: 'Visit campus', href: '/contact/' } };
 
 ---
@@ -47,12 +49,13 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
     imageCaption={page.photoCaption}
     primary={page.primary}
     secondary={page.secondary}
+    links={links}
   />
 
   {
     page.blocks.map((b, i) => {
       const variant = b.variant ?? 'default';
-      const head = { id: b.id, title: b.title, intro: b.intro, variant, tight: i === 0 && !b.title, srTitle: ['cards', 'links'].includes(b.kind) ? title : undefined };
+      const head = { id: blockId(b,i), title: b.title, intro: b.intro, variant, tight: i === 0 && !b.title, srTitle: ['cards', 'links'].includes(b.kind) ? title : undefined };
       switch (b.kind) {
         case 'prose':
           return (
@@ -64,7 +67,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'cards':
           return (
             <Section {...head}>
-              <div class:list={['grid', `grid-${b.cols ?? 3}`]}>
+              <div class:list={['grid', `grid-${b.cols ?? 3}`, b.items.some(c=>c.photo) ? 'feature-deck' : 'info-list']}>
                 {b.items.map((c) => (
                   <div class:list={['card', { 'card--link': c.href }]}>
                     {c.photo && <div class="card-img"><FramedPhoto photo={c.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" /></div>}
@@ -102,7 +105,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           );
         case 'split':
           return (
-            <Section variant={variant}>
+            <Section variant={variant} id={blockId(b,i)}>
               <div class:list={['split', 'split--even', { 'split--reverse': b.reverse }]}>
                 <FramedPhoto photo={b.photo} />
                 <div class="reveal">
@@ -141,7 +144,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           return rows.length || pendingRows.length || (showPending && b.needs?.length) ? (
             <Section {...head}>
               {rows.length > 0 && (
-                <div class="table-wrap">
+                <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
                   <table>
                     <tbody>
                       {rows.map((r) => (
@@ -166,7 +169,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'table':
           return (
             <Section {...head}>
-              <div class="table-wrap">
+              <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
                 <table>
                   <thead>
                     <tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr>
@@ -211,7 +214,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'links':
           return (
             <Section {...head}>
-              <div class="grid grid-3">
+              <div class="resource-list">
                 {b.items.map((l) => (
                   <div class="card card--link">
                     <h3>
@@ -281,7 +284,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           return (
             <Section {...head}>
               {items.length ? (
-                <div class="table-wrap">
+                <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
                   <table>
                     <thead>
                       <tr>
@@ -312,7 +315,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           const items = publishable(downloads).filter((d) => d.institution === 'polytechnic');
           return (
             <Section {...head}>
-              <div class="table-wrap">
+              <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
                 <table>
                   <thead>
                     <tr>

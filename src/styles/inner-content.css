@@ -1,0 +1,47 @@
+/* Applied only to non-pilot inner-page bodies; nothing here styles the homepage. */
+.inner-content main .section{padding-block:clamp(1.8rem,3.5vw,3.4rem)}
+.inner-content main .section--tight{padding-block:clamp(1.4rem,2.6vw,2.5rem)}
+.inner-content main .section:not(.section--alt):not(.section--navy){background:var(--surface)}
+.inner-content main .section-head{max-width:72ch;margin-bottom:clamp(.9rem,2vw,1.5rem)}
+.inner-content main .section-head p{font-size:var(--fs-base);max-width:70ch}
+.inner-content main h2{font-size:clamp(1.65rem,1.2rem + 1.3vw,2.65rem);font-variation-settings:'wdth' 85;line-height:1.13;letter-spacing:-.025em;color:var(--crest);margin-bottom:.55rem}
+.inner-content main h3{font-size:clamp(1.08rem,.95rem + .5vw,1.4rem);font-variation-settings:'wdth' 90;line-height:1.22;color:var(--ink);margin-bottom:.45rem}
+.inner-content main :is(.on-dark,.section--navy) :is(h2,h3){color:var(--on-crest)}
+.inner-content main .prose{max-width:72ch}
+.inner-content main .section p:not(.notice){text-wrap:pretty}
+.inner-content main .section .card{border-top:2px solid var(--crest);min-width:0;overflow-wrap:anywhere}
+.inner-content main .section .card h3 a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.inner-content main .section .card .card-img{overflow:hidden}
+.inner-content main .section .card .card-img img{object-fit:cover}
+.inner-content main .section .table-wrap{max-width:100%;border:1px solid var(--line);border-top:3px solid var(--crest)}
+.inner-content main .section .table-wrap table thead th{background:var(--crest);color:var(--on-crest);font-size:var(--fs-sm)}
+.inner-content main .section .table-wrap table td,.inner-content main .section .table-wrap table th[scope='row']{overflow-wrap:anywhere}
+.inner-content main .section .table-wrap table tbody tr:nth-child(even){background:var(--paper)}
+.inner-content main .section .record-table{overflow:auto}
+.inner-content main .section .record-table:focus-visible{outline:3px solid var(--crest);outline-offset:3px}
+.inner-content main .section .split{gap:clamp(1.2rem,3vw,3rem)}
+.inner-content main .section .split figure{margin:0}
+.inner-content main .section .feature-deck{gap:1.25rem}
+.inner-content main .section .feature-deck .card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--crest);padding:1rem}
+.inner-content main .section .feature-deck .card .card-img{margin:-1rem -1rem .85rem}
+.inner-content main .section .info-list{gap:0 1.5rem;border-block:1px solid var(--line)}
+.inner-content main .section .info-list .card{border-top:0;border-bottom:1px solid var(--line);padding:1.15rem 0}
+.inner-content main .section .resource-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:0 1.5rem;border-top:2px solid var(--crest)}
+.inner-content main .section .resource-list .card{padding:1rem 0;border-top:0;border-bottom:1px solid var(--line)}
+.inner-content main .section .resource-list a{min-height:44px;display:inline-flex;align-items:center}
+.inner-content main .section .steps li{padding-block:.7rem}
+.inner-content main .section .sources{border-top:2px solid var(--crest);padding-top:.8rem}
+.inner-content main .cta-band{padding-block:clamp(1.5rem,3vw,3rem)}
+.inner-content main .cta-band h2{color:var(--ink);font-size:clamp(1.7rem,1.5rem + 1vw,2.5rem);max-width:26ch}
+.inner-content[data-page-kind='reading'] main .section .prose{max-width:74ch;margin-inline:auto}
+.inner-content[data-page-kind='reading'] main .section .container>.link-arrow{display:block;max-width:74ch;margin-inline:auto}
+.inner-content[data-page-kind='disclosure'] main .section .table-wrap{background:var(--surface)}
+.inner-content[data-page-kind='disclosure'] main .section .table-wrap table{font-size:var(--fs-sm)}
+.inner-content[data-page-kind='disclosure'] main .section .table-wrap table tbody th[scope='row']{font-weight:650}
+@media(max-width:720px){
+  .inner-content main .section .resource-list,.inner-content main .section .info-list{grid-template-columns:1fr}
+  .inner-content main .section .grid{gap:1rem}
+  .inner-content main h2{font-size:clamp(1.55rem,6vw,2rem)}
+  .inner-content main .section .table-wrap{overscroll-behavior-inline:contain}
+  .inner-content main .section .table-wrap :is(th,td){padding:.6rem}
+}

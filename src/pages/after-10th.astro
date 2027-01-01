@@ -9,8 +9,14 @@ import { photos } from '../data/media';
 ---
 
 <BaseLayout title="Diploma after Class 10" description="Can I join a diploma after Class 10? Yes, a three-year engineering diploma at Maruthi Polytechnic College. Eligibility, branches and what comes next." crumbs={[{ label: 'After Class 10' }]}>
-  <PageHero title="Yes, you can start *engineering* right after Class 10" lede="A three-year diploma lets you learn a technical trade in depth, earn a recognised qualification, and choose between a job or an engineering degree afterwards." primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} image={photos.polySurveying.src} imageAlt={photos.polySurveying.alt} />
-  <Section title="An engineering ambition can start here" intro="If you enjoy understanding machines, computers, buildings or electrical systems, the diploma lets you start learning those subjects after Class 10 rather than waiting until college.">
+  <PageHero title="Start engineering after Class 10" lede="A three-year diploma lets you learn a technical trade in depth, earn a recognised qualification, and choose between a job or an engineering degree afterwards." primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} image={photos.polySurveying.src} imageAlt={photos.polySurveying.alt} links={[{label:"Eligibility",href:"#eligibility"},{label:"Study plan",href:"#study"},{label:"Choose a branch",href:"#branches"},{label:"After graduation",href:"#next"}]} />
+  <Section id="eligibility" title="Who can apply?">
+    <div class="prose">
+      <ul class="checklist"><li>Pass in SSLC / Class 10 or an equivalent examination.</li><li>No upper age limit.</li><li>No entrance exam needed. Admission follows the government norms for the academic year.</li></ul>
+      <p style="margin-top:1rem"><a class="link-arrow" href="/admissions/#eligibility">Full eligibility details</a></p>
+    </div>
+  </Section>
+  <Section title="Why take a diploma route?" intro="Choose a course that suits your interests, with practical learning, a recognised diploma and options after graduation.">
     <div class="grid grid-3">
       <div class="card"><h3>A technical qualification at the end of three years</h3><p>Alongside engineering fundamentals, develop skills through practical work and projects.</p></div>
       <div class="card"><h3>Keep the degree route open</h3><p>With a diploma, you can apply to enter the second year of B.E./B.Tech through lateral entry. Your diploma marks matter.</p><a class="link-arrow" href="/diploma-to-engineering/#marks">Explore past admission cutoffs</a></div>
@@ -18,7 +24,7 @@ import { photos } from '../data/media';
     </div>
     <p><a class="link-arrow" href="/why-diploma/">Compare the diploma and Class 11 routes</a></p>
   </Section>
-  <Section variant="alt" title="How it works">
+  <Section id="study" variant="alt" title="How study works across three years">
     <ol class="steps">
       <li><strong>Year 1: Foundations</strong><span>Maths, science, English, drawing, workshop and computer skills. The first year is the same for every branch.</span></li>
       <li><strong>Year 2: Your branch</strong><span>Core subjects and labs for the branch you chose.</span></li>
@@ -26,16 +32,11 @@ import { photos } from '../data/media';
     </ol>
     <p class="fine" style="margin-top:1.25rem">From the <a href="https://dte.tn.gov.in/diploma-syllabus" target="_blank" rel="noopener">State syllabus, Regulation 2023</a>. Each branch page lists its subjects.</p>
   </Section>
-  <Section title="Who is eligible?">
-    <div class="prose">
-      <ul class="checklist"><li>Pass in SSLC / Class 10 or an equivalent examination.</li><li>No upper age limit.</li><li>No entrance exam needed. Admission follows the government norms for the academic year.</li></ul>
-      <p style="margin-top:1rem"><a class="link-arrow" href="/admissions/#eligibility">Full eligibility details</a></p>
-    </div>
-  </Section>
-  <Section variant="alt" title="Pick a branch">
+
+  <Section id="branches" variant="alt" title="Choose a diploma branch">
     <div class="grid grid-3">{diplomaBranches.map((b) => <ProgrammeCard title={b.shortName} descriptor={b.descriptor} href={b.url} />)}</div>
   </Section>
-  <Section title="After the diploma">
+  <Section id="next" title="After the diploma">
     <div class="grid grid-2">
       <div class="card"><h3>Start working</h3><p>Technician, supervisor and service roles in manufacturing, power, electronics, automobile and construction.</p></div>
       <div class="card"><h3>Continue to engineering</h3><p>Eligible diploma holders can apply for lateral entry into the second year of B.E./B.Tech.</p><a class="link-arrow" href="/diploma-to-engineering/">Diploma to Engineering</a></div>
