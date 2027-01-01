@@ -34,7 +34,7 @@ export type Block =
   | (BlockBase & { kind: 'links'; items: { label: string; href: string; text?: string }[] })
   | (BlockBase & { kind: 'sources'; items: { label: string; href: string; note?: string }[] })
   | (BlockBase & { kind: 'needs' })
-  | (BlockBase & { kind: 'contact'; text?: string; whatsappText?: string })
+  | (BlockBase & { kind: 'contact'; text?: string; whatsappText?: string; phone?: 'transport' })
   | (BlockBase & { kind: 'placements'; compact?: boolean })
   | (BlockBase & { kind: 'transport' })
   | (BlockBase & { kind: 'downloads' })

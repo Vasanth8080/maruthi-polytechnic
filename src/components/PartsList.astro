@@ -31,7 +31,7 @@ const rows = diplomaBranches.map((b) => {
         <li class="row" data-photo={r.photo.src} data-alt={r.photo.alt} data-active={i === 0 ? '' : undefined}>
           <span class="code">{r.code}</span>
           <a class="name" href={r.b.url}>{r.b.officialName.replace('Diploma in ', '')}</a>
-          <span class="num seats"><b>{r.o.intake}</b><small>up to {r.o.lateral} in <span class="keep-year">year 2</span></small></span>
+          <span class="num seats"><b>{r.o.intake}</b><small>up to {r.o.lateral} extra in <span class="keep-year">year 2</span></small></span>
           <span class="num labs"><b>{r.o.labs.length}</b><small>labs</small></span>
           <span class="what">{detail === 'project' ? r.o.project.title : detail === 'labs' ? `Labs include ${r.o.labs.slice(0,2).map(l=>l.replace(/\s*\(.*\)$/, '')).join(' and ')}.` : r.b.interest}</span>
           <img class="row-photo" src={r.photo.src} alt="" loading="lazy" decoding="async" width="640" height="480" />

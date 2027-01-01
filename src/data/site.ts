@@ -52,6 +52,7 @@ export const site = {
   },
   phones: [{ label: 'Admissions', display: admissionsPhone.display, tel: admissionsPhone.tel }, { label: 'General enquiries', display: '+91 98438 08104', tel: '+919843808104' }],
   primaryPhone: admissionsPhone,
+  transportPhone: { display: '+91 96552 19493', tel: '+919655219493' },
   whatsapp: admissionsPhone.whatsapp,
   whatsappDisplay: '+91 98438 08104',
   // Current Trust office email until the college's own address is confirmed.

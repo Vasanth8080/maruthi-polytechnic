@@ -16,7 +16,7 @@ export const polytechnicAdmissions: AdmissionInfo = {
       route: 'After Class 12 (direct second year, 2 years)',
       detail: 'A pass in HSC (Class 12), including a pass in at least three subjects from the DoTE list for the admission year. No age limit. See our <a href="/after-12th/#eligibility">After Class 12 page</a>.',
     },
-    { route: 'After ITI (direct second year, 2 years)', detail: 'A pass in SSLC (Class 10) and a two-year ITI course. No age limit. Ask the office which branches your ITI trade qualifies for.' },
+    { route: 'After ITI (direct second year, 2 years)', detail: 'A pass in SSLC (Class 10) and a two-year ITI course. No age limit. Ask the office about the current DoTE rules and branch availability.' },
   ],
   documents: ['SSLC mark sheet', 'HSC mark sheet (Class 12 applicants)', 'ITI certificate (ITI applicants)', 'Transfer certificate (TC)', 'Community certificate, where applicable'],
   steps: [
