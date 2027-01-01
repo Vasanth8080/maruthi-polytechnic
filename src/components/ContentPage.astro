@@ -248,7 +248,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
               <div class="prose">
                   {b.text && <p set:html={b.text} />}
                   <div class="btn-row">
-                    <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+                    <a class="btn btn--secondary" href={`tel:${(b.phone === 'transport' ? site.transportPhone : phone).tel}`}>Call {(b.phone === 'transport' ? site.transportPhone : phone).display}</a>
                     <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText)} target="_blank" rel="noopener">WhatsApp us</a>
                   </div>
               </div>
@@ -295,7 +295,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
                         <tr>
                           <td>{r.route}</td>
                           <td>{r.areas.join(', ')}</td>
-                          <td>{r.contact}</td>
+                          <td><a href={`tel:${r.contact.replace(/\s/g, '')}`}>{r.contact}</a></td>
                         </tr>
                       ))}
                     </tbody>

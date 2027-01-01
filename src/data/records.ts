@@ -169,6 +169,23 @@ export const placementYears: PlacementYear[] = [
     source: webSrc,
     status: 'VERIFIED',
   },
+  {
+    academicYear: '2014–15',
+    placedStudents: 235,
+    recruiters: [
+      { name: 'Hyundai Motors Pvt Ltd, Chennai', placed: 30 },
+      { name: 'Sakthi Auto Components Ltd, Perundurai', placed: 40 },
+      { name: 'Iljin Automotive Pvt Ltd, Chennai', placed: 26 },
+      { name: 'Delphi (TVS) India Ltd, Chennai', placed: 83 },
+      { name: 'Brakes India Ltd, Chennai', placed: 18 },
+      { name: 'WABCO India Pvt Ltd, Chennai', placed: 8 },
+      { name: 'HCL Service, Chennai', placed: 1 },
+      { name: 'HCL, Andromeda and High Tech India Pvt Ltd (combined row)', placed: 20 },
+      { name: 'Gestamp Automotive Chennai Pvt Ltd, Sriperumbudur', placed: 9 },
+    ],
+    source: 'College placement table (legacy website 2014–15 report, checked 1 January 2027)',
+    status: 'VERIFIED',
+  },
 ];
 
 /** Group-level stats. Every stat MUST have a context (year) and source. */
@@ -180,7 +197,32 @@ export const news: NewsItem[] = [];
 
 export const stories: Story[] = [];
 
-export const transportRoutes: TransportRoute[] = [];
+/** Selected routes from the Trust office’s 30 Dec 2026 route list (shared across the group). Buses 22 and 23 are omitted pending the Trust's route-number correction. Confirm all stops and pickup times with the transport desk. */
+export const transportRoutes: TransportRoute[] = [
+  { institution: 'polytechnic', route: 'Bus 1', areas: ['Kondayampalli', 'Sentharappatti', 'Koodamalai', '74 Krishnapuram', 'Anayampatti', 'Gangavalli', 'Pallakkadu', 'Manjini', 'Valkaradu', 'Attur'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 2', areas: ['Kallanatham', 'Unathur', 'Siruvachur', 'Anna Nagar', 'Navakkurichi', 'Pattuthurai', 'Thalaivasal'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 3', areas: ['Elavur', 'Melur', 'Varathappanur', 'Thorasalur', 'Ulagiyanallur', 'Amankalathur', 'Esanthai', 'Pethanur', 'Chinnasalem', 'Ammaiyagaram'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 4', areas: ['Kadambur', 'Pungavadi', 'Paithur', 'Kudagu', 'Attur Gandhi Park', 'Attur'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 9', areas: ['Manmalai', 'Sellampattu', 'Kosappadi', 'Arasampattu', 'Poottai', 'Sankarapuram', 'Moorarpalayam', 'Alathur', 'Mamanthur', 'Kallakurichi', 'Thatchur', 'Indhili', 'Ulagankathan', 'Kaniyamoor'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 14', areas: ['Maravanatham', 'Thodankulam', 'Thagarai', 'Nagakuppam', 'Pandiyankuppam', 'Elavadi', 'Moongilpadi', 'Poosappadi', 'Melnariyappanur', 'Thenponparappi', 'Selliyampalayam', 'Puthur'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 15', areas: ['Pallakkadu', 'Elango Nagar', 'Uthamedu', 'Sivagangaipuram', 'Vanniyapuram', 'Kalpaganur', 'Ramanaickenpalayam', 'Thannankudipalayam', 'Ammasamuthiram', 'Attur Bypass', 'Ammampalayam', 'Gandhipuram'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 19', areas: ['Muttal', 'Poomarathupatti', 'Kallathumedu', 'Puthupalam', 'Manivizhundan North Puthur', 'Kumarapalayam', 'Manivizhundan South Puthur', 'Samiyarkinaru', 'Sarvoy'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 20', areas: ['Govindhampalayam', 'Kambalimedu', 'Ayyanarpalayam', 'Odaikadu', 'Veppampoondi', 'Agaram', 'Thalaivasal'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 21', areas: ['M. Puthur', 'Kothanur', 'Pattakurichi', 'V. Mottur', 'Vallimathuram', 'Karunthalakurichi', 'V. Mamanthur', 'Velluvadi', 'Kariyanur', 'Googaiyur', 'Pakkampadi', 'Periyeri', 'Nathakkarai'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 24', areas: ['Idaya College', 'Thottapadi', 'Alambalam', 'Veerapayangaram', 'Kural', 'Kalasamuthiram', 'Thagamtheerthapuram', 'Vasudevanur', 'V. Kootroad'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 25', areas: ['Navalur', 'Periyapunalvasal', 'Thenkumarai', 'Vadakumarai', 'Sarvoy'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 26', areas: ['Ariyapalayam', 'Kalarampatti', 'Thennampillaiyur', 'Thalavaipatti', 'Palaniyapuri', 'Narasingapuram', 'Vinayagapuram', 'Gandhi Silai', 'Manthaveli', 'Kollampattarai', 'Leigh Bazaar'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 27', areas: ['Uppu Odai', 'Kallanatham', 'Settlement', 'Muttal', 'N.K. Colony', 'Ayarpadi', 'Muyalkaradu', 'Periyar Nagar', 'Kattukottai', 'Ajish Nagar'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 28', areas: ['Manjini', 'Valayamadevi', 'Vadachennimalai', 'Sadhasivapuram', 'Sarvoy', 'Sarvoy Pudhur', 'Samiyarkinaru'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 29', areas: ['Deviyakurichi', 'Deviyakurichi Erikkarai'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 32', areas: ['Thammampatti', 'Nayakkenpatti', 'Somampatti', 'Keeripatti', 'Arasanatham', 'Malliyakarai', 'Eachampatti', 'Mottur', 'Thandavarayapuram', 'Housing Board'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 33', areas: ['Thumbal', 'Edayappati', 'Thandanur', 'Ramanathapuram', 'Belur', 'Thukkiyampalayam', 'Valappadi', 'Periyakrishnapuram', 'P.G. Palayam', 'Manakkadu', 'Gandhi Nagar', 'P.N. Palayam', 'Kalichettiyur', 'Kothampadi', 'Mullaivadi'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 35', areas: ['Nallur Colony', 'Rajagopalapuram', 'Nathakkadu', 'Kilakkurajapalayam', 'Noothappoor', 'Pagadapadi', 'Vellaiyur', 'Puliyankurichi', 'Sitheri', 'Aragalur', 'T. Puthur', 'Union Office'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 36', areas: ['Poolambadi', 'Kallappatti', 'Udumpiyam', 'Nallur', 'Veeraganur', 'Ramanathapuram', 'Eluppanatham', 'Odaikadu', 'Kamakkapalayam'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 38', areas: ['Deviyakurichi'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 39', areas: ['Eriyur', 'Orathur', 'Asakalathur', 'Adari', 'Vinayanthal', 'Mangalur', 'Kudikadu', 'Siruppakkam', 'Arasangudi', 'Keelkuppam', 'Nainarapalayam', 'V. Alambalam', 'V. Kootroad'], contact: '+91 96552 19493', status: 'VERIFIED' },
+  { institution: 'polytechnic', route: 'Bus 40', areas: ['Othiyathur', 'Naduvalur', 'Thedavur', 'Anayampatti Pudhur', 'Chinnapunalvasal', 'Periyapunalvasal', 'Sathappadi', 'Thenkumarai', 'Vadakumarai', 'Sarvoy', 'Sarvoy Pudhur'], contact: '+91 96552 19493', status: 'VERIFIED' },
+];
 
 /** Trust founding facts — used on Our Story and Milestones. */
 export const trustFacts = {

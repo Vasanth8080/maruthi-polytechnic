@@ -5,6 +5,8 @@ import Section from '../components/Section.astro';
 import PlacementReport from '../components/PlacementReport.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { photos, polyWork } from '../data/media';
+import { verifiedPlacementYears } from '../lib/placements';
+const reportedPlacements = verifiedPlacementYears.reduce((sum, year) => sum + year.placedStudents, 0);
 
 ---
 
@@ -14,7 +16,7 @@ import { photos, polyWork } from '../data/media';
     <PlacementReport />
   </Section>
   <Section title="About the placement figures">
-    <div class="prose"><p>The college report records 179 students placed in 2025–26. The table covers selected academic years; 2023–24 and 2024–25 are not included. The counts are not placement rates or guarantees of employment.</p><p>Ask the placement team about roles in your preferred branch. If you want to continue studying, see <a href="/diploma-to-engineering/">the B.E./B.Tech lateral-entry route</a>.</p></div>
+    <div class="prose"><p>The college report records 179 students placed in 2025–26. The {verifiedPlacementYears.length} selected academic years from 2014–15 to 2025–26 record {reportedPlacements.toLocaleString('en-IN')} placements in total. This is not a count of distinct students across all years. The table excludes years for which the figures are incomplete or do not agree. The counts are not placement rates or guarantees of employment.</p><p>Ask the placement team about roles in your preferred branch. If you want to continue studying, see <a href="/diploma-to-engineering/">the B.E./B.Tech lateral-entry route</a>.</p></div>
   </Section>
   <Section tight>
     <div class="grid grid-2">

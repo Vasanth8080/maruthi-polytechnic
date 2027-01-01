@@ -1,14 +1,13 @@
 import type { Verified } from './types';
-import { site } from './site';
+import { hostel } from './hostel';
 
 interface Faq {
   q: string;
   a: Verified<string>;
 }
 const ok = (value: string, source: string): Verified<string> => ({ value, status: 'VERIFIED', source });
-const phone = site.primaryPhone.display;
 const bus = ok(
-  `Maruthi runs its own buses to the towns and villages around. Tell us your area by WhatsApp or on ${phone} and we will say whether a bus stops near you.`,
+  `Maruthi runs buses from nearby towns and villages. See the College buses section under Labs & Workshops, or call the transport desk on +91 96552 19493 to confirm your stop and pickup time.`,
   'College office transport information',
 );
 
@@ -23,7 +22,7 @@ export const polytechnicFaqs: Faq[] = [
   {
     q: 'I have finished ITI. Where do I start?',
     a: ok(
-      'With Class 10 and a two-year ITI qualification you can apply to join the second year directly. Which branch you can choose depends on your trade.',
+      'With Class 10 and a two-year ITI qualification, you can apply to join the second year directly. AICTE permits eligible ITI graduates to apply to engineering diploma branches; check the current DoTE rules and seat availability with the office.',
       'src/data/admissions.ts (DoTE rules)',
     ),
   },
@@ -35,6 +34,7 @@ export const polytechnicFaqs: Faq[] = [
     ),
   },
   { q: 'Is there a college bus near me?', a: bus },
+  { q: 'Is there hostel accommodation?', a: ok(`${hostel.separate} ${hostel.college} Ask the office about room availability, fees, meals and supervision.`, hostel.source) },
   {
     q: 'What should I bring for admission?',
     a: ok(
