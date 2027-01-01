@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHeader from './PilotHeader.astro';
 import EnquiryForm from './EnquiryForm.astro';
-import CtaLinks from './CtaLinks.astro';
 import { polytechnicAdmissions as a } from '../data/admissions';
 import { photos } from '../data/media';
 import { site, whatsappUrl } from '../data/site';
@@ -12,8 +11,8 @@ interface Props { secondary?: {label:string;href:string}; }
 const { secondary } = Astro.props;
 const entries=[
   {title:'After Class 10',label:'First year · 3 years',href:'/after-10th/',detail:a.eligibility[0].detail},
-  {title:'After Class 12',label:'Direct second year · 2 years',href:'/after-12th/',detail:a.eligibility[1].detail},
-  {title:'After ITI',label:'Direct second year · 2 years',href:'/after-iti/',detail:a.eligibility[2].detail},
+  {title:'After Class 12',label:'Direct second year · 2 years',href:'/after-12th/',detail:a.eligibility[1].detail.replace(/ See our <a[^>]+>After Class 12 page<\/a>\./,'')},
+  {title:'After ITI',label:'Direct second year · 2 years',href:'/after-iti/',detail:a.eligibility[2].detail.replace('Ask the office about the current DoTE rules and branch availability.','Eligibility and branch availability follow current DoTE rules.')},
 ];
 ---
 <BaseLayout title="Admissions" description="How to join Maruthi Polytechnic College: eligibility after Class 10, Class 12 or ITI, documents and admission steps." crumbs={[{label:'Admissions'}]} eligibilityHref="#eligibility">
@@ -21,7 +20,7 @@ const entries=[
   <div class="pilot-page">
     <section class="pilot-section paper" id="eligibility">
       <div class="container"><h2>Choose your entry route</h2><p class="intro">What you have already studied determines which year you can apply to.</p>
-        <div class="entry-list">{entries.map((e)=><article><div class="entry-route"><h3>{e.title}</h3><span>{e.label}</span></div><p set:html={e.detail}/><a class="link-arrow" href={e.href}>Entry details</a></article>)}</div>
+        <div class="entry-list">{entries.map((e)=><article><div class="entry-route"><h3>{e.title}</h3><span>{e.label}</span></div><p set:html={e.detail}/><a class="link-arrow" href={e.href}>{e.title} details</a></article>)}</div>
         <p class="fine">{a.note}</p>
       </div>
     </section>
