@@ -7,10 +7,12 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test:cms": "node scripts/test-cms-reader.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vercel": "12.0.3",
     "@fontsource-variable/archivo": "^6.0.1",
     "astro": "^7.3.4"
   },
