@@ -5,12 +5,12 @@ export type Scope = 'polytechnic' | 'group';
 export type PublicationImage = { src: string; alt: string; caption?: string; isHero?: boolean };
 export type PublicationSource = { label: string; publication?: string; publishedDate?: string; url?: string };
 export type Article = {
-  id: string; slug: string; institution: Scope; title: string; summary: string; body: string[];
+  id: string; slug: string; institution: Scope; distribution?: 'single' | 'shared'; title: string; summary: string; body: string[];
   kind: string; publishedAt: string; updatedAt: string; eventDate?: string; venue?: string;
   images: PublicationImage[]; sources: PublicationSource[];
 };
 export type Person = { id: string; name: string; role: string; institution: Scope; qualification?: string; message: string[]; photo?: PublicationImage; activeFrom?: string; activeTo?: string; displayOrder?: number };
-export type Notice = { id: string; slug: string; title: string; summary: string; body: string[]; publishedAt: string; updatedAt: string; startsAt?: string; endsAt?: string; attachments: { src: string; name: string; mimeType: string }[] };
+export type Notice = { distribution?: 'single' | 'shared'; id: string; slug: string; title: string; summary: string; body: string[]; publishedAt: string; updatedAt: string; startsAt?: string; endsAt?: string; attachments: { src: string; name: string; mimeType: string }[] };
 type Result<T> = { status: 'ok'; value: T } | { status: 'disabled' | 'unavailable' | 'not-found' };
 type RecordData = Record<string, unknown>;
 export const PAGE_SIZE = 100;
@@ -52,13 +52,13 @@ function image(v: unknown): PublicationImage | undefined {
   if (!src || typeof v.alt !== 'string' || v.alt.length > 1000) return undefined;
   return { src, alt: v.alt, caption: optionalString(v.caption, 2000), isHero: v.isHero === true };
 }
-function published(v: unknown, scope: Scope): v is RecordData {
-  return object(v) && v.state === 'published' && v.verification === 'VERIFIED' && v.institution === scope && string(v.id, 200);
+function published(v: unknown, scope: Scope, shared = false): v is RecordData {
+  return object(v) && v.state === 'published' && v.verification === 'VERIFIED' && (v.institution === scope || (shared && v.institution === 'group' && v.distribution === 'shared')) && string(v.id, 200);
 }
 function article(v: unknown): Article | null {
-  if (!published(v, 'polytechnic') || !validSlug(v.slug) || !string(v.title, 1000) || !string(v.summary, 10000) || !date(v.publishedAt) || !date(v.updatedAt) || !string(v.kind, 30) || !articleKinds.includes(v.kind)) return null;
+  if (!published(v, 'polytechnic', true) || !validSlug(v.slug) || !string(v.title, 1000) || !string(v.summary, 10000) || !date(v.publishedAt) || !date(v.updatedAt) || !string(v.kind, 30) || !articleKinds.includes(v.kind)) return null;
   const sources = Array.isArray(v.sources) ? v.sources.flatMap((s) => object(s) && string(s.label, 1000) ? [{ label: s.label, publication: optionalString(s.publication, 500), publishedDate: date(s.publishedDate) ? s.publishedDate : undefined, url: httpsUrl(s.url) }] : []).slice(0, 30) : [];
-  return { id: v.id as string, slug: v.slug, institution: 'polytechnic', title: v.title, summary: v.summary, body: strings(v.body), kind: v.kind, publishedAt: v.publishedAt, updatedAt: v.updatedAt, eventDate: date(v.eventDate) ? v.eventDate : undefined, venue: optionalString(v.venue, 500), images: Array.isArray(v.images) ? v.images.map(image).filter((i): i is PublicationImage => Boolean(i)).slice(0, 20) : [], sources };
+  return { id: v.id as string, slug: v.slug, institution: 'polytechnic', distribution: v.institution === 'group' && v.distribution === 'shared' ? 'shared' : 'single', title: v.title, summary: v.summary, body: strings(v.body), kind: v.kind, publishedAt: v.publishedAt, updatedAt: v.updatedAt, eventDate: date(v.eventDate) ? v.eventDate : undefined, venue: optionalString(v.venue, 500), images: Array.isArray(v.images) ? v.images.map(image).filter((i): i is PublicationImage => Boolean(i)).slice(0, 20) : [], sources };
 }
 function person(v: unknown, scope: Scope): Person | null {
   if (!published(v, scope) || !string(v.name, 500) || !string(v.role, 100) || !roles.includes(v.role)) return null;
@@ -68,7 +68,7 @@ function person(v: unknown, scope: Scope): Person | null {
   return { id: v.id as string, name: v.name, role: v.role, institution: scope, qualification: optionalString(v.qualification, 500), message: strings(v.message), photo: image(v.photo), activeFrom: date(v.activeFrom) ? v.activeFrom : undefined, activeTo: date(v.activeTo) ? v.activeTo : undefined, displayOrder: typeof v.displayOrder === 'number' && Number.isFinite(v.displayOrder) ? v.displayOrder : undefined };
 }
 function notice(v: unknown): Notice | null {
-  if (!published(v, 'polytechnic') || !validSlug(v.slug) || !string(v.title, 1000) || !string(v.summary, 10000) || !date(v.publishedAt) || !date(v.updatedAt) || (v.kind !== 'notice' && v.kind !== 'circular')) return null;
+  if (!published(v, 'polytechnic', true) || !validSlug(v.slug) || !string(v.title, 1000) || !string(v.summary, 10000) || !date(v.publishedAt) || !date(v.updatedAt) || (v.kind !== 'notice' && v.kind !== 'circular')) return null;
   const now = Date.now();
   if (v.startsAt != null && !date(v.startsAt) || v.endsAt != null && !date(v.endsAt)) return null;
   if ((date(v.startsAt) && Date.parse(v.startsAt) > now) || (date(v.endsAt) && Date.parse(v.endsAt) < now)) return null;
@@ -77,7 +77,7 @@ function notice(v: unknown): Notice | null {
     const src = mediaUrl(a.src);
     return src ? [{ src, name: a.name, mimeType: a.mimeType }] : [];
   }).slice(0, 20) : [];
-  return { id: v.id as string, slug: v.slug, title: v.title, summary: v.summary, body: strings(v.body), publishedAt: v.publishedAt, updatedAt: v.updatedAt, startsAt: date(v.startsAt) ? v.startsAt : undefined, endsAt: date(v.endsAt) ? v.endsAt : undefined, attachments };
+  return { id: v.id as string, slug: v.slug, distribution: v.institution === 'group' && v.distribution === 'shared' ? 'shared' : 'single', title: v.title, summary: v.summary, body: strings(v.body), publishedAt: v.publishedAt, updatedAt: v.updatedAt, startsAt: date(v.startsAt) ? v.startsAt : undefined, endsAt: date(v.endsAt) ? v.endsAt : undefined, attachments };
 }
 async function request(path: string, params?: URLSearchParams): Promise<Result<RecordData>> {
   try {
@@ -95,7 +95,7 @@ async function request(path: string, params?: URLSearchParams): Promise<Result<R
 async function list<T>(resource: string, scope: Scope, decode: (value: unknown) => T | null): Promise<Result<T[]>> {
   const items: T[] = [];
   for (let offset = 0; offset < LIMIT; offset += PAGE_SIZE) {
-    const response = await request('/api/v1/' + resource, new URLSearchParams({ institution: scope, limit: String(PAGE_SIZE), offset: String(offset) }));
+    const response = await request('/api/v1/' + resource, new URLSearchParams({ institution: scope, ...(resource !== 'leadership' ? {includeShared:'1'} : {}), limit: String(PAGE_SIZE), offset: String(offset) }));
     if (response.status !== 'ok') return { status: response.status === 'disabled' ? 'disabled' : 'unavailable' };
     const page = response.value;
     if (!Array.isArray(page.items) || !Number.isInteger(page.total) || (page.total as number) < 0 || (page.total as number) > LIMIT || page.items.length > PAGE_SIZE || page.limit !== PAGE_SIZE || page.offset !== offset) return { status: 'unavailable' };
@@ -112,7 +112,7 @@ export const getNotices = () => list('notices', 'polytechnic', notice);
 export const getLeadership = (scope: Scope) => list('leadership', scope, value => person(value, scope));
 export async function getArticle(slug: string): Promise<Result<Article>> {
   if (!validSlug(slug)) return { status: 'not-found' };
-  const response = await request('/api/v1/articles/' + encodeURIComponent(slug));
+  const response = await request('/api/v1/articles/' + encodeURIComponent(slug), new URLSearchParams({ institution:'polytechnic', includeShared:'1' }));
   if (response.status !== 'ok') return response;
   try {
     const item = article(response.value.item);
@@ -121,7 +121,7 @@ export async function getArticle(slug: string): Promise<Result<Article>> {
 }
 export async function getNotice(slug: string): Promise<Result<Notice>> {
   if (!validSlug(slug)) return { status: 'not-found' };
-  const response = await request('/api/v1/notices/' + encodeURIComponent(slug));
+  const response = await request('/api/v1/notices/' + encodeURIComponent(slug), new URLSearchParams({ institution:'polytechnic', includeShared:'1' }));
   if (response.status !== 'ok') return response;
   try {
     const item = notice(response.value.item);

@@ -8,7 +8,7 @@ export const GET: APIRoute = async () => {
   const headers = { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-store' };
   if (news.status === 'unavailable' || notices.status === 'unavailable') return new Response('<?xml version="1.0" encoding="UTF-8"?><error>Temporarily unavailable</error>', { status: 503, headers: { ...headers, 'Retry-After': '60' } });
   const urls: { path: string; modified?: string }[] = [{ path: '/about/leadership/' }];
-  if (news.status === 'ok') urls.push({ path: '/news/' }, ...news.value.map(i => ({ path: `/news/${i.slug}/`, modified: i.updatedAt })));
-  if (notices.status === 'ok') urls.push(...notices.value.map(i => ({ path: `/news/notices/${i.slug}/`, modified: i.updatedAt })));
+  if (news.status === 'ok') urls.push({ path: '/news/' }, ...news.value.filter(i=>i.distribution!=='shared').map(i => ({ path: `/news/${i.slug}/`, modified: i.updatedAt })));
+  if (notices.status === 'ok') urls.push(...notices.value.filter(i=>i.distribution!=='shared').map(i => ({ path: `/news/notices/${i.slug}/`, modified: i.updatedAt })));
   return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.map(u => `<url><loc>${xml(new URL(u.path, site.url).href)}</loc>${u.modified ? `<lastmod>${xml(u.modified)}</lastmod>` : ''}</url>`).join('') + '</urlset>', { headers });
 };

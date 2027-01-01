@@ -13,6 +13,7 @@ interface Props {
   description: string;
   seoTitle?: string;
   noindex?: boolean;
+  canonicalUrl?: string;
   crumbs?: { label: string; href?: string }[];
   eligibilityHref?: string;
   jsonLd?: Record<string, unknown>;
@@ -25,6 +26,7 @@ const {
   description,
   seoTitle,
   noindex = false,
+  canonicalUrl,
   crumbs,
   eligibilityHref = '/admissions/#eligibility',
   jsonLd,
@@ -34,7 +36,7 @@ const {
 
 const fullTitle =
   seoTitle ?? (title === site.name ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 ---
 
 <!doctype html>

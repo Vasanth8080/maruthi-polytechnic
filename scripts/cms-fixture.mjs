@@ -4,6 +4,8 @@ const api='http://127.0.0.1:4571';
 const image={src:api+'/api/v1/media/asset-1',alt:'Fixture diagram',isHero:true};
 const base={id:'sample-1',slug:'poly-event',state:'published',verification:'VERIFIED',institution:'polytechnic',kind:'event',title:'Synthetic Polytechnic Event',summary:'Approved sample event',body:['Sample text','<script>alert("not javascript")</script>'],eventDate:'2026-12-01',publishedAt:'2026-12-02T00:00:00Z',updatedAt:'2026-12-02T00:00:00Z',images:[image,{src:'https://example.invalid/evil.png',alt:'External raw evidence'}],sources:[{label:'Source',url:'javascript:alert(1)',note:'PRIVATE EVIDENCE'}],reviewNote:'PRIVATE REVIEW'};
 const notice={id:'notice-1',slug:'fixture-circular',state:'published',verification:'VERIFIED',institution:'polytechnic',kind:'circular',title:'Synthetic Circular',summary:'A sample public circular',body:['Fixture circular body'],publishedAt:'2026-12-02T00:00:00Z',updatedAt:'2026-12-02T00:00:00Z',attachments:[{src:api+'/api/v1/media/asset-2',name:'Sample circular',mimeType:'application/pdf'}]};
+const sharedEvent={...base,id:'shared-event',slug:'shared-event',institution:'group',distribution:'shared',title:'Shared event across all websites'};
+const sharedNotice={...notice,id:'shared-notice',slug:'shared-notice',institution:'group',distribution:'shared',title:'Shared notice across all websites'};
 const person={state:'published',verification:'VERIFIED',id:'person-1',institution:'polytechnic',role:'Principal',name:'Synthetic Principal',message:['Sample message'],photo:image};
 const trust={state:'published',verification:'VERIFIED',id:'trust-1',institution:'group',role:'Chairman',name:'Synthetic Trust Chair',displayOrder:1};
 let mode='published';
@@ -22,10 +24,13 @@ http.createServer((req,res)=>{
  }
  if (u.pathname==='/api/v1/articles/school-story')return send({item:{...base,slug:'school-story',institution:'school',title:'Private wrong institution'}});
  if (u.pathname==='/api/v1/articles/draft-story')return send({item:{...base,slug:'draft-story',state:'draft',title:'Private draft'}});
+ if (u.pathname==='/api/v1/articles/shared-event')return mode==='withdrawn'?send({},404):send({item:sharedEvent});
+ if (u.pathname==='/api/v1/notices/shared-notice')return mode==='withdrawn'?send({},404):send({item:sharedNotice});
+ if (u.pathname==='/api/v1/articles/group-only')return send({item:{...sharedEvent,slug:'group-only',distribution:'single'}});
  if (u.pathname==='/api/v1/notices/fixture-circular')return mode==='withdrawn'?send({},404):send({item:notice});
  let records;
- if(u.pathname==='/api/v1/articles')records=mode==='withdrawn'?[]:[current,{...base,id:'draft-1',state:'draft',title:'Private draft'},{...base,institution:'school',id:'wrong',title:'Private wrong institution'}];
- if(u.pathname==='/api/v1/notices')records=mode==='withdrawn'?[]:[notice];
+ if(u.pathname==='/api/v1/articles')records=mode==='withdrawn'?[]:[current,...(u.searchParams.get('includeShared')==='1'?[sharedEvent]:[]),{...base,id:'draft-1',state:'draft',title:'Private draft'},{...base,institution:'school',id:'wrong',title:'Private wrong institution'}];
+ if(u.pathname==='/api/v1/notices')records=mode==='withdrawn'?[]:[notice,...(u.searchParams.get('includeShared')==='1'?[sharedNotice]:[])];
  if(u.pathname==='/api/v1/leadership')records=mode==='withdrawn'?[]:(u.searchParams.get('institution')==='group'?[trust]:[person,{...person,id:'past',name:'Outgoing fixture principal',activeTo:'2020-01-01'}]);
  if (!records)return send({},404);
  return send({items:records,total:records.length,limit:100,offset:0});

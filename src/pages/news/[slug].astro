@@ -15,7 +15,7 @@ Astro.response.headers.set('Cache-Control', 'no-store');
 const cover = item?.images.find(i => i.isHero) ?? item?.images[0];
 const title = item?.title ?? (outage ? 'News temporarily unavailable' : 'News item not found');
 ---
-<BaseLayout title={title} description={item?.summary ?? 'Return to Maruthi Polytechnic College news and events.'} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: title }]} noindex={!item}>
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/news/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={title} description={item?.summary ?? 'Return to Maruthi Polytechnic College news and events.'} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: title }]} noindex={!item}>
   <PageHero title={title} lede={item?.summary ?? (outage ? 'Please try again shortly.' : 'This news item is no longer available.')} />
   {item ? (
     <Section>

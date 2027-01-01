@@ -14,7 +14,7 @@ if (!item) {
 Astro.response.headers.set('Cache-Control', 'no-store');
 const title = item?.title ?? (outage ? 'Notice temporarily unavailable' : 'Notice not found');
 ---
-<BaseLayout title={title} description={item?.summary ?? 'Return to Maruthi Polytechnic College notices.'} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: title }]} noindex={!item}>
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/notices/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={title} description={item?.summary ?? 'Return to Maruthi Polytechnic College notices.'} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: title }]} noindex={!item}>
   <PageHero title={title} lede={item?.summary ?? (outage ? 'Please try again shortly.' : 'This notice is no longer available.')} />
   <Section>
     {item && <article class="prose"><p><time datetime={item.publishedAt}>{formatDate(item.publishedAt)}</time></p>{item.body.map(p => <p>{p}</p>)}{item.attachments.length > 0 && <><h2>Circulars & documents</h2><ul>{item.attachments.map(a => <li><a href={a.src}>{a.name} (PDF)</a></li>)}</ul></>}</article>}

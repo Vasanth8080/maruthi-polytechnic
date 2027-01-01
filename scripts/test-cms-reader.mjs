@@ -26,10 +26,11 @@ try {
  assert.match(await html('/about/leadership/'),/Synthetic Principal/);
  assert.match(await html('/about/leadership/'),/Synthetic Trust Chair/);
  assert.doesNotMatch(await html('/about/leadership/'),/Outgoing fixture principal/);
- const map=await html('/sitemap-news.xml');assert.match(map,/\/news\/poly-event\//);assert.match(map,/\/news\/notices\/fixture-circular\//);
+ assert.match(await html('/news/'),/Shared event across all websites/);assert.match(await html('/news/'),/Shared notice across all websites/);assert.match(await html('/news/shared-event/'),/https:\/\/maruthiinstitutions.org\/news\/shared-event\//);assert.match(await html('/news/notices/shared-notice/'),/https:\/\/maruthiinstitutions.org\/notices\/shared-notice\//);await html('/news/group-only/',404);
+ const map=await html('/sitemap-news.xml');assert.doesNotMatch(map,/shared-event|shared-notice/);assert.match(map,/\/news\/poly-event\//);assert.match(map,/\/news\/notices\/fixture-circular\//);
  await html('/news/school-story/',404);await html('/news/draft-story/',404);await html('/news/unknown/',404);
  await mode('edited');assert.match(await html('/news/'),/Edited Polytechnic Event/);assert.match(await html('/news/poly-event/'),/Edited Polytechnic Event/);
- await mode('withdrawn');assert.doesNotMatch(await html('/news/'),/Synthetic Polytechnic Event|Edited Polytechnic Event|Synthetic Circular/);await html('/news/poly-event/',404);await html('/news/notices/fixture-circular/',404);assert.doesNotMatch(await html('/sitemap-news.xml'),/poly-event|fixture-circular/);assert.doesNotMatch(await html('/about/leadership/'),/Synthetic Principal|Synthetic Trust Chair/);
+ await mode('withdrawn');await html('/news/shared-event/',404);await html('/news/notices/shared-notice/',404);assert.doesNotMatch(await html('/news/'),/Synthetic Polytechnic Event|Edited Polytechnic Event|Synthetic Circular/);await html('/news/poly-event/',404);await html('/news/notices/fixture-circular/',404);assert.doesNotMatch(await html('/sitemap-news.xml'),/poly-event|fixture-circular/);assert.doesNotMatch(await html('/about/leadership/'),/Synthetic Principal|Synthetic Trust Chair/);
  for(const m of ['outage','auth']){await mode(m);assert.doesNotMatch(await html('/news/',503),/Synthetic Polytechnic Event/);await html('/news/poly-event/',503);await html('/news/notices/fixture-circular/',503);await html('/about/leadership/',503);await html('/sitemap-news.xml',503);}
  console.log('Publish/edit/withdraw/scope/draft/outage/auth/sitemap checks passed');
  const disabled='http://127.0.0.1:4573';
