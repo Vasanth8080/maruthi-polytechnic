@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PilotHeader from '../components/PilotHeader.astro';
+import CtaLinks from '../components/CtaLinks.astro';
+import { photos, branchPhotos } from '../data/media';
+import { diplomaBranches } from '../data/programmes';
+import { branchOffice, firstYearLabs } from '../data/polytechnicOffice';
+import { transportRoutes } from '../data/records';
+import { site, whatsappUrl } from '../data/site';
+import { hostel } from '../data/hostel';
+const routes = transportRoutes.filter((r)=>r.institution==='polytechnic' && r.status==='VERIFIED');
+const enquiry = {label:'Admission enquiry',href:'/admissions/#enquire'};
+const visit={label:'Visit campus',href:'/contact/'};
+---
+<BaseLayout title="Labs & Workshops" description="Laboratories, workshops, library, hostel accommodation and college bus routes at Maruthi Polytechnic College near Attur." crumbs={[{label:'Labs & Workshops'}]}>
+  <PilotHeader title="Where you learn and live" lede="Explore the labs, workshops and library used by diploma students, and plan your journey to campus or hostel accommodation." photo={photos.polyMilling} primary={enquiry} secondary={visit} links={[{label:'Labs by branch',href:'#branch-labs'},{label:'Shared labs & library',href:'#shared-labs'},{label:'Hostel',href:'#hostel'},{label:'Bus routes',href:'#transport'}]}/>
+  <div class="pilot-page">
+    <section id="branch-labs" class="pilot-section paper">
+      <div class="container">
+        <h2>Practice in your own branch</h2>
+        <p class="intro">Each branch has dedicated learning spaces. See the college's lab list and the major equipment on the individual programme pages.</p>
+        <div class="lab-grid">
+          {diplomaBranches.map((b)=>{
+            const o=branchOffice[b.slug], photo=branchPhotos[b.slug][0];
+            return <article class="lab-item">
+              <img src={photo.src} alt={photo.alt} width="720" height="540" loading="lazy" decoding="async"/>
+              <div class="lab-content"><h3>{b.officialName.replace('Diploma in ','')}</h3><p class="summary">{o.labs.length} labs and workshops</p><p>{o.labs.slice(0,2).join(' and ')}.</p>
+              <details><summary>See all {o.labs.length} labs</summary><ul class="plain-list">{o.labs.map(l=><li>{l}</li>)}</ul></details>
+              <a class="link-arrow" href={b.url+'#labs'}>Lab equipment & programme</a></div>
+            </article>
+          })}
+        </div>
+      </div>
+    </section>
+    <section id="shared-labs" class="pilot-section tint">
+      <div class="container shared-layout">
+        <div><h2>Shared first-year labs</h2><p class="intro">The General Engineering department runs these spaces for all diploma branches.</p>
+          <dl class="shared-list">{firstYearLabs.map(l=><div><dt>{l.lab}</dt><dd>{l.equipment.join(', ')}.</dd></div>)}</dl>
+        </div>
+        <div class="photo-pair"><figure><img src={photos.polyPhysicsLab.src} alt={photos.polyPhysicsLab.alt} width="640" height="480" loading="lazy"/><figcaption>Physics lab</figcaption></figure><figure><img src={photos.polyChemistryLab.src} alt={photos.polyChemistryLab.alt} width="640" height="480" loading="lazy"/><figcaption>Chemistry lab</figcaption></figure><figure class="library"><img src={photos.polyLibrary.src} alt={photos.polyLibrary.alt} width="800" height="600" loading="lazy"/><figcaption>Polytechnic library</figcaption></figure></div>
+      </div>
+    </section>
+    <section id="hostel" class="pilot-section paper">
+      <div class="container campus-stay">
+        <figure><img src={photos.campusAerialWide.src} alt={photos.campusAerialWide.alt} width="800" height="600" loading="lazy"/><figcaption>Maruthi campus on NH 79, near Attur.</figcaption></figure>
+        <div><h2>Hostel accommodation</h2><p>Hostel arrangements are provided for Polytechnic students. {hostel.separate} {hostel.college}</p><p>For a residential place, discuss availability and the applicable hostel charges with the admissions office before enrolment.</p><div class="btn-row"><a class="btn btn--primary" href="/admissions/#enquire">Admission enquiry</a><a class="link-arrow" href={'tel:'+site.primaryPhone.tel}>Call {site.primaryPhone.display}</a></div></div>
+      </div>
+    </section>
+    <section id="transport" class="pilot-section tint">
+      <div class="container">
+        <div class="bus-intro"><div><h2>Find a college bus near you</h2><p class="intro">Maruthi runs buses serving students from nearby towns and villages. These {routes.length} listed routes are from the Trust office's 30 December 2026 list.</p></div><figure><img src={photos.campusAerialBuses.src} alt={photos.campusAerialBuses.alt} width="640" height="480" loading="lazy"/></figure></div>
+        <div class="route-controls">
+          <div class="search-form" data-search-group hidden><label for="route-search">Find your village or town</label><input type="search" id="route-search" placeholder="e.g. Attur, Thammampatti, Chinnasalem" autocomplete="off" aria-controls="route-list"/><p aria-live="polite" id="route-count">{routes.length} listed routes</p></div>
+          <div><span class="small-label">Transport desk</span><a href={'tel:'+site.transportPhone.tel}>{site.transportPhone.display}</a><p class="fine">Confirm your stop and pickup time.</p></div>
+        </div>
+        <div class="route-list" id="route-list">
+          {routes.map(r=><details data-route={(r.route+' '+r.areas.join(' ')).toLowerCase()}><summary><strong>{r.route}</strong><span>From {r.areas[0]}</span></summary><ol class="plain-list">{r.areas.map(a=><li>{a}</li>)}</ol><a href={'tel:'+r.contact.replace(/\s/g,'')}>Call transport desk</a></details>)}
+        </div>
+        <p id="route-empty" hidden>No matching route. Try another spelling, or call the transport desk.</p>
+        <p class="fine">You can also <a href={whatsappUrl('Hello, is there a Maruthi bus near ___ (town or village)? I am asking about Maruthi Polytechnic College.')} target="_blank" rel="noopener">message your town or village</a>.</p>
+      </div>
+    </section>
+    <section class="pilot-section"><div class="container"><div class="cta-split on-dark"><div><h2>See the labs before you choose</h2><p>Visit the college with your parents to see the workshops, library and campus.</p></div><CtaLinks primary={enquiry} secondary={visit}/></div></div></section>
+  </div>
+</BaseLayout>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#route-search');
+  const group = document.querySelector<HTMLElement>('[data-search-group]');
+  const list = [...document.querySelectorAll<HTMLDetailsElement>('#route-list details')];
+  const count = document.querySelector<HTMLElement>('#route-count');
+  const empty = document.querySelector<HTMLElement>('#route-empty');
+  if (input && group && count && empty) {
+    group.hidden = false;
+    input.addEventListener('input', ()=>{
+      const terms=input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let visible=0;
+      list.forEach(item=>{const match=terms.every(term=>item.dataset.route?.includes(term));item.hidden=!match; if(match){visible++;if(terms.length) item.open=true;}if(!terms.length)item.open=false;});
+      count.textContent=terms.length ? visible+' matching route'+(visible===1?'':'s') : list.length+' listed routes';
+      empty.hidden=visible!==0;
+    });
+  }
+</script>
+<style>
+.lab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.lab-item{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;background:var(--paper);border:1px solid var(--line)}
+.lab-item>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.lab-content{padding:1rem}
+.lab-content h3{overflow-wrap:anywhere;margin-bottom:.3rem}
+.lab-content p{font-size:var(--fs-sm);margin-bottom:.65rem}
+.summary{font-weight:700;color:var(--crest)}
+details summary{cursor:pointer;font-weight:650;color:var(--crest);min-height:44px;padding-block:.6rem}
+details summary:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+.lab-content details{font-size:var(--fs-sm)}
+.shared-layout,.campus-stay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:clamp(1.5rem,4vw,3.5rem)}
+.shared-list{margin:0;border-top:2px solid var(--crest)}.shared-list>div{padding:.75rem 0;border-bottom:1px solid var(--line)}.shared-list dt{font-weight:700}.shared-list dd{font-size:var(--fs-sm);margin:.25rem 0 0;color:var(--ink-2)}
+.library{grid-column:1/-1}.library img{aspect-ratio:16/8}
+.bus-intro{display:grid;grid-template-columns:1fr minmax(0,.35fr);gap:1rem;align-items:center}.bus-intro img{aspect-ratio:16/9}
+.route-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:end;margin:1rem 0}.route-controls label{display:block;font-weight:650}.route-controls input{display:block;width:100%;max-width:34rem;padding:.75rem;border:1px solid var(--line-input);background:var(--surface);font:inherit;color:var(--ink)}#route-count{font-size:var(--fs-sm);color:var(--ink-3);margin:.4rem 0 0}.route-controls .fine{margin:.2rem 0 0}
+.route-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;align-items:start}.route-list details{padding:.25rem .9rem .65rem;background:var(--surface);border:1px solid var(--line)}.route-list summary span{display:block;font-size:var(--fs-sm);font-weight:400;color:var(--ink-2);margin-left:1rem}.route-list details a{display:inline-flex;min-height:44px;align-items:center;font-size:var(--fs-sm)}.route-list .plain-list{font-size:var(--fs-sm)}[hidden]{display:none!important}
+@media(max-width:1000px){.lab-item{grid-template-columns:1fr}.lab-item>img{aspect-ratio:16/8}}
+@media(max-width:720px){.lab-grid,.shared-layout,.campus-stay,.bus-intro,.route-controls{grid-template-columns:1fr}.lab-item{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.lab-item>img{aspect-ratio:4/5}.route-list{grid-template-columns:1fr}.bus-intro figure{max-width:24rem}}
+@media(max-width:400px){.lab-item{grid-template-columns:1fr}.lab-item>img{aspect-ratio:16/9}}
+</style>
