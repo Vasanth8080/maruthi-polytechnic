@@ -1,6 +1,8 @@
 /** Read-only, server-side connection to the central Maruthi published-content API.
  * Never fall back to local names or stories after the API is configured.
  */
+import { readPublished } from './content-transport';
+
 export type Scope = 'polytechnic' | 'group';
 export type PublicationImage = { src: string; alt: string; caption?: string; isHero?: boolean };
 export type PublicationSource = { label: string; publication?: string; publishedDate?: string; url?: string };
@@ -60,20 +62,25 @@ function article(v: unknown): Article | null {
   const sources = Array.isArray(v.sources) ? v.sources.flatMap((s) => object(s) && string(s.label, 1000) ? [{ label: s.label, publication: optionalString(s.publication, 500), publishedDate: date(s.publishedDate) ? s.publishedDate : undefined, url: httpsUrl(s.url) }] : []).slice(0, 30) : [];
   return { id: v.id as string, slug: v.slug, institution: 'polytechnic', distribution: v.institution === 'group' && v.distribution === 'shared' ? 'shared' : 'single', title: v.title, summary: v.summary, body: strings(v.body), kind: v.kind, publishedAt: v.publishedAt, updatedAt: v.updatedAt, eventDate: date(v.eventDate) ? v.eventDate : undefined, venue: optionalString(v.venue, 500), images: Array.isArray(v.images) ? v.images.map(image).filter((i): i is PublicationImage => Boolean(i)).slice(0, 20) : [], sources };
 }
+// Publication windows use calendar days in IST, not UTC midnight.
+function todayIST(): string {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Kolkata', year:'numeric', month:'2-digit', day:'2-digit' }).formatToParts(new Date());
+  return ['year', 'month', 'day'].map(type => parts.find(p => p.type === type)?.value).join('-');
+}
 function person(v: unknown, scope: Scope): Person | null {
   if (!published(v, scope) || !string(v.name, 500) || !string(v.role, 100) || !roles.includes(v.role)) return null;
   if (v.activeFrom != null && !date(v.activeFrom) || v.activeTo != null && !date(v.activeTo)) return null;
-  const today = new Date().toISOString().slice(0,10);
+  const today = todayIST();
   if ((date(v.activeFrom) && v.activeFrom.slice(0,10) > today) || (date(v.activeTo) && v.activeTo.slice(0,10) < today)) return null;
   return { id: v.id as string, name: v.name, role: v.role, institution: scope, qualification: optionalString(v.qualification, 500), message: strings(v.message), photo: image(v.photo), activeFrom: date(v.activeFrom) ? v.activeFrom : undefined, activeTo: date(v.activeTo) ? v.activeTo : undefined, displayOrder: typeof v.displayOrder === 'number' && Number.isFinite(v.displayOrder) ? v.displayOrder : undefined };
 }
 function notice(v: unknown): Notice | null {
   if (!published(v, 'polytechnic', true) || !validSlug(v.slug) || !string(v.title, 1000) || !string(v.summary, 10000) || !date(v.publishedAt) || !date(v.updatedAt) || (v.kind !== 'notice' && v.kind !== 'circular')) return null;
-  const now = Date.now();
+  const today = todayIST();
   if (v.startsAt != null && !date(v.startsAt) || v.endsAt != null && !date(v.endsAt)) return null;
-  if ((date(v.startsAt) && Date.parse(v.startsAt) > now) || (date(v.endsAt) && Date.parse(v.endsAt) < now)) return null;
+  if ((date(v.startsAt) && v.startsAt.slice(0,10) > today) || (date(v.endsAt) && v.endsAt.slice(0,10) < today)) return null;
   const attachments = Array.isArray(v.attachments) ? v.attachments.flatMap(a => {
-    if (!object(a) || !string(a.name, 500) || a.mimeType !== 'application/pdf') return [];
+    if (!object(a) || !string(a.name, 500) || (typeof a.mimeType !== 'string' || !['application/pdf','image/jpeg','image/png','image/webp'].includes(a.mimeType))) return [];
     const src = mediaUrl(a.src);
     return src ? [{ src, name: a.name, mimeType: a.mimeType }] : [];
   }).slice(0, 20) : [];
@@ -85,7 +92,7 @@ async function request(path: string, params?: URLSearchParams): Promise<Result<R
     if (!base) return { status: 'disabled' };
     const url = new URL(path, base);
     if (params) url.search = params.toString();
-    const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5000) });
+    const response = await readPublished(url, { headers: { Accept: 'application/json' }, cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(5000) });
     if (response.status === 404) return { status: 'not-found' };
     if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return { status: 'unavailable' };
     const parsed: unknown = await response.json();

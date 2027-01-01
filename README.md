@@ -31,3 +31,29 @@ Known false alarms: hover contrast in the footer (its own hover colour wins), an
 ## Architecture
 
 Built with Astro 7, strict TypeScript, and plain CSS with design tokens (`src/styles/global.css`), using the `--c-poly` (`#1f5ea8`) accent within the Maruthi Institutions design system.
+
+## Isolated Cloudflare preview
+
+The existing `npm run build` continues to use Vercel. This separate preview
+build uses Astro's Cloudflare adapter and the read-only central Content Desk
+staging API. It does not configure a custom domain, production routing, or DNS.
+The worker name is `maruthi-polytechnic-preview`. A Cloudflare-only service binding performs published API reads from the staging Content Desk Worker, while retaining its public origin for media links; the normal Vercel transport remains unchanged.
+
+```bash
+npm ci
+npm run build:cloudflare-preview
+npm run deploy:cloudflare-preview
+```
+
+Publish a record to the staging CMS, then reload News & Events, a story or
+notice detail, leadership, or the news sitemap. Those routes render on demand;
+they do not need a site rebuild. Existing static content and appearance stay
+unchanged. The preview config uses the CMS **origin** only (without
+`/api/v1`); the server reader appends its published-only paths. News and notices
+are scoped to Polytechnic plus shared announcements; leadership also reads
+the group trust. Records are never populated from draft or staff APIs.
+
+The preview sets noindex/nofollow/noarchive in dynamic response headers,
+static asset headers and page metadata, and writes a preview-only robots.txt.
+Do not submit or link its sitemap for indexing. Use `npm run test:cms` to
+exercise visibility, corrections, withdrawal, media and date-window filtering.

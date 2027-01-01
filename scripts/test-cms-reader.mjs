@@ -22,7 +22,7 @@ try {
  assert.doesNotMatch(page,/Private draft|Private wrong institution|PRIVATE EVIDENCE|PRIVATE REVIEW|example.invalid/);
  let detail=await html('/news/poly-event/');
  assert.match(detail,/Synthetic Polytechnic Event/);assert.match(detail,/&lt;script&gt;/);assert.doesNotMatch(detail,/javascript:alert|PRIVATE REVIEW|PRIVATE EVIDENCE|example.invalid/);
- assert.match(await html('/news/notices/fixture-circular/'),/Sample circular/);
+ const circular=await html('/news/notices/fixture-circular/');assert.match(circular,/Sample circular \(Download PDF\)/);assert.match(circular,/Sample image circular \(View image\)/);assert.doesNotMatch(circular,/Private unsupported file/);assert.doesNotMatch(await html('/news/'),/Expired circular/);await html('/news/notices/expired-circular/',404);
  assert.match(await html('/about/leadership/'),/Synthetic Principal/);
  assert.match(await html('/about/leadership/'),/Synthetic Trust Chair/);
  assert.doesNotMatch(await html('/about/leadership/'),/Outgoing fixture principal/);
