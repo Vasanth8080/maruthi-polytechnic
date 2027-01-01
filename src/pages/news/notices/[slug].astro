@@ -1,0 +1,23 @@
+---
+export const prerender = false;
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import Section from '../../../components/Section.astro';
+import { getNotice, formatDate } from '../../../lib/content-api';
+const result = await getNotice(Astro.params.slug ?? '');
+const item = result.status === 'ok' ? result.value : null;
+const outage = result.status === 'unavailable';
+if (!item) {
+  Astro.response.status = outage ? 503 : 404;
+  if (outage) Astro.response.headers.set('Retry-After', '60');
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+const title = item?.title ?? (outage ? 'Notice temporarily unavailable' : 'Notice not found');
+---
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/notices/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={title} description={item?.summary ?? 'Return to Maruthi Polytechnic College notices.'} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: title }]} noindex={!item}>
+  <PageHero title={title} lede={item?.summary ?? (outage ? 'Please try again shortly.' : 'This notice is no longer available.')} />
+  <Section>
+    {item && <article class="prose"><p><time datetime={item.publishedAt}>{formatDate(item.publishedAt)}</time></p>{item.body.map(p => <p>{p}</p>)}{item.attachments.length > 0 && <><h2>Circulars & documents</h2><ul>{item.attachments.map(a => <li><a href={a.src}>{a.name} ({a.mimeType === 'application/pdf' ? 'Download PDF' : 'View image'})</a></li>)}</ul></>}</article>}
+    <p><a class="link-arrow" href="/news/">Return to news & events</a></p>
+  </Section>
+</BaseLayout>

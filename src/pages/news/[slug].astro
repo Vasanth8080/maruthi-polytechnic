@@ -1,0 +1,37 @@
+---
+export const prerender = false;
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { getArticle, formatDate } from '../../lib/content-api';
+const result = await getArticle(Astro.params.slug ?? '');
+const item = result.status === 'ok' ? result.value : null;
+const outage = result.status === 'unavailable';
+if (!item) {
+  Astro.response.status = outage ? 503 : 404;
+  if (outage) Astro.response.headers.set('Retry-After', '60');
+}
+Astro.response.headers.set('Cache-Control', 'no-store');
+const cover = item?.images.find(i => i.isHero) ?? item?.images[0];
+const title = item?.title ?? (outage ? 'News temporarily unavailable' : 'News item not found');
+---
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/news/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={title} description={item?.summary ?? 'Return to Maruthi Polytechnic College news and events.'} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: title }]} noindex={!item}>
+  <PageHero title={title} lede={item?.summary ?? (outage ? 'Please try again shortly.' : 'This news item is no longer available.')} />
+  {item ? (
+    <Section>
+      <article class="prose story">
+        <p class="date"><time datetime={item.eventDate ?? item.publishedAt}>{formatDate(item.eventDate ?? item.publishedAt)}</time>{item.venue && <> · {item.venue}</>}</p>
+        {cover && <figure><img src={cover.src} alt={cover.alt} decoding="async" />{cover.caption && <figcaption>{cover.caption}</figcaption>}</figure>}
+        {item.body.map(p => <p>{p}</p>)}
+        {item.images.filter(i => i !== cover).map(i => <figure><img src={i.src} alt={i.alt} loading="lazy" decoding="async" />{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}
+        {item.sources.length > 0 && <aside><h2>Sources</h2><ul>{item.sources.map(s => <li>{s.url ? <a href={s.url} rel="noopener noreferrer">{s.label}</a> : s.label}{s.publication && <> · {s.publication}</>}{s.publishedDate && <> · {formatDate(s.publishedDate)}</>}</li>)}</ul></aside>}
+        <p><a href="/news/" class="link-arrow">All news & events</a></p>
+      </article>
+    </Section>
+  ) : <Section><a class="link-arrow" href="/news/">Return to news & events</a></Section>}
+</BaseLayout>
+<style>
+  .story { max-width: 48rem; overflow-wrap:anywhere; }
+  figure { margin:1.5rem 0; } figure img { width:100%; height:auto; display:block; }
+  figcaption,.date { color:var(--ink-2); font-size:var(--fs-sm); }
+</style>

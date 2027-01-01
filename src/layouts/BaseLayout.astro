@@ -13,6 +13,7 @@ interface Props {
   description: string;
   seoTitle?: string;
   noindex?: boolean;
+  canonicalUrl?: string;
   crumbs?: { label: string; href?: string }[];
   eligibilityHref?: string;
   jsonLd?: Record<string, unknown>;
@@ -25,6 +26,7 @@ const {
   description,
   seoTitle,
   noindex = false,
+  canonicalUrl,
   crumbs,
   eligibilityHref = '/admissions/#eligibility',
   jsonLd,
@@ -34,7 +36,7 @@ const {
 
 const fullTitle =
   seoTitle ?? (title === site.name ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 ---
 
 <!doctype html>
@@ -46,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {import.meta.env.MARUTHI_CLOUDFLARE_PREVIEW === true ? <meta name="robots" content="noindex, nofollow, noarchive" /> : noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#f5f5f2" />
     <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/images/logos/polytechnic-200.png" type="image/png" />

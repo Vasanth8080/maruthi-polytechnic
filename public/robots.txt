@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://maruthiinstitutions.org/sitemap-index.xml
+Sitemap: https://www.maruthipolytechnic.com/sitemap-index.xml
+Sitemap: https://www.maruthipolytechnic.com/sitemap-news.xml
