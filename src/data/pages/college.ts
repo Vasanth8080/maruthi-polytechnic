@@ -66,10 +66,10 @@ const intakeTable = (variant?: 'alt'): Block => ({
   title: 'Approved courses and intake',
   intro: 'All six are three-year diploma programmes. The approved intake is the same for 2025–26 and 2026–27.',
   variant,
-  head: ['Diploma in', 'Intake 2025–26', 'Intake 2026–27', 'Direct second year'],
+  head: ['Diploma in', 'Intake 2025–26', 'Intake 2026–27', 'Additional direct second-year seats'],
   rows: office.map(([slug, o]) => [branchLink(slug), String(o.intake), String(o.intake), String(o.lateral)]),
   foot: ['Total', String(totalIntake), String(totalIntake), String(totalLateral)],
-  note: `Direct second-year places are calculated at 10% of the approved first-year intake. Admission is subject to eligibility, availability and current Directorate of Technical Education rules, including reservation. First-year intake source: ${aicteSource}.`,
+  note: `Up to 10% of the approved intake may be added for direct second-year admission. Unfilled first-year places may also be available. Eligibility, actual seats and reservation follow current DoTE rules. First-year intake source: ${aicteSource}; lateral-entry basis: <a href="https://aicte.gov.in/sites/default/files/APH%20Final.pdf">AICTE Approval Process Handbook 2024–27, section 6.13</a>.`,
 });
 
 const labsTable: Block = {
@@ -116,7 +116,7 @@ export const collegePages: PageContent[] = [
         variant: 'alt',
         items: [
           { title: 'Six branches', text: 'Mechanical, Electrical & Electronics, Electronics & Communication, Automobile, Computer and Civil Engineering.' },
-          { title: `${totalIntake} first-year seats`, text: `Approved by AICTE for ${aicteApproval.academicYear}; up to ${totalLateral} direct second-year places based on the approved intake.` },
+          { title: `${totalIntake} first-year seats`, text: `Approved by AICTE for ${aicteApproval.academicYear}; up to ${totalLateral} additional direct second-year places, plus eligible first-year vacancies where available.` },
           { title: 'DoTE college code 508', text: `Listed in the ${aicteApproval.affiliation} directory.` },
         ],
       },
@@ -187,7 +187,7 @@ export const collegePages: PageContent[] = [
         title: principal ? `Principal: ${principal.name}, ${principal.qualification}` : 'Principal',
         paras: [
           ...(principal ? [`${principal.name} has ${experience(principal)} of experience in technical education.`] : []),
-          'The Principal’s published message emphasises academic learning and student well-being. The college provides laboratories, a library, a seminar hall and an auditorium to support study.',
+          'The Principal leads the teaching staff and oversees the day-to-day work of the college.',
         ],
         needs: ['poly-principal'],
       },
@@ -271,7 +271,7 @@ export const collegePages: PageContent[] = [
     parent: { label: 'Admissions', href: '/admissions/' },
     description: 'Scholarships diploma students at Maruthi Polytechnic College may be eligible for (AICTE Pragati and Saksham, Tamil Nadu schemes), Trust fee concessions and the documents you usually need.',
     heading: 'Understand the support you may be eligible for',
-    lede: 'Scholarships depend on your community, family income and the scheme rules for that year. We help eligible students with the documents and the application.',
+    lede: 'Scholarships depend on the scheme rules, family income and other eligibility conditions. Ask the college office which application process applies to you.',
     photo: photos.polyLibrary,
     primary: { label: 'Ask about scholarships', href: '/contact/' },
     secondary: enquiry,
@@ -282,6 +282,7 @@ export const collegePages: PageContent[] = [
         paras: [
           'The Trust considers fee concessions case by case. There is no fixed mark that guarantees one.',
           'Talk to the admissions office before you pay any fee. Bring the student’s mark sheets and, if you have one, an income certificate. Ask for the decision in writing.',
+          'Separate from these concessions, AICTE’s Tuition Fee Waiver Scheme allows up to 5% additional seats in courses where at least half the approved intake was filled in the previous academic year. The State admission authority makes the allocation. Parents’ annual income must not exceed ₹8 lakh. The waiver covers approved tuition fees only, not other charges. Ask whether seats are available for your branch and how to apply.',
         ],
       },
       {
@@ -289,11 +290,11 @@ export const collegePages: PageContent[] = [
         title: 'Schemes diploma students often ask about',
         cols: 2,
         items: [
-          { title: 'AICTE Pragati for girls in diploma programmes', text: '₹50,000 a year for eligible girls in AICTE-approved diploma programmes, for family incomes up to ₹8 lakh a year. Applied for on the National Scholarship Portal.' },
-          { title: 'AICTE Saksham for students with disabilities', text: 'For diploma students with a disability of 40% or more at AICTE-approved institutions. Applied for on the National Scholarship Portal.' },
+          { title: 'AICTE Pragati for girls in diploma programmes', text: '₹50,000 a year for selected eligible girls entering the first year or joining the second year through lateral entry. Family income must not exceed ₹8 lakh a year. Apply when the National Scholarship Portal opens for the relevant session.' },
+          { title: 'AICTE Saksham for students with disabilities', text: '₹50,000 a year for eligible diploma students with a disability of at least 40% and family income up to ₹8 lakh a year. Apply through the National Scholarship Portal for the relevant session.' },
           { title: 'Pudhumai Penn and Tamil Pudhalvan', text: '₹1,000 a month from the Tamil Nadu Government for girls (Pudhumai Penn) and boys (Tamil Pudhalvan) in higher education who studied Classes 6 to 12 in government schools, or in Tamil medium at government-aided schools. If you are joining a diploma after Class 10, ask us to check this year’s rule first.' },
           { title: 'Tamil Nadu post-matric scholarships', text: 'State scholarships for eligible students of various communities, for courses after Class 10 such as polytechnic diplomas. Apply through the portal named in that year’s notice.' },
-          { title: 'Central scholarships for minorities', text: 'Post-matric scholarships for eligible minority students on the National Scholarship Portal.' },
+          { title: 'AICTE Swanath for students facing serious family hardship', text: '₹50,000 a year for selected eligible students in specified hardship categories, with an annual family income up to ₹8 lakh and other scheme conditions. Check the official Swanath guidelines and application dates.' },
         ],
         needs: ['scholarship-desk'],
       },
@@ -308,9 +309,14 @@ export const collegePages: PageContent[] = [
       {
         kind: 'sources',
         items: [
-          { label: 'National Scholarship Portal', href: 'https://scholarships.gov.in/', note: 'AICTE Pragati and Saksham' },
+          { label: 'National Scholarship Portal: scheme list and deadlines', href: 'https://scholarships.gov.in/All-Scholarships' },
+          { label: 'Pragati diploma guidelines', href: 'https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2011_G.pdf' },
+          { label: 'Saksham diploma guidelines', href: 'https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2013_G.pdf' },
+          { label: 'Swanath guidelines', href: 'https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf' },
+          { label: 'AICTE Tuition Fee Waiver rules (Approval Process Handbook)', href: 'https://aicte.gov.in/sites/default/files/APH%20Final.pdf' },
           { label: 'AICTE student schemes', href: 'https://www.aicte-india.org/' },
-          { label: 'Directorate of Technical Education: Pudhumai Penn', href: 'https://dte.tn.gov.in/pudhumai-penn-schemes' },
+          { label: 'Directorate of Technical Education: Pudhumai Penn', href: 'https://www.dte.tn.gov.in/pudhumai-penn-schemes' },
+          { label: 'Directorate of Technical Education: Tamil Pudhalvan', href: 'https://www.dte.tn.gov.in/tamil-pudhalvan' },
           { label: 'Tamil Nadu UMIS scholarship portal', href: 'https://umis.tn.gov.in/' },
           { label: 'BC, MBC & Minorities Welfare Department, Tamil Nadu', href: 'https://bcw.tn.gov.in/' },
         ],
@@ -396,7 +402,7 @@ export const collegePages: PageContent[] = [
           { label: 'Admissions', href: '/admissions/', text: 'Eligibility, documents and the admission steps.' },
         ],
       },
-      { kind: 'prose', title: 'Request additional institutional documents', paras: ['The following documents are not currently available on this page: approval and affiliation documents, audited financial statements for the last three financial years, fees and refund policy, and committee rosters. Contact the college office to ask about access to these records.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
+      { kind: 'prose', title: 'Request additional institutional documents', paras: ['For the full mandatory disclosure record, contact the college office: approval and affiliation documents, audited financial statements for the last three financial years, approved fees and refund policy, and current committee rosters. This page does not yet contain those documents.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
       officialSources,
     ],
     cta: { headline: 'Need an official document?', text: 'Tell us which document and academic year you need. The office can advise on availability.', primary: { label: 'Contact the office', href: '/contact/' } },

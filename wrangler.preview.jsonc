@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "maruthi-polytechnic-preview",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "workers_dev": true,
+  "preview_urls": false,
+  "services": [{ "binding": "CONTENT_DESK", "service": "maruthi-content-desk-staging" }],
+  "vars": {
+    "MARUTHI_CONTENT_API_URL": "https://maruthi-content-desk-staging.maruthi-content-worker.workers.dev"
+  }
+}

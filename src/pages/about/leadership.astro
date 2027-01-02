@@ -1,0 +1,59 @@
+---
+export const prerender = false;
+import ContentPage from '../../components/ContentPage.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { collegePages } from '../../data/pages/college';
+import { cmsConfigured, getLeadership, type Person } from '../../lib/content-api';
+const original = collegePages.find(page => page.path === '/about/leadership/')!;
+const enabled = cmsConfigured();
+const [college, trust] = enabled ? await Promise.all([getLeadership('polytechnic'), getLeadership('group')]) : [null, null];
+const unavailable = enabled && (college?.status !== 'ok' || trust?.status !== 'ok');
+if (unavailable) { Astro.response.status = 503; Astro.response.headers.set('Retry-After', '60'); }
+Astro.response.headers.set('Cache-Control', 'no-store');
+const ordered = (entries: Person[]) => [...entries].sort((a,b) => (a.displayOrder ?? 10000) - (b.displayOrder ?? 10000));
+const principal = college?.status === 'ok' ? ordered(college.value.filter(p => p.role === 'Principal' || p.role === 'Head of Institute')) : [];
+const trustees = trust?.status === 'ok' ? ordered(trust.value.filter(p => !['Principal','Head of Institute','Faculty'].includes(p.role))) : [];
+---
+{!enabled ? <ContentPage page={original} /> : (
+  <BaseLayout title="Leadership" description="Leadership of Maruthi Polytechnic College and the Maruthi Educational Trust." crumbs={[{ label:'About', href:'/about/' }, { label:'Leadership' }]} noindex={unavailable}>
+    <PageHero title={original.heading} lede={original.lede} image={original.photo?.src} imageAlt={original.photo?.alt} imageSrcset={original.photo?.srcset} />
+    <Section id="principal" title="College leadership">
+      {college?.status !== 'ok' ? <p class="notice">College leadership details are temporarily unavailable.</p> : principal.length === 0 ? <p>No current college leadership record is published.</p> : (
+        <div class="grid grid-2">{principal.map(person => (
+          <article class="card">
+            {person.photo && <img class="portrait" src={person.photo.src} alt={person.photo.alt} loading="lazy" decoding="async" />}
+            <h3>{person.name}</h3><p>{person.role}{person.qualification && <> · {person.qualification}</>}</p>
+            {person.message.map(p => <p>{p}</p>)}
+          </article>
+        ))}</div>
+      )}
+    </Section>
+    <Section id="trust" title="The Maruthi Educational Trust" variant="alt">
+      <p class="prose">The Trust was founded in 1995 and runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.</p>
+      {trust?.status !== 'ok' ? <p class="notice">Trust leadership details are temporarily unavailable.</p> : trustees.length === 0 ? <p>No current Trust leadership record is published.</p> : (
+        <div class="grid trustees">{trustees.map(person => (
+          <article class="card">
+            {person.photo && <img class="portrait" src={person.photo.src} alt={person.photo.alt} loading="lazy" decoding="async" />}
+            <h3>{person.name}</h3><p>{person.role}{person.qualification && <> · {person.qualification}</>}</p>
+          </article>
+        ))}</div>
+      )}
+    </Section>
+    <Section title="More about the college">
+      <div class="grid grid-3">
+        <div class="card"><h3><a class="link-arrow" href="/about/vision-mission/">Vision &amp; Mission</a></h3><p>What the college sets out to do for its students.</p></div>
+        <div class="card"><h3><a class="link-arrow" href="/committees/">Statutory Committees</a></h3><p>Anti-ragging, grievance, ICC and SC/ST committees.</p></div>
+        <div class="card"><h3><a class="link-arrow" href="https://maruthiinstitutions.org/">Maruthi Institutions</a></h3><p>The group of institutions on the Maruthi campus.</p></div>
+      </div>
+    </Section>
+    <CtaBand headline="Have a question?" text="Our admissions team can answer it by phone or WhatsApp." primary={{ label:'Admission enquiry', href:'/admissions/#enquire' }} secondary={{ label:'Visit campus', href:'/contact/' }} />
+  </BaseLayout>
+)}
+<style>
+  .portrait { width:100%; max-width:14rem; height:15rem; object-fit:contain; object-position:top left; display:block; margin-bottom:1rem; }
+  .trustees { margin-top:1.5rem; grid-template-columns:repeat(auto-fill,minmax(min(100%, 16rem),1fr)); }
+  .card { overflow-wrap:anywhere; }
+</style>

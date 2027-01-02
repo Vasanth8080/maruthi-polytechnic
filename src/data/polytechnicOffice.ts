@@ -67,7 +67,7 @@ export interface BranchOffice {
   aicteCourse: string;
   /** Approved intake, 2025–26 and 2026–27 (unchanged). */
   intake: number;
-  /** Direct second-year (lateral entry) seats: 10% of the intake. */
+  /** Additional direct second-year seats: up to 10% of intake, before eligible unfilled first-year vacancies. */
   lateral: number;
   labs: string[];
   equipment: string[];
