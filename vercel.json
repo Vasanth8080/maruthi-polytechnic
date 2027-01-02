@@ -3,8 +3,9 @@
   "framework": "astro",
   "trailingSlash": true,
   "redirects": [
-    { "source": "/faculty/", "destination": "/mandatory-disclosure/#faculty", "permanent": true },
-    { "source": "/faculty", "destination": "/mandatory-disclosure/#faculty", "permanent": true },
+    { "source": "/faculty/", "destination": "/about/leadership/", "permanent": false },
+    { "source": "/faculty", "destination": "/about/leadership/", "permanent": false },
+    { "source": "/downloads/statutory/staff-disclosure-2026-27.pdf", "destination": "/mandatory-disclosure/", "permanent": false },
     { "source": "/downloads/placements/placement-2023-24.pdf", "destination": "/placements/", "permanent": false },
     { "source": "/downloads/placements/placement-2024-25.pdf", "destination": "/placements/", "permanent": false },
     { "source": "/about-us.php", "destination": "/about/", "permanent": true },
