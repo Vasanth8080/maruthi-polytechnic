@@ -96,7 +96,6 @@ export const primaryNav: NavItem[] = [
           { label: 'About the College', href: '/about/' },
           { label: 'Vision & Mission', href: '/about/vision-mission/' },
           { label: 'Leadership & Trust', href: '/about/leadership/' },
-          { label: 'Faculty', href: '/faculty/' },
           { label: 'Campus Life (NSS, YRC, RRC)', href: '/campus-life/' },
           { label: 'News & Events', href: '/news/' },
         ],
@@ -222,7 +221,6 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
       { label: 'Campus Life (NSS/YRC)', href: '/campus-life/' },
       { label: 'News & Events', href: '/news/' },
       { label: 'About the College', href: '/about/' },
-      { label: 'Faculty', href: '/faculty/' },
     ],
   },
   {
