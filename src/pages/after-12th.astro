@@ -9,10 +9,8 @@ import { secondYearEntry as rule } from '../data/secondYearEntry';
 ---
 
 <BaseLayout title="Diploma after Class 12" description="Direct second-year diploma admission for eligible Class 12 students at Maruthi Polytechnic College: who is eligible under DoTE rules, what you study and what comes next." crumbs={[{ label: 'After Class 12' }]} eligibilityHref="#eligibility">
-  <PageHero title="Direct *second-year* diploma for eligible Class 12 students" lede="Passed Class 12 with at least three subjects from the prescribed DoTE list? You can apply for direct second-year admission and finish in two years instead of three." primary={{ label: 'Check eligibility', href: '#eligibility' }} secondary={{ label: 'Send my subjects on WhatsApp', href: whatsappUrl('Hello, I passed Class 12 with these subjects: ___. Am I eligible for direct second-year diploma admission?', 'polytechnic') }} image={photos.polyComputerRows.src} imageAlt={photos.polyComputerRows.alt} />
-  <Section title="A second chance to choose a technical direction">
-    <div class="prose"><p>Perhaps you discovered an interest in computers, machines or electrical systems during Class 12. A diploma can provide a practical route into those subjects, with direct second-year entry for eligible students. If you later decide to pursue a degree, lateral entry gives you another route to B.E./B.Tech.</p><p>Compare the time, subjects and career goals with other courses before choosing. <a href="/programmes/">Explore all six technical branches</a>.</p></div>
-  </Section>
+  <PageHero title="Enter the second year after Class 12" lede="Passed Class 12 with at least three subjects from the prescribed DoTE list? You can apply for direct second-year admission and finish in two years instead of three." primary={{ label: 'Check eligibility', href: '#eligibility' }} secondary={{ label: 'Send my subjects on WhatsApp', href: whatsappUrl('Hello, I passed Class 12 with these subjects: ___. Am I eligible for direct second-year diploma admission?', 'polytechnic') }} image={photos.polyComputerRows.src} imageAlt={photos.polyComputerRows.alt} links={[{label:"Qualifying subjects",href:"#eligibility"},{label:"Study and progression",href:"#why"},{label:"Official rules",href:"#rules"}]} />
+
   <Section id="eligibility" variant="alt" title="Who is eligible?">
     <div class="split split--even">
       <div class="prose">
@@ -22,23 +20,26 @@ import { secondYearEntry as rule } from '../data/secondYearEntry';
           <li>There is no upper age limit.</li>
           <li>You join the third semester (second year) of the diploma. Branch choice depends on seats and the rules for that year.</li>
         </ul>
-        <p class="notice" style="margin-top:1.25rem">Maths and Physics are not the only qualifying subjects. Check the list below to see whether your Class 12 subjects meet the current requirements.</p>
+        <p class="notice" style="margin-top:1.25rem">Maths and Physics are not the only qualifying subjects. Use the list to see whether your Class 12 subjects meet the current requirements.</p>
       </div>
       <div class="card">
         <h3>Subjects that count, {rule.year}</h3>
         <ul class="subjects">{rule.subjects.map((s) => <li>{s}</li>)}</ul>
-        <p><a class="link-arrow" href={whatsappUrl('Hello, I passed Class 12 with these subjects: ___. Am I eligible for direct second-year diploma admission?', 'polytechnic')} target="_blank" rel="noopener">Check my subjects</a></p>
+        <p><a class="link-arrow"  data-contact-key="group-whatsapp" href={whatsappUrl('Hello, I passed Class 12 with these subjects: ___. Am I eligible for direct second-year diploma admission?', 'polytechnic')} target="_blank" rel="noopener">Check my subjects</a></p>
       </div>
     </div>
   </Section>
-  <Section title="Why a diploma after Class 12?">
+  <Section title="Choosing a technical direction">
+    <div class="prose"><p>Perhaps you discovered an interest in computers, machines or electrical systems during Class 12. A diploma can provide a practical route into those subjects, with direct second-year entry for eligible students. If you later decide to pursue a degree, lateral entry gives you another route to B.E./B.Tech.</p><p>Compare the time, subjects and career goals with other courses before choosing. <a href="/programmes/">Explore all six technical branches</a>.</p></div>
+  </Section>
+  <Section id="why" title="What the diploma route gives you">
     <div class="grid grid-3">
       <div class="card"><h3>Two years, not three</h3><p>Direct second-year admission means you complete the diploma in four semesters.</p></div>
       <div class="card"><h3>Practical skills</h3><p>Laboratories, workshops and projects give you skills you can show an employer.</p></div>
       <div class="card"><h3>Engineering can stay open</h3><p>Eligible diploma holders can apply for lateral entry into the second year of B.E./B.Tech.</p><a class="link-arrow" href="/diploma-to-engineering/">How that works</a></div>
     </div>
   </Section>
-  <Section variant="alt" title="Official source">
+  <Section id="rules" variant="alt" title="Official admission rules">
     <div class="prose">
       <p>Direct second-year (lateral entry) diploma admission in Tamil Nadu follows the rules published by the <a href="https://dte.tn.gov.in/" target="_blank" rel="noopener">Directorate of Technical Education</a> each year. The {rule.year} subject list is in the instructions on <a href={rule.source.href} target="_blank" rel="noopener">tnpoly.in</a>. Rules can change, so we always check the current year's notice with you.</p>
     </div>

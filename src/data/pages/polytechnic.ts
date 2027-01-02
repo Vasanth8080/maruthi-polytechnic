@@ -36,7 +36,7 @@ export const polytechnicPages: PageContent[] = [
     path: '/after-iti/',
     title: 'Diploma after ITI',
     description: 'Direct second-year diploma admission for eligible ITI candidates at Maruthi Polytechnic College, under Tamil Nadu DoTE rules.',
-    heading: 'Turn your ITI into a diploma',
+    heading: 'Build on your ITI with a diploma',
     lede: 'Eligible candidates with Class 10 and a two-year ITI qualification can apply for direct second-year admission to the diploma, and complete it in two years.',
     photo: photos.polyMilling,
     institution: inst,
@@ -44,25 +44,25 @@ export const polytechnicPages: PageContent[] = [
     secondary: enquiry,
     blocks: [
       {
+        kind: 'list',
+        id: 'eligibility',
+        title: 'Who can apply?',
+        items: [
+          'You have passed Class 10 (SSLC) <strong>and</strong> a two-year ITI course.',
+          'AICTE permits eligible two-year ITI graduates to apply to engineering diploma branches. Eligibility and branch availability follow current DoTE rules.',
+          'AICTE permits up to 10% additional seats (6 for most branches, 12 for Mechanical), plus eligible unfilled first-year seats. Class 12 and ITI applicants share the direct-entry route, subject to availability.',
+          'There is no age limit.',
+        ],
+        note: 'Tell us your ITI trade and year of passing on WhatsApp, and we will check which branches you can apply for.',
+        needs: ['poly-iti-trades'],
+      },
+      {
         "kind": "prose",
         "title": "From trade skills to engineering knowledge",
         "paras": [
           "An ITI fitter may understand how parts fit together. The diploma adds the opportunity to understand drawings, materials and how machines are designed or maintained. An electrical trade student can deepen their understanding of circuits, machines and power systems.",
           "For someone who wants to continue growing in a technical field, a diploma can be the bridge between trade training, broader technical responsibilities and a possible engineering degree."
         ]
-      },
-      {
-        kind: 'list',
-        id: 'eligibility',
-        title: 'Who can apply?',
-        items: [
-          'You have passed Class 10 (SSLC) <strong>and</strong> a two-year ITI course.',
-          'AICTE permits eligible two-year ITI graduates to apply to engineering diploma branches. The college will check the current DoTE rules and seat availability.',
-          'AICTE permits up to 10% additional seats (6 for most branches, 12 for Mechanical), plus eligible unfilled first-year seats. Class 12 and ITI applicants share the direct-entry route. Confirm actual availability.',
-          'There is no age limit.',
-        ],
-        note: 'Tell us your ITI trade and year of passing on WhatsApp, and we will check which branches you can apply for.',
-        needs: ['poly-iti-trades'],
       },
       {
         kind: 'cards',
@@ -93,7 +93,7 @@ export const polytechnicPages: PageContent[] = [
     path: '/learn-by-doing/',
     title: 'Learn by Doing',
     description: 'Practical learning at Maruthi Polytechnic College: laboratories, workshops, projects and industrial training as part of the DoTE diploma curriculum.',
-    heading: 'Practical learning is built into the diploma',
+    heading: 'Learn engineering by doing it',
     lede: 'The diploma combines classroom study with laboratories, workshops, technical exercises and projects.',
     photo: photos.polyAutoServicing,
     institution: inst,
@@ -223,7 +223,7 @@ export const polytechnicPages: PageContent[] = [
     path: '/projects-industry/',
     title: 'Projects & Industry',
     description: 'Industry exposure at Maruthi Polytechnic College: campus recruitment drives, industrial visits, projects and the placement order distribution function.',
-    heading: 'Meeting industry before you graduate',
+    heading: 'Student projects and industry visits',
     lede: 'Examples of final-year projects, visits and training from the college’s 2026 records.',
     photo: photos.polyCampusInterview,
     photoFrame: 'wide',
@@ -241,15 +241,11 @@ export const polytechnicPages: PageContent[] = [
       },
       {
         kind: 'table',
-        title: 'Industrial visits and internships, 2026',
-        intro: 'Examples of second-year visits and 15-day third-year training in May 2026.',
+        title: 'Industrial visits and training, 2026',
+        intro: 'Recorded visits, internships and training from the college’s 2026 records.',
         variant: 'alt',
-        head: ['Branch', 'Second year: industrial visit', 'Third year: internship or training'],
-        rows: office.map(([slug, o]) => {
-          const cell = (y: 'Second year' | 'Third year') => o.visits.filter((x) => x.year === y).map((x) => `${x.where}<br><small>${x.when}, ${x.duration.toLowerCase()}</small>`).join('<br>') || 'Not listed';
-          return [branchName(slug), cell('Second year'), cell('Third year')];
-        }),
-        note: 'Mechanical and Automobile students trained at vehicle dealerships and workshops. Computer students took a 15-day AI tools and prompt engineering course. Third-year Civil training is not listed in these records.',
+        head: ['Branch', 'Activity', 'When and duration'],
+        rows: office.flatMap(([slug,o]) => o.visits.map(x => [branchName(slug), `${x.kind}: ${x.where}<br><small>${x.year}</small>`, `${x.when}, ${x.duration.toLowerCase()}`])),
       },
       {
         kind: 'cards',

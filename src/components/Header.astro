@@ -106,8 +106,8 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
         }
       </ul>
       <p class="drawer-contact">
-        <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a  data-contact-key="group-general" href={`tel:${site.generalPhone.tel}`}>General enquiries: {site.generalPhone.display}</a>
+        <a  data-contact-key="group-email" href={`mailto:${site.email}`}>Shared Trust email: {site.email}</a>
       </p>
     </nav>
   </div>

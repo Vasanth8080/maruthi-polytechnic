@@ -32,15 +32,16 @@ const rows = [
     secondary={{ label: 'Compare the six branches', href: '/programmes/' }}
     image={photos.polyElectronicsBench.src}
     imageAlt={photos.polyElectronicsBench.alt}
+    links={[{label:"Compare routes",href:"#compare"},{label:"Does it suit you?",href:"#fit"},{label:"Placement records",href:"#results"}]}
   />
 
-  <Section title="The two routes side by side">
-    <div class="table-wrap">
-      <table class="cmp">
-        <thead><tr><td></td><th scope="col">Diploma, then B.E.</th><th scope="col">Class 11 and 12, then B.E.</th></tr></thead>
-        <tbody>
+  <Section id="compare" title="Two routes to an engineering degree">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparison of two education routes">
+      <table class="cmp responsive-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Comparison</th><th scope="col" role="columnheader">Diploma, then B.E.</th><th scope="col" role="columnheader">Class 11 and 12, then B.E.</th></tr></thead>
+        <tbody role="rowgroup">
           {rows.map((r) => (
-            <tr><th scope="row">{r.label}</th><td data-l="Diploma first">{r.diploma}</td><td data-l="Class 11 first">{r.school}</td></tr>
+            <tr role="row"><th scope="row" role="rowheader">{r.label}</th><td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Diploma, then B.E.</span><span class="cell-value">{r.diploma}</span></td><td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Class 11 and 12, then B.E.</span><span class="cell-value">{r.school}</span></td></tr>
           ))}
         </tbody>
       </table>
@@ -48,18 +49,18 @@ const rows = [
     <p class="fine">B.E. rules here are for {lateralEntry.year}. Admission depends on marks and available seats. <a href="/diploma-to-engineering/#marks">See the marks engineering colleges accepted last year</a></p>
   </Section>
 
-  <Section variant="alt" title="A diploma is a good fit if you">
+  <Section id="fit" variant="alt" title="Is a diploma right for you?">
     <ul class="checklist prose">
       <li>learn better by making, testing and repairing things than from books alone</li>
       <li>want a qualification you can work with in three years, and still have B.E. ahead of you</li>
       <li>do better with steady work through the year than with one big exam</li>
       <li>already know you like machines, electricity, electronics, vehicles, computers or construction</li>
     </ul>
-    <p class="other">If you want medicine, arts, commerce or pure science, or you are not yet sure about engineering, Class 11 and 12 is the better choice.</p>
+    <p class="other">If you want medicine, arts, commerce or pure science, or you are not yet sure about engineering, Class 11 and 12 may offer a wider set of options.</p>
   </Section>
 
   {latest && (
-    <Section title={`${latest.placedStudents} of our diploma students were placed in ${latest.academicYear}`}>
+    <Section id="results" title={`${latest.placedStudents} of our diploma students were placed in ${latest.academicYear}`}>
       <p class="prose">{latest.recruiters.map((r) => `${r.name} (${r.placed})`).join(', ')}.</p>
       <p><a class="link-arrow" href="/placements/">See published placement records</a></p>
     </Section>
@@ -72,45 +73,6 @@ const rows = [
   .cmp th {
     font-size: var(--fs-sm);
     color: var(--navy-ink);
-  }
-  .cmp thead td {
-    background: transparent;
-  }
-  @media (max-width: 640px) {
-    .cmp thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .cmp,
-    .cmp tbody,
-    .cmp th,
-    .cmp td {
-      display: block;
-    }
-    .cmp tr {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      padding: 0.9rem 0;
-      border-bottom: 1px solid var(--line);
-    }
-    .cmp tbody th {
-      grid-column: 1 / -1;
-    }
-    .cmp tbody th,
-    .cmp td {
-      border: 0;
-      background: none;
-      padding-block: 0.3rem;
-    }
-    .cmp td::before {
-      content: attr(data-l);
-      display: block;
-      font-size: var(--fs-sm);
-      color: var(--ink-2);
-    }
   }
   .other {
     margin-top: 1.5rem;

@@ -13,10 +13,10 @@ const message = 'Hello, I would like to enquire about admissions at Maruthi Poly
   <h3>{heading}</h3>
   <p class="inst">{site.name}</p>
   <ul>
-    <li><span>Admissions</span><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
-    <li><span>General enquiries</span><a href="tel:+919843808104">+91 98438 08104</a></li>
-    <li><span>Shared WhatsApp</span><a href={whatsappUrl(message)} target="_blank" rel="noopener">{site.whatsappDisplay}</a></li>
-    <li><span>Email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li data-contact-key="poly-admissions"><span>Admissions</span><a data-contact-key="poly-admissions" href={`tel:${phone.tel}`}>{phone.display}</a></li>
+    <li data-contact-key="group-general"><span>General enquiries</span><a  data-contact-key="group-general" href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a></li>
+    <li data-contact-key="group-whatsapp"><span>Shared WhatsApp</span><a  data-contact-key="group-whatsapp" href={whatsappUrl(message)} target="_blank" rel="noopener">{site.whatsappDisplay}</a></li>
+    <li data-contact-key="group-email"><span>Shared Trust email</span><a  data-contact-key="group-email" href={`mailto:${site.email}`}>{site.email}</a></li>
     <li><span>Office hours</span>{site.officeHours}</li>
   </ul>
 </div>

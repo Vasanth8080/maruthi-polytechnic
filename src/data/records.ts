@@ -236,12 +236,6 @@ export const trustFacts = {
  */
 export const milestones: { year: string; title: string; detail: string; status: Approval['status'] }[] = [
   {
-    year: '1995',
-    title: 'Maruthi Educational Trust founded',
-    detail: 'The Trust was set up to bring higher education within reach of students from nearby villages.',
-    status: 'VERIFIED',
-  },
-  {
     year: '1996–97',
     title: 'Maruthi Polytechnic College begins',
     detail: 'The Trust’s first institution: diploma education in engineering for students from the surrounding rural area.',

@@ -7,7 +7,7 @@ interface Faq {
 }
 const ok = (value: string, source: string): Verified<string> => ({ value, status: 'VERIFIED', source });
 const bus = ok(
-  `Maruthi runs buses from nearby towns and villages. See the College buses section under Labs & Workshops, or call the transport desk on +91 96552 19493 to confirm your stop and pickup time.`,
+  `Maruthi runs buses from nearby towns and villages. See the College buses section under Labs & Workshops<span data-contact-key="group-transport">, or call the transport desk on <a href="tel:+919655219493" data-contact-key="group-transport">+91 96552 19493</a> to confirm your stop and pickup time</span>.`,
   'College office transport information',
 );
 

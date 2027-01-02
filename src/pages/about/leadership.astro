@@ -19,32 +19,31 @@ const trustees = trust?.status === 'ok' ? ordered(trust.value.filter(p => !['Pri
 ---
 {!enabled ? <ContentPage page={original} /> : (
   <BaseLayout title="Leadership" description="Leadership of Maruthi Polytechnic College and the Maruthi Educational Trust." crumbs={[{ label:'About', href:'/about/' }, { label:'Leadership' }]} noindex={unavailable}>
-    <PageHero title={original.heading} lede={original.lede} image={original.photo?.src} imageAlt={original.photo?.alt} imageSrcset={original.photo?.srcset} />
+    <PageHero title={original.heading} lede={original.lede} image={original.photo?.src} imageAlt={original.photo?.alt} imageSrcset={original.photo?.srcset} links={[{label:"College leadership",href:"#principal"},{label:"Trust members",href:"#trust"}]} />
     <Section id="principal" title="College leadership">
       {college?.status !== 'ok' ? <p class="notice">College leadership details are temporarily unavailable.</p> : principal.length === 0 ? <p>No current college leadership record is published.</p> : (
-        <div class="grid grid-2">{principal.map(person => (
-          <article class="card">
-            {person.photo && <img class="portrait" src={person.photo.src} alt={person.photo.alt} loading="lazy" decoding="async" />}
-            <h3>{person.name}</h3><p>{person.role}{person.qualification && <> · {person.qualification}</>}</p>
-            {person.message.map(p => <p>{p}</p>)}
+        <div class="principal-panel">{principal.map(person => (
+          <article class="person-card">
+            {person.photo ? <img class="portrait" src={person.photo.src} alt={person.photo.alt} loading="lazy" decoding="async" /> : <div class="portrait-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="16" r="7" stroke="currentColor" stroke-width="2"/><path d="M11 40v-4c0-7 6-11 13-11s13 4 13 11v4" stroke="currentColor" stroke-width="2"/></svg></div>}
+            <div class="person-text"><h3>{person.name}</h3><p>{person.role}{person.qualification && <> · {person.qualification}</>}</p></div>
           </article>
         ))}</div>
       )}
     </Section>
     <Section id="trust" title="The Maruthi Educational Trust" variant="alt">
-      <p class="prose">The Trust was founded in 1995 and runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.</p>
+      <p class="prose">Serving students since 1996, the Trust runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.</p>
       {trust?.status !== 'ok' ? <p class="notice">Trust leadership details are temporarily unavailable.</p> : trustees.length === 0 ? <p>No current Trust leadership record is published.</p> : (
         <div class="grid trustees">{trustees.map(person => (
-          <article class="card">
-            {person.photo && <img class="portrait" src={person.photo.src} alt={person.photo.alt} loading="lazy" decoding="async" />}
-            <h3>{person.name}</h3><p>{person.role}{person.qualification && <> · {person.qualification}</>}</p>
+          <article class="person-card">
+            {person.photo ? <img class="portrait" src={person.photo.src} alt={person.photo.alt} loading="lazy" decoding="async" /> : <div class="portrait-placeholder" aria-hidden="true"><svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="16" r="7" stroke="currentColor" stroke-width="2"/><path d="M11 40v-4c0-7 6-11 13-11s13 4 13 11v4" stroke="currentColor" stroke-width="2"/></svg></div>}
+            <div class="person-text"><h3>{person.name}</h3><p>{person.role}{person.qualification && <> · {person.qualification}</>}</p></div>
           </article>
         ))}</div>
       )}
     </Section>
     <Section title="More about the college">
       <div class="grid grid-3">
-        <div class="card"><h3><a class="link-arrow" href="/faculty/">Faculty</a></h3><p>Teaching staff, qualifications and experience by branch.</p></div>
+        <div class="card"><h3><a class="link-arrow" href="/mandatory-disclosure/">Mandatory Disclosure</a></h3><p>Approval, intake and statutory records.</p></div>
         <div class="card"><h3><a class="link-arrow" href="/committees/">Statutory Committees</a></h3><p>Anti-ragging, grievance, ICC and SC/ST committees.</p></div>
         <div class="card"><h3><a class="link-arrow" href="https://maruthiinstitutions.org/">Maruthi Institutions</a></h3><p>The group of institutions on the Maruthi campus.</p></div>
       </div>
@@ -53,7 +52,12 @@ const trustees = trust?.status === 'ok' ? ordered(trust.value.filter(p => !['Pri
   </BaseLayout>
 )}
 <style>
-  .portrait { width:100%; max-width:14rem; height:15rem; object-fit:contain; object-position:top left; display:block; margin-bottom:1rem; }
-  .trustees { margin-top:1.5rem; grid-template-columns:repeat(auto-fill,minmax(min(100%, 16rem),1fr)); }
-  .card { overflow-wrap:anywhere; }
+  .principal-panel{max-width:48rem}
+  .person-card{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);padding:1rem;min-width:0;overflow-wrap:anywhere}
+  .principal-panel .person-card{grid-template-columns:8rem minmax(0,1fr);border-top:3px solid var(--crest)}
+  .portrait,.portrait-placeholder{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;display:block;background:var(--crest-sky);color:var(--crest)}
+  .portrait-placeholder{display:grid;place-items:center}
+  .person-text p{margin:0;color:var(--ink-2);font-size:var(--fs-sm)}
+  .trustees{margin-top:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:.8rem}
+  @media(max-width:420px){.principal-panel .person-card{grid-template-columns:6rem minmax(0,1fr)}}
 </style>

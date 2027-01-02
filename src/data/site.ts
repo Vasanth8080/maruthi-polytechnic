@@ -19,8 +19,14 @@ const admissionsPhone: PhoneContact = {
   whatsapp: '919843808104',
 };
 
+const generalPhone: PhoneContact = {
+  display: '+91 98438 08104',
+  tel: '+919843808104',
+  whatsapp: '919843808104',
+};
+
 export const contacts = {
-  general: admissionsPhone,
+  general: generalPhone,
   admissions: admissionsPhone,
 };
 
@@ -28,7 +34,7 @@ export const contacts = {
 export const admissionContact = (_institution?: InstitutionId): PhoneContact => admissionsPhone;
 export const institutionFromPath = (_path: string): InstitutionId | undefined => 'polytechnic';
 export const enquiryInstitution = (_path: string): InstitutionId | undefined => 'polytechnic';
-export const contextualContact = (_path: string): PhoneContact => admissionsPhone;
+export const contextualContact = (path: string): PhoneContact => path.startsWith('/admissions') ? admissionsPhone : generalPhone;
 
 export const site = {
   name: 'Maruthi Polytechnic College',
@@ -50,11 +56,12 @@ export const site = {
       'https://www.google.com/maps/dir/?api=1&destination=Maruthi%20Group%20of%20Institutions&destination_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
-  phones: [{ label: 'Admissions', display: admissionsPhone.display, tel: admissionsPhone.tel }, { label: 'General enquiries', display: '+91 98438 08104', tel: '+919843808104' }],
+  phones: [{ label: 'Admissions', display: admissionsPhone.display, tel: admissionsPhone.tel }, { label: 'General enquiries', display: generalPhone.display, tel: generalPhone.tel }],
   primaryPhone: admissionsPhone,
+  generalPhone,
   transportPhone: { display: '+91 96552 19493', tel: '+919655219493' },
-  whatsapp: admissionsPhone.whatsapp,
-  whatsappDisplay: '+91 98438 08104',
+  whatsapp: generalPhone.whatsapp,
+  whatsappDisplay: generalPhone.display,
   // Current Trust office email until the college's own address is confirmed.
   email: 'maruthiedutrust1995@gmail.com',
   // Office opening hours are awaiting confirmation. Never display an assumed schedule.
@@ -96,7 +103,6 @@ export const primaryNav: NavItem[] = [
           { label: 'About the College', href: '/about/' },
           { label: 'Vision & Mission', href: '/about/vision-mission/' },
           { label: 'Leadership & Trust', href: '/about/leadership/' },
-          { label: 'Faculty', href: '/faculty/' },
           { label: 'Campus Life (NSS, YRC, RRC)', href: '/campus-life/' },
           { label: 'News & Events', href: '/news/' },
         ],
@@ -222,7 +228,6 @@ export const footerColumns: { heading: string; links: NavLink[] }[] = [
       { label: 'Campus Life (NSS/YRC)', href: '/campus-life/' },
       { label: 'News & Events', href: '/news/' },
       { label: 'About the College', href: '/about/' },
-      { label: 'Faculty', href: '/faculty/' },
     ],
   },
   {

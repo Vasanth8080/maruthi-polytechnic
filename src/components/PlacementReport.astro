@@ -61,20 +61,20 @@ const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
           {earlier.length > 0 && (
             <>
               <h3 class="sub">Earlier published records</h3>
-              <div class="table-wrap years">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Academic year</th>
-                      <th scope="col">Students placed</th>
-                      <th scope="col">Recruiters</th>
-                      <th scope="col">Report</th>
+              <div class="table-wrap years" tabindex="0" role="region" aria-label="Earlier placement records">
+                <table class="responsive-table" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th scope="col" role="columnheader">Academic year</th>
+                      <th scope="col" role="columnheader">Students placed</th>
+                      <th scope="col" role="columnheader">Recruiters</th>
+                      <th scope="col" role="columnheader">Report</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody role="rowgroup">
                     {earlier.map((y) => (
-                      <tr>
-                        <td>
+                      <tr role="row">
+                        <th scope="row" role="rowheader">
                           {y.academicYear}
                           {y.status === 'PENDING' && (
                             <>
@@ -84,10 +84,10 @@ const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
                               </span>
                             </>
                           )}
-                        </td>
-                        <td>{y.placedStudents}<span class="unit"> students placed</span></td>
-                        <td>{y.recruiters.map((r) => r.name.split(/[,(]/)[0].replace(/\s+(Pvt|Ltd|Limited)\.?.*$/i, '')).join(', ')}</td>
-                        <td>
+                        </th>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Students placed</span><span class="cell-value">{y.placedStudents}</span></td>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Recruiters</span><span class="cell-value">{y.recruiters.map((r) => r.name.split(/[,(]/)[0].replace(/\s+(Pvt|Ltd|Limited)\.?.*$/i, '')).join(', ')}</span></td>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Report</span><span class="cell-value">
                           {y.pdf ? (
                             <a href={y.pdf}>PDF</a>
                           ) : y.sourceUrl ? (
@@ -95,7 +95,7 @@ const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
                           ) : (
                             y.source
                           )}
-                        </td>
+                        </span></td>
                       </tr>
                     ))}
                   </tbody>
@@ -176,46 +176,6 @@ const max = latest ? Math.max(...latest.recruiters.map((r) => r.placed)) : 0;
     font-weight: 700;
     text-align: right;
     font-variant-numeric: tabular-nums;
-  }
-  .unit {
-    display: none;
-  }
-  /* On phones each year becomes its own block, so company names keep the full width. */
-  @media (max-width: 640px) {
-    .years table {
-      min-width: 0;
-    }
-    .years thead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .years table,
-    .years tbody,
-    .years tr,
-    .years td {
-      display: block;
-    }
-    .years tr {
-      padding: 0.9rem 1rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .years tr:last-child {
-      border-bottom: 0;
-    }
-    .years td {
-      padding: 0.1rem 0;
-      border: 0;
-    }
-    .years td:first-child {
-      font-weight: 700;
-      color: var(--navy-ink);
-    }
-    .unit {
-      display: inline;
-    }
   }
   @media (max-width: 560px) {
     .bars li {

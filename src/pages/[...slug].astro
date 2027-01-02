@@ -8,7 +8,7 @@ import { pages } from '../data/pages';
 import type { PageContent } from '../data/pages/types';
 
 export const getStaticPaths = (() =>
-  pages.filter((page) => page.path !== '/about/leadership/').map((page) => ({ params: { slug: page.path.replace(/^\/|\/$/g, '') }, props: { page } }))) satisfies GetStaticPaths;
+  pages.filter((page) => !['/about/leadership/', '/facilities/'].includes(page.path)).map((page) => ({ params: { slug: page.path.replace(/^\/|\/$/g, '') }, props: { page } }))) satisfies GetStaticPaths;
 
 interface Props {
   page: PageContent;

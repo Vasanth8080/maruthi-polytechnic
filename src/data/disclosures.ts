@@ -26,7 +26,7 @@ export const statutoryCommittees: StatutoryCommittee[] = [
       'Review complaints and recommend action as required by government and AICTE norms.',
     ],
     reportingMechanism:
-      'Students or parents can report any incident immediately to the Principal’s Office, any HOD, or on the admissions line +91 97511 33133, or via the National Anti-Ragging Helpline (1800-180-5522).',
+      'Students or parents can report any incident immediately to the Principal’s Office, any HOD, <span data-contact-key="poly-admissions">or on the admissions line <a href="tel:+919751133133" data-contact-key="poly-admissions">+91 97511 33133</a>,</span> or via the National Anti-Ragging Helpline (1800-180-5522).',
     membersStatus: 'PENDING',
     membersNote: 'Current academic-year committee roster and member names are awaiting office confirmation for 2026–27.',
   },
@@ -74,7 +74,7 @@ export const statutoryCommittees: StatutoryCommittee[] = [
       'Address equal opportunity and discrimination concerns.',
     ],
     reportingMechanism:
-      'Students may approach the SC/ST Committee Coordinator at the college office, or call +91 97511 33133.',
+      'Students may approach the SC/ST Committee Coordinator at the college office<span data-contact-key="poly-admissions">, or call <a href="tel:+919751133133" data-contact-key="poly-admissions">+91 97511 33133</a></span>.',
     membersStatus: 'PENDING',
     membersNote: 'Current academic-year SC/ST Committee member roster is awaiting office confirmation for 2026–27.',
   },
