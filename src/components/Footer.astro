@@ -40,8 +40,9 @@ const year = new Date().getFullYear();
       </address>
       <p>
         <a href={`tel:${site.primaryPhone.tel}`}>Admissions: {site.primaryPhone.display}</a>
+        <a href={`tel:${site.generalPhone.tel}`}>General enquiries: {site.generalPhone.display}</a>
         <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href="/contact/#reach">All contact details</a>
       </p>
     </div>
 

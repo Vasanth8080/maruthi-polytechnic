@@ -285,7 +285,7 @@ const cutout = {
       <div>
         <h2 id="faq-h">What parents ask us</h2>
         <p class="faq-call">
-          More questions? Call <a href={`tel:${phone.tel}`}>{phone.display}</a>.
+          More general questions? Call <a href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a>.
         </p>
       </div>
       <div>
@@ -308,7 +308,7 @@ const cutout = {
         <h2 id="ask-h">Ask us about your admission</h2>
         <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens a draft with your question. Press Send there to contact us.</p>
         <p class="ask-call">
-          Or call <a href={`tel:${phone.tel}`}>{phone.display}</a>
+          Or call admissions: <a href={`tel:${phone.tel}`}>{phone.display}</a>
         </p>
       </div>
       <form class="ask-form" action="/admissions/#enquire" data-ask data-wa={site.whatsapp}>
