@@ -19,6 +19,7 @@ import {
   experience,
   firstYearLabs,
   staffIn,
+  teachingStaff,
   totalIntake,
   totalLateral,
   type BranchSlug,
@@ -105,7 +106,7 @@ export const collegePages: PageContent[] = [
         kind: 'prose',
         title: 'How the college began',
         paras: [
-          'The Maruthi Educational Trust was founded in 1995. The Polytechnic opened in 1996–97. Today Maruthi also has a school, College of Education and Institute of Hotel Management on the campus near Attur.',
+          'Maruthi has served students since 1996, beginning with the Polytechnic in the 1996–97 academic year. Today Maruthi also has a school, College of Education and Institute of Hotel Management on the campus near Attur.',
           'The college provides practical technical education and a route to employment or further study for students from nearby towns and villages.',
           'The Trust considers fee concessions case by case.',
         ],
@@ -118,6 +119,7 @@ export const collegePages: PageContent[] = [
           { title: 'Six branches', text: 'Mechanical, Electrical & Electronics, Electronics & Communication, Automobile, Computer and Civil Engineering.' },
           { title: `${totalIntake} first-year seats`, text: `Approved by AICTE for ${aicteApproval.academicYear}; up to ${totalLateral} additional direct second-year places, plus eligible first-year vacancies where available.` },
           { title: 'DoTE college code 508', text: `Listed in the ${aicteApproval.affiliation} directory.` },
+          { title: `${teachingStaff.length} teaching staff`, text: 'Reported in the 2026–27 college staff list, across six branches and General Engineering. Excludes the Principal and support staff.' },
         ],
       },
       {
@@ -139,7 +141,7 @@ export const collegePages: PageContent[] = [
     title: 'Vision & Mission',
     parent: about,
     description: 'The vision and mission of Maruthi Polytechnic College, Attur: practical, value-based technical education for rural students.',
-    heading: 'Our vision and mission',
+    heading: 'Vision and mission',
     lede: 'The aims of Maruthi Polytechnic College, summarised from its published vision and mission.',
     photo: photos.polyStudents,
     blocks: [
@@ -177,7 +179,7 @@ export const collegePages: PageContent[] = [
     title: 'Leadership',
     parent: about,
     description: `Leadership of Maruthi Polytechnic College: Principal ${principal?.name ?? ''} and the Maruthi Educational Trust.`,
-    heading: 'Who leads the college',
+    heading: 'College leadership and the Trust',
     lede: 'The college is run by the Maruthi Educational Trust. The Principal leads the teaching staff and the day-to-day work of the college.',
     photo: photos.polyGuidanceHall,
     blocks: [
@@ -197,7 +199,7 @@ export const collegePages: PageContent[] = [
         title: 'The Maruthi Educational Trust',
         variant: 'alt',
         paras: [
-          'The Trust was founded in 1995 and runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.',
+          'Serving students since 1996, the Trust runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.',
         ],
         needs: ['trust-leadership'],
       },
@@ -215,8 +217,8 @@ export const collegePages: PageContent[] = [
     path: '/campus-life/',
     title: 'Campus Life',
     description: 'Life at Maruthi Polytechnic College: NSS, Youth Red Cross, Red Ribbon Club, sports, industrial visits, alumni meets and hostel accommodation.',
-    heading: 'More than *classrooms*',
-    lede: 'Campus activities include sports, industrial visits and alumni meets.',
+    heading: 'Life on the Polytechnic campus',
+    lede: 'Sport, campus activities, industrial visits and accommodation are part of daily college life.',
     photo: photos.polyKabaddi,
     blocks: [
       {
@@ -224,7 +226,7 @@ export const collegePages: PageContent[] = [
         id: 'nss',
         title: 'National Service Scheme (NSS)',
         paras: [
-          'The National Service Scheme focuses on student community service. Ask the college about current activities.',
+          'The National Service Scheme focuses on student community service.',
         ],
         needs: ['poly-clubs'],
       },
@@ -235,7 +237,7 @@ export const collegePages: PageContent[] = [
         title: 'Youth Red Cross and Red Ribbon Club',
         items: [
           { title: 'Youth Red Cross (YRC)', text: '<span id="yrc"></span>Focuses on health awareness and community service.' },
-          { title: 'Red Ribbon Club (RRC)', text: '<span id="rrc"></span>Focuses on HIV/AIDS awareness and safe blood donation. Ask the college about current events.' },
+          { title: 'Red Ribbon Club (RRC)', text: '<span id="rrc"></span>Focuses on HIV/AIDS awareness and safe blood donation.' },
         ],
         needs: ['poly-clubs'],
       },
@@ -259,7 +261,7 @@ export const collegePages: PageContent[] = [
         variant: 'alt',
         paras: [
           `Hostel arrangements are provided for students of the polytechnic. ${hostel.separate} ${hostel.college}`,
-          'Before admission, ask the office about room availability, fees, meals and supervision.',
+          'Arrange residential accommodation with the admissions office. <a href="/facilities/#hostel">Hostel information</a> · <a href="/facilities/#transport">College bus routes</a>.',
         ],
       },
     ],
@@ -270,7 +272,7 @@ export const collegePages: PageContent[] = [
     title: 'Scholarships',
     parent: { label: 'Admissions', href: '/admissions/' },
     description: 'Scholarships diploma students at Maruthi Polytechnic College may be eligible for (AICTE Pragati and Saksham, Tamil Nadu schemes), Trust fee concessions and the documents you usually need.',
-    heading: 'Understand the support you may be eligible for',
+    heading: 'Scholarships and fee concessions',
     lede: 'Scholarships depend on the scheme rules, family income and other eligibility conditions. Ask the college office which application process applies to you.',
     photo: photos.polyLibrary,
     primary: { label: 'Ask about scholarships', href: '/contact/' },
@@ -344,11 +346,9 @@ export const collegePages: PageContent[] = [
         style: 'bullet',
         variant: 'alt',
         items: aicteHistoricalApprovals,
-        note: 'Copies of earlier approval orders are available from the college office.',
       },
       officialSources,
     ],
-    cta: { headline: 'Need a copy of an approval order?', text: 'Tell the office the academic year and we will share the copy.', primary: { label: 'Contact the office', href: '/contact/' }, secondary: enquiry },
   },
 
   {
@@ -357,7 +357,7 @@ export const collegePages: PageContent[] = [
     parent: disclosures,
     description: 'Statutory committees of Maruthi Polytechnic College: Anti-Ragging Committee and Squad, Grievance Redressal Committee, Internal Complaints Committee and SC/ST Committee.',
     heading: 'Statutory committees and reporting contacts',
-    lede: 'The committees listed below address ragging, student grievances, harassment complaints and SC/ST student support. Contact the college for the current committee members and direct reporting contacts.',
+    lede: 'Reporting contacts for ragging, student grievances, harassment complaints and SC/ST student support.',
     blocks: [
       {
         kind: 'prose',
@@ -393,6 +393,7 @@ export const collegePages: PageContent[] = [
       { kind: 'facts', title: 'The institution', rows: disclosureSummary.map((r) => ({ label: r.label, value: ok(r.value) })) },
       intakeTable('alt'),
       labsTable,
+      { kind: 'links', id: 'faculty', title: 'Teaching staff, 2026–27', intro: `${teachingStaff.length} teaching staff are reported across the six branches and General Engineering, excluding the Principal and support staff.`, variant: 'alt', items: [{ label: 'Staff disclosure record (PDF)', href: '/downloads/statutory/staff-disclosure-2026-27.pdf', text: 'Staff details reported by the Polytechnic office for 2026–27; statutory record extract.' }], needs: ['poly-staff-names', 'poly-civil-staff', 'poly-disclosure-extra'] },
       {
         kind: 'links',
         title: 'Also part of the disclosure',
@@ -402,9 +403,8 @@ export const collegePages: PageContent[] = [
           { label: 'Admissions', href: '/admissions/', text: 'Eligibility, documents and the admission steps.' },
         ],
       },
-      { kind: 'prose', title: 'Request additional institutional documents', paras: ['For the full mandatory disclosure record, contact the college office: approval and affiliation documents, audited financial statements for the last three financial years, approved fees and refund policy, and current committee rosters. This page does not yet contain those documents.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
+      { kind: 'prose', title: 'Statutory disclosure record', paras: ['The information and documents on this page form part of the college’s statutory disclosure record.'], needs: ['poly-disclosure-extra', 'poly-dote-code', 'poly-committees'] },
       officialSources,
     ],
-    cta: { headline: 'Need an official document?', text: 'Tell us which document and academic year you need. The office can advise on availability.', primary: { label: 'Contact the office', href: '/contact/' } },
   },
 ];

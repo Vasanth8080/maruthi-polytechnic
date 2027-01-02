@@ -1,89 +1,77 @@
 ---
-/** Shared institution admissions template: eligibility, documents, process, enquiry. */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from './PageHero.astro';
-import Section from './Section.astro';
+import PilotHeader from './PilotHeader.astro';
 import EnquiryForm from './EnquiryForm.astro';
-import ContactBlock from './ContactBlock.astro';
 import { polytechnicAdmissions as a } from '../data/admissions';
 import { photos } from '../data/media';
-import { hostel, hostelFor } from '../data/hostel';
+import { site, whatsappUrl } from '../data/site';
+import { hostel } from '../data/hostel';
 
-interface Props {
-  secondary?: { label: string; href: string };
-}
+interface Props { secondary?: {label:string;href:string}; }
 const { secondary } = Astro.props;
-const photo = photos.polyGuidanceHall;
+const entries=[
+  {title:'After Class 10',label:'First year · 3 years',href:'/after-10th/',detail:a.eligibility[0].detail},
+  {title:'After Class 12',label:'Direct second year · 2 years',href:'/after-12th/',detail:a.eligibility[1].detail.replace(/ See our <a[^>]+>After Class 12 page<\/a>\./,'')},
+  {title:'After ITI',label:'Direct second year · 2 years',href:'/after-iti/',detail:a.eligibility[2].detail.replace('Ask the office about the current DoTE rules and branch availability.','Eligibility and branch availability follow current DoTE rules.')},
+];
 ---
-
-<BaseLayout
-  title="Admissions"
-  description="How to join Maruthi Polytechnic College: eligibility after Class 10, Class 12 or ITI, documents and admission steps."
-  crumbs={[{ label: 'Admissions' }]}
-  eligibilityHref="#eligibility"
->
-  <PageHero title="How to join Maruthi Polytechnic" lede={a.intro} primary={{ label: 'Admission enquiry', href: '#enquire' }} image={photo.src} imageAlt={photo.alt} />
-
-  <Section tight id="eligibility" title="Who can apply">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th scope="col">Route</th><th scope="col">Eligibility</th></tr>
-        </thead>
-        <tbody>
-          {a.eligibility.map((e) => <tr><td><strong>{e.route}</strong></td><td set:html={e.detail} /></tr>)}
-        </tbody>
-      </table>
-    </div>
-    <p class="fine">{a.note}</p>
-  </Section>
-
-  <Section variant="alt" title="Admission steps">
-    <div class="split">
-      <ol class="steps">
-        {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
-      </ol>
-      <div class="card">
-        <h3>Documents to bring to the office</h3>
-        <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
-        <p class="fine">Call ahead to confirm any additional documents or photographs required. Do not send Aadhaar or certificates through a general WhatsApp enquiry.</p>
-        <h3 class="fees-h">Fees</h3>
-        <p class="fees">Ask for the current diploma fee schedule and any transport or hostel charges in writing. See <a href="/scholarships/">scholarships and fee concessions</a>.</p>
-        <p class="fees">The Trust considers fee concessions case by case.</p>
-        <h3 class="fees-h">Hostel accommodation</h3>
-        <p class="fees">{hostelFor('polytechnic')} <a href={hostel.href}>View hostel arrangements</a> and ask the admissions office to confirm availability, fees and residency details.</p>
+<BaseLayout title="Admissions" description="How to join Maruthi Polytechnic College: eligibility after Class 10, Class 12 or ITI, documents and admission steps." crumbs={[{label:'Admissions'}]} eligibilityHref="#eligibility">
+  <PilotHeader title="Start your diploma at Maruthi" lede={a.intro} photo={photos.polyStudents} primary={{label:'Admission enquiry',href:'#enquire'}} secondary={{label:'Check eligibility',href:'#eligibility'}} links={[{label:'Eligibility',href:'#eligibility'},{label:'How to apply',href:'#apply'},{label:'Fees & hostel',href:'#support'},{label:'Enquire',href:'#enquire'}]}/>
+  <div class="pilot-page">
+    <section class="pilot-section paper" id="eligibility">
+      <div class="container"><h2>Choose your entry route</h2><p class="intro">What you have already studied determines which year you can apply to.</p>
+        <div class="entry-list">{entries.map((e)=><article><div class="entry-route"><h3>{e.title}</h3><span>{e.label}</span></div><p set:html={e.detail}/><a class="link-arrow" href={e.href}>{e.title} details</a></article>)}</div>
+        <p class="fine">{a.note}</p>
       </div>
-    </div>
-  </Section>
-
-  <Section id="enquire" title="Make an admission enquiry" intro="Open a WhatsApp draft with your question, or call the admissions office.">
-    <div class="split">
-      <div><EnquiryForm /></div>
-      <div>
-        <ContactBlock heading="Admissions office" />
-        {secondary && <p style="margin-top:1rem"><a class="link-arrow" href={secondary.href}>{secondary.label}</a></p>}
+    </section>
+    <section class="pilot-section tint" id="apply">
+      <div class="container apply-layout">
+        <div><h2>How to apply</h2><p class="intro">Start with your branch and entry year, then visit the college office to complete the application.</p>
+          <ol class="application-steps">{a.steps.map((s,i)=><li><span aria-hidden="true">{i+1}</span><div><h3>{s.title}</h3><p>{s.detail}</p></div></li>)}</ol>
+        </div>
+        <aside class="documents"><h2>Documents for admission</h2><ul class="checklist">{a.documents.map(d=><li>{d}</li>)}</ul><p class="fine">Bring the originals to the office for verification. Do not send Aadhaar or certificates through a general WhatsApp enquiry.</p></aside>
       </div>
-    </div>
-  </Section>
+    </section>
+    <section class="pilot-section paper" id="support">
+      <div class="container"><h2>Prepare for college life</h2>
+        <div class="support-layout">
+          <article class="support-fees"><h3>Fees and scholarships</h3><p>Get the fee schedule in writing before admission. The Trust considers fee concessions case by case; government scholarship eligibility depends on the applicable scheme.</p><a class="link-arrow" href="/scholarships/">Scholarships and fee concessions</a></article>
+          <article><h3>Hostel accommodation</h3><p>Hostel arrangements are provided for Polytechnic students. {hostel.separate} {hostel.college}</p><a class="link-arrow" href={hostel.href}>Hostel arrangements</a></article>
+          <article><h3>Travel to campus</h3><p>Maruthi buses serve nearby towns and villages. Check your route and speak to the transport desk before admission.</p><a class="link-arrow" href="/facilities/#transport">Explore bus routes</a></article>
+        </div>
+      </div>
+    </section>
+    <section class="pilot-section tint" id="enquire">
+      <div class="container"><h2>Make an admission enquiry</h2><p class="intro">Open a WhatsApp draft with your question, or call the admissions office.</p>
+        <div class="enquiry-layout"><div><EnquiryForm/></div><aside class="enquiry-details"><h3>Admissions office</h3><p>{site.name}</p><dl>
+          <div data-contact-key="poly-admissions"><dt>Admissions phone</dt><dd><a  data-contact-key="poly-admissions" href={'tel:'+site.primaryPhone.tel}>{site.primaryPhone.display}</a></dd></div>
+          <div data-contact-key="group-general"><dt>General enquiries</dt><dd><a  data-contact-key="group-general" href={'tel:'+site.generalPhone.tel}>{site.generalPhone.display}</a></dd></div>
+          <div data-contact-key="group-whatsapp"><dt>Shared WhatsApp</dt><dd><a  data-contact-key="group-whatsapp" href={whatsappUrl('Hello, I would like to enquire about admissions at Maruthi Polytechnic College.')} target="_blank" rel="noopener">{site.whatsappDisplay}</a></dd></div>
+          <div data-contact-key="poly-admissions-email" data-contact-optional hidden><dt>Polytechnic admissions email</dt><dd><a data-contact-key="poly-admissions-email" data-contact-use="email" data-contact-value></a></dd></div>
+          <div data-contact-key="group-email"><dt>Shared Trust email</dt><dd><a  data-contact-key="group-email" href={'mailto:'+site.email}>{site.email}</a></dd></div>
+          <div><dt>Visit campus</dt><dd><a href="/contact/">Get directions</a></dd></div>
+        </dl>{secondary && <a class="link-arrow" href={secondary.href}>{secondary.label}</a>}</aside></div>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
-
 <style>
-  .fees-h {
-    margin-top: 1.5rem;
-  }
-  .fees {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .fine {
-    margin-top: 1rem;
-    font-size: var(--fs-xs);
-    color: var(--ink-3);
-    max-width: 48rem;
-  }
-  @media (min-width: 900px) {
-    :global(#enquire .split) {
-      grid-template-columns: 7fr 5fr;
-    }
-  }
+.entry-list{border:1px solid var(--line);border-top:3px solid var(--crest);margin-top:1rem}
+.entry-list article{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr) auto;gap:1.5rem;align-items:center;padding:1rem 1.2rem;border-bottom:1px solid var(--line)}
+.entry-list article:last-child{border:0}.entry-list article:nth-child(even){background:var(--paper)}
+.entry-route h3{margin:.1rem 0 .35rem;font-size:1.3rem}.entry-route span{font-size:var(--fs-sm);display:inline-block;color:var(--crest);background:var(--crest-sky);padding:.3rem .5rem;font-weight:650}.entry-list p{margin:0;color:var(--ink-2)}
+.apply-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.application-steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+.application-steps li{display:grid;grid-template-columns:2rem 1fr;gap:.75rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.application-steps li>span{width:2rem;height:2rem;background:var(--crest);color:#fff;display:grid;place-items:center;font-weight:700}
+.application-steps p{margin:0;color:var(--ink-2)}
+.documents{padding:clamp(1.2rem,3vw,2rem);background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--crest)}.documents h2{font-size:clamp(1.4rem,1.1rem + 1vw,2rem)}.documents .checklist{margin-top:1rem}
+.support-layout{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0;margin-top:1rem;border-block:1px solid var(--line)}
+.support-layout article{padding:1rem 1.2rem;border-right:1px solid var(--line)}
+.support-layout article:first-child{padding-left:0}.support-layout article:last-child{border:0}
+.support-layout p{font-size:var(--fs-sm);margin:0 0 .5rem}
+.enquiry-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(1.25rem,4vw,3rem);align-items:start}
+.enquiry-details{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--crest);padding:1.3rem}.enquiry-details p{margin-bottom:.9rem;color:var(--ink-3);font-size:var(--fs-sm)}
+.enquiry-details dl{margin:0;display:grid;gap:.8rem}.enquiry-details dt{color:var(--ink-3);font-size:var(--fs-xs);font-weight:650}.enquiry-details dd{margin:0;font-size:var(--fs-sm);overflow-wrap:anywhere}
+@media(max-width:800px){.entry-list article,.apply-layout,.enquiry-layout{grid-template-columns:1fr;gap:.75rem}.entry-list article>a{justify-self:start}.support-layout{grid-template-columns:1fr}.support-layout article{padding:1rem 0;border-right:0;border-bottom:1px solid var(--line)}}
 </style>

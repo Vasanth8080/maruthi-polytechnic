@@ -25,6 +25,8 @@ const { page } = Astro.props;
 const phone = site.primaryPhone;
 const title = page.title ?? page.heading;
 const crumbs = [...(page.parent ? [page.parent] : []), { label: title }];
+const blockId = (b: PageContent['blocks'][number], i: number) => b.id ?? (b.title ? 'section-' + (i+1) : undefined);
+const links = page.blocks.flatMap((b,i)=> b.title && blockId(b,i) && !['sources','needs','admissionBanner','contact'].includes(b.kind) ? [{label:b.title,href:'#'+blockId(b,i)}] : []).slice(0,5);
 const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions team can answer it by phone or WhatsApp.', primary: { label: 'Admission enquiry', href: '/admissions/#enquire' }, secondary: { label: 'Visit campus', href: '/contact/' } };
 
 ---
@@ -47,12 +49,13 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
     imageCaption={page.photoCaption}
     primary={page.primary}
     secondary={page.secondary}
+    links={links}
   />
 
   {
     page.blocks.map((b, i) => {
       const variant = b.variant ?? 'default';
-      const head = { id: b.id, title: b.title, intro: b.intro, variant, tight: i === 0 && !b.title, srTitle: ['cards', 'links'].includes(b.kind) ? title : undefined };
+      const head = { id: blockId(b,i), title: b.title, intro: b.intro, variant, tight: i === 0 && !b.title, srTitle: ['cards', 'links'].includes(b.kind) ? title : undefined };
       switch (b.kind) {
         case 'prose':
           return (
@@ -64,7 +67,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'cards':
           return (
             <Section {...head}>
-              <div class:list={['grid', `grid-${b.cols ?? 3}`]}>
+              <div class:list={['grid', `grid-${b.cols ?? 3}`, b.items.some(c=>c.photo) ? 'feature-deck' : 'info-list']}>
                 {b.items.map((c) => (
                   <div class:list={['card', { 'card--link': c.href }]}>
                     {c.photo && <div class="card-img"><FramedPhoto photo={c.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" /></div>}
@@ -102,7 +105,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           );
         case 'split':
           return (
-            <Section variant={variant}>
+            <Section variant={variant} id={blockId(b,i)}>
               <div class:list={['split', 'split--even', { 'split--reverse': b.reverse }]}>
                 <FramedPhoto photo={b.photo} />
                 <div class="reveal">
@@ -141,13 +144,13 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           return rows.length || pendingRows.length || (showPending && b.needs?.length) ? (
             <Section {...head}>
               {rows.length > 0 && (
-                <div class="table-wrap">
-                  <table>
-                    <tbody>
+                <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
+                  <table class="responsive-table facts-table" role="table">
+                    <tbody role="rowgroup">
                       {rows.map((r) => (
-                        <tr>
-                          <th scope="row">{r.label}</th>
-                          <td>{r.value.value}</td>
+                        <tr role="row" data-contact-key={r.label === 'Admissions contact' ? 'poly-admissions' : undefined}>
+                          <th scope="row" role="rowheader">{r.label}</th>
+                          <td role="cell">{r.label === 'Admissions contact' ? <span data-contact-key="poly-admissions">{r.value.value}</span> : r.value.value}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -166,39 +169,39 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'table':
           return (
             <Section {...head}>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr>
+              <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
+                <table class="responsive-table" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">{b.head.map((h) => <th scope="col" role="columnheader">{h}</th>)}</tr>
                   </thead>
                   {b.rows && b.rows.length > 0 && (
-                    <tbody>
+                    <tbody role="rowgroup">
                       {b.rows.map((r) => (
-                        <tr>
-                          <th scope="row" class="row-head" set:html={r[0]} />
-                          {r.slice(1).map((c) => <td set:html={c} />)}
+                        <tr role="row">
+                          <th scope="row" role="rowheader" class="row-head" set:html={r[0]} />
+                          {r.slice(1).map((c, index) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{b.head[index + 1]}</span><span class="cell-value" set:html={c} /></td>)}
                         </tr>
                       ))}
                     </tbody>
                   )}
                   {b.groups?.map((g) => (
-                    <tbody>
-                      <tr class="group-head">
-                        <th scope="colgroup" colspan={b.head.length}>{g.title}</th>
+                    <tbody role="rowgroup">
+                      <tr class="group-head" role="row">
+                        <th scope="colgroup" role="columnheader" colspan={b.head.length}>{g.title}</th>
                       </tr>
                       {g.rows.map((r) => (
-                        <tr>
-                          <th scope="row" class="row-head" set:html={r[0]} />
-                          {r.slice(1).map((c) => <td set:html={c} />)}
+                        <tr role="row">
+                          <th scope="row" role="rowheader" class="row-head" set:html={r[0]} />
+                          {r.slice(1).map((c, index) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{b.head[index + 1]}</span><span class="cell-value" set:html={c} /></td>)}
                         </tr>
                       ))}
                     </tbody>
                   ))}
                   {b.foot && (
-                    <tfoot>
-                      <tr>
-                        <th scope="row" class="row-head">{b.foot[0]}</th>
-                        {b.foot.slice(1).map((c) => <td><strong>{c}</strong></td>)}
+                    <tfoot role="rowgroup">
+                      <tr role="row">
+                        <th scope="row" role="rowheader" class="row-head">{b.foot[0]}</th>
+                        {b.foot.slice(1).map((c, index) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{b.head[index + 1]}</span><strong class="cell-value">{c}</strong></td>)}
                       </tr>
                     </tfoot>
                   )}
@@ -211,7 +214,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
         case 'links':
           return (
             <Section {...head}>
-              <div class="grid grid-3">
+              <div class="resource-list">
                 {b.items.map((l) => (
                   <div class="card card--link">
                     <h3>
@@ -248,8 +251,8 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
               <div class="prose">
                   {b.text && <p set:html={b.text} />}
                   <div class="btn-row">
-                    <a class="btn btn--secondary" href={`tel:${(b.phone === 'transport' ? site.transportPhone : phone).tel}`}>Call {(b.phone === 'transport' ? site.transportPhone : phone).display}</a>
-                    <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText)} target="_blank" rel="noopener">WhatsApp us</a>
+                    <a class="btn btn--secondary" data-contact-key={b.phone === 'transport' ? 'group-transport' : 'poly-admissions'} href={`tel:${(b.phone === 'transport' ? site.transportPhone : phone).tel}`}>Call {(b.phone === 'transport' ? site.transportPhone : phone).display}</a>
+                    <a class="btn btn--secondary"  data-contact-key="group-whatsapp" href={whatsappUrl(b.whatsappText)} target="_blank" rel="noopener">WhatsApp us</a>
                   </div>
               </div>
             </Section>
@@ -281,21 +284,21 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           return (
             <Section {...head}>
               {items.length ? (
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Route</th>
-                        <th scope="col">Areas covered</th>
-                        <th scope="col">Contact</th>
+                <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
+                  <table class="responsive-table" role="table">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th scope="col" role="columnheader">Route</th>
+                        <th scope="col" role="columnheader">Areas covered</th>
+                        <th scope="col" role="columnheader">Contact</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody role="rowgroup">
                       {items.map((r) => (
-                        <tr>
-                          <td>{r.route}</td>
-                          <td>{r.areas.join(', ')}</td>
-                          <td><a href={`tel:${r.contact.replace(/\s/g, '')}`}>{r.contact}</a></td>
+                        <tr role="row">
+                          <th scope="row" role="rowheader">{r.route}</th>
+                          <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Areas covered</span><span class="cell-value">{r.areas.join(', ')}</span></td>
+                          <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Contact</span><a class="cell-value"  data-contact-key="group-transport" href={`tel:${r.contact.replace(/\s/g, '')}`}>{r.contact}</a></td>
                         </tr>
                       ))}
                     </tbody>
@@ -312,25 +315,23 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           const items = publishable(downloads).filter((d) => d.institution === 'polytechnic');
           return (
             <Section {...head}>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Document</th>
-                      <th scope="col">Type</th>
-                      <th scope="col">Year</th>
-                      <th scope="col">File</th>
+              <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
+                <table class="responsive-table" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th scope="col" role="columnheader">Document</th>
+                      <th scope="col" role="columnheader">Type</th>
+                      <th scope="col" role="columnheader">Year</th>
+                      <th scope="col" role="columnheader">File</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody role="rowgroup">
                     {items.map((d) => (
-                      <tr>
-                        <td>{d.title}</td>
-                        <td>{d.category}</td>
-                        <td>{d.year}</td>
-                        <td>
-                          <a href={d.href}>{d.format}</a>
-                        </td>
+                      <tr role="row">
+                        <th scope="row" role="rowheader">{d.title}</th>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Type</span><span class="cell-value">{d.category}</span></td>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Year</span><span class="cell-value">{d.year}</span></td>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">File</span><a class="cell-value" href={d.href}>{d.format}</a></td>
                       </tr>
                     ))}
                   </tbody>

@@ -1,0 +1,33 @@
+---
+import type { Photo } from '../data/media';
+import type { Cta } from '../data/types';
+import CtaLinks from './CtaLinks.astro';
+import '../styles/inner-pilot.css';
+
+interface Props {
+  title: string;
+  lede: string;
+  photo: Photo;
+  primary?: Cta;
+  secondary?: Cta;
+  links: {label:string;href:string}[];
+}
+const { title, lede, photo, primary, secondary, links } = Astro.props;
+---
+<section class="pilot-header on-dark">
+  <div class="container pilot-header-grid">
+    <div>
+      <h1>{title}</h1>
+      <p>{lede}</p>
+      <CtaLinks primary={primary} secondary={secondary} />
+    </div>
+    <figure>
+      <img src={photo.src} alt={photo.alt} width="960" height="640" fetchpriority="high" decoding="async" />
+    </figure>
+  </div>
+</section>
+<nav aria-label="On this page" class="pilot-jumps">
+  <div class="container">
+    {links.map((link) => <a href={link.href}>{link.label}</a>)}
+  </div>
+</nav>

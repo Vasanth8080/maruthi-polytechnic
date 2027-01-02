@@ -8,44 +8,75 @@ import { site, whatsappUrl } from '../data/site';
 ---
 
 <BaseLayout title="Contact" description="Contact Maruthi Polytechnic College, NH 79, Manivizhundhan South, Thalaivasal, Attur, Salem. Admissions phone, WhatsApp, email and directions." crumbs={[{ label: 'Contact' }]}>
-  <PageHero title="*Visit*, call or message us" lede="The college is on NH 79 near Attur, on the Maruthi campus. Call or WhatsApp to arrange a visit and see the labs." image={photos.campusAerialWide.src} imageAlt={photos.campusAerialWide.alt} imageFrame="wide" />
-  <Section tight srTitle="Ways to reach us">
-    <div class="grid grid-3">
-      <div class="card">
-        <h3>Visit</h3>
+  <PageHero title="Visit, call or message the college" lede="The college is on NH 79 near Attur, on the Maruthi campus. Call or WhatsApp to arrange a visit and see the labs." image={photos.campusAerialWide.src} imageAlt={photos.campusAerialWide.alt} imageFrame="wide" links={[{label:"Contact details",href:"#reach"},{label:"Map",href:"#map"},{label:"Enquiry",href:"#enquire"}]} />
+  <Section id="reach" tight title="Contact directory">
+    <div class="contact-layout">
+      <div class="directory">
+        <ul class="contact-list">
+          <li class="directory-item" data-contact-any="poly-admissions poly-admissions-email">
+            <h3>Admissions</h3>
+            <p>Diploma admission, eligibility and application enquiries.</p>
+            <a data-contact-key="poly-admissions" href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
+            <span class="contact-caption" data-contact-key="poly-admissions" data-contact-caption>Shared admissions call line</span>
+            <div class="optional-channel" data-contact-key="poly-admissions-email" data-contact-optional hidden><span class="contact-caption">Polytechnic admissions email</span><a data-contact-key="poly-admissions-email" data-contact-use="email" data-contact-value></a></div>
+          </li>
+          <li class="directory-item" data-contact-any="group-general group-whatsapp">
+            <h3>General enquiries</h3>
+            <p>Campus visits and other enquiries.</p>
+            <a  data-contact-key="group-general" href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a>
+            <a class="channel-link"  data-contact-key="group-whatsapp" href={whatsappUrl()} target="_blank" rel="noopener">Message on shared WhatsApp</a>
+          </li>
+          <li class="directory-item" data-contact-any="group-transport group-transport-email">
+            <h3>Transport desk</h3>
+            <p>Bus routes, stops and pickup times.</p>
+            <a  data-contact-key="group-transport" href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a>
+            <div class="optional-channel" data-contact-key="group-transport-email" data-contact-optional hidden><span class="contact-caption">Shared transport email</span><a data-contact-key="group-transport-email" data-contact-use="email" data-contact-value></a></div>
+            <a class="channel-link" href="/facilities/#transport">Explore bus routes</a>
+          </li>
+          <li class="directory-item" data-contact-key="group-email">
+            <h3>Email</h3>
+            <p>For written enquiries, use the shared Trust office email.</p>
+            <a class="email-link"  data-contact-key="group-email" href={`mailto:${site.email}`}>{site.email}</a>
+            <a class="channel-link" href={site.groupUrl + 'contact/'}>Group contact directory</a>
+          </li>
+          <li class="directory-item" data-contact-key="group-admissions" data-contact-when="poly-admissions-not-shared" data-contact-optional hidden>
+            <h3>Central admissions hotline</h3><p>Shared admissions calls for the Maruthi institutions.</p>
+            <a data-contact-key="group-admissions" data-contact-use="phone" data-contact-value></a>
+          </li>
+          <li class="directory-item" data-contact-key="group-admissions-email" data-contact-optional hidden>
+            <h3>Shared admissions email</h3><a data-contact-key="group-admissions-email" data-contact-use="email" data-contact-value></a>
+          </li>
+          <li class="directory-item" data-contact-any="poly-office poly-email" data-contact-optional hidden>
+            <h3>Polytechnic office</h3><p>Institution-specific office enquiries.</p>
+            <div class="optional-channel" data-contact-key="poly-office" hidden><span class="contact-caption">Office phone</span><a data-contact-key="poly-office" data-contact-use="phone" data-contact-value></a></div>
+            <div class="optional-channel" data-contact-key="poly-email" hidden><span class="contact-caption">Office email</span><a data-contact-key="poly-email" data-contact-use="email" data-contact-value></a></div>
+          </li>
+          <li class="directory-item" data-contact-any="poly-placement-phone poly-placement-email" data-contact-optional hidden>
+            <h3>Placement cell</h3><p>Placement and recruiter enquiries.</p>
+            <div class="optional-channel" data-contact-key="poly-placement-phone" hidden><span class="contact-caption">Placement phone</span><a data-contact-key="poly-placement-phone" data-contact-use="phone" data-contact-value></a></div>
+            <div class="optional-channel" data-contact-key="poly-placement-email" hidden><span class="contact-caption">Placement email</span><a data-contact-key="poly-placement-email" data-contact-use="email" data-contact-value></a></div>
+          </li>
+          <li class="directory-item" data-contact-any="group-hostel-phone group-hostel-email" data-contact-optional hidden>
+            <h3>Hostel enquiries</h3><p>Shared hostel accommodation enquiries.</p>
+            <div class="optional-channel" data-contact-key="group-hostel-phone" hidden><span class="contact-caption">Shared hostel phone</span><a data-contact-key="group-hostel-phone" data-contact-use="phone" data-contact-value></a></div>
+            <div class="optional-channel" data-contact-key="group-hostel-email" hidden><span class="contact-caption">Shared hostel email</span><a data-contact-key="group-hostel-email" data-contact-use="email" data-contact-value></a></div>
+          </li>
+        </ul>
+      </div>
+      <aside class="visit-card" aria-label="Campus address and directions">
+        <h3>Visit the campus</h3>
         <address>{site.address.lines.map((l) => <>{l}<br /></>)}</address>
-        <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Get directions</a></p>
-        <p><a class="link-arrow" href={site.address.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a></p>
+        <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Get directions</a> · <a href={site.address.mapsUrl} target="_blank" rel="noopener">Google Maps</a></p>
         <figure class="entrance-landmark">
           <img src={photos.entrance.src} alt={photos.entrance.alt} loading="lazy" decoding="async" width="1600" height="1067" />
           <figcaption>Campus entrance from NH 79, by the Polytechnic College sign</figcaption>
         </figure>
-      </div>
-      <div class="card">
-        <h3>Call us</h3>
-        <ul class="plain">
-          {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
-        </ul>
-        <p class="muted">{site.officeHours}</p>
-      </div>
-      <div class="card">
-        <h3>Message</h3>
-        <ul class="plain">
-          <li><a href={whatsappUrl()} target="_blank" rel="noopener">Shared WhatsApp: {site.whatsappDisplay}</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        </ul>
-        <h3 class="follow">Follow us</h3>
-        <ul class="plain">
-          {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
-        </ul>
-        <h3 class="follow">Maruthi Institutions</h3>
-        <ul class="plain">
-          <li><a href={site.groupUrl} target="_blank" rel="noopener">The group of institutions on the campus</a></li>
-        </ul>
-      </div>
+        <h3 class="follow">Follow Maruthi</h3>
+        <ul class="social-links">{site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+      </aside>
     </div>
   </Section>
-  <Section tight>
+  <Section id="map" tight srTitle="Campus map">
     <div class="map">
       <iframe
         title="Map showing Maruthi Polytechnic College, Manivizhundhan South, Attur"
@@ -54,7 +85,7 @@ import { site, whatsappUrl } from '../data/site';
         referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </Section>
-  <Section variant="alt" title="Ask about admission">
+  <Section id="enquire" variant="alt" title="Ask about admission">
     <div style="max-width:48rem"><EnquiryForm /></div>
   </Section>
 </BaseLayout>
@@ -65,19 +96,24 @@ import { site, whatsappUrl } from '../data/site';
     color: var(--ink-2);
     margin-bottom: 1rem;
   }
-  .plain {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1rem;
-    display: grid;
-    gap: 0.5rem;
-    overflow-wrap: anywhere;
-  }
-  .plain span {
-    display: inline-block;
-    min-width: 6rem;
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
+  .contact-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start; }
+  .contact-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-top: 3px solid var(--crest); gap:1px; background: var(--line); }
+  .directory-item { min-width: 0; padding: 1rem 1.15rem; background: var(--surface); }
+  .directory-item h3 { margin-bottom: .3rem; }
+  .directory-item p { color: var(--ink-2); font-size: var(--fs-sm); margin: 0 0 .6rem; }
+  .directory-item > a, .optional-channel > a { display: block; width: fit-content; max-width: 100%; font-weight: 700; font-size: 1.05rem; color: var(--crest); overflow-wrap: anywhere; }
+  .directory-item .email-link { font-size: var(--fs-sm); }
+  .directory-item .channel-link, .contact-caption { margin-top: .25rem; display: block; font-size: var(--fs-xs); }
+  .directory-item .channel-link { text-decoration: underline; text-underline-offset: 3px; min-height: 32px; padding-block: .4rem; }
+  .contact-caption { color: var(--ink-3); }
+  .optional-channel { margin-top: .6rem; }
+  .optional-channel > a { font-size: var(--fs-sm); }
+  .visit-card { min-width: 0; background: var(--paper-2); border: 1px solid var(--line); padding: 1rem; }
+  .social-links { list-style: none; margin: 0; padding: 0; display: flex; gap: .75rem; flex-wrap: wrap; font-size: var(--fs-sm); }
+  @media (max-width: 850px) { .contact-layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .contact-list { grid-template-columns: minmax(0, 1fr); }
+    .directory-item { padding: .85rem 1rem; }
   }
   .follow {
     margin-top: 1.25rem;
@@ -118,9 +154,5 @@ import { site, whatsappUrl } from '../data/site';
     height: 100%;
     border: 0;
     display: block;
-  }
-  .muted {
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
   }
 </style>

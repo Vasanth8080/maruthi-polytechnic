@@ -18,7 +18,6 @@ const duration = v(b.duration);
 const others = diplomaBranches.filter((x) => x.slug !== b.slug);
 const office = branchOffice[b.slug as BranchSlug];
 const work = branchWorkPhotos[b.slug] ?? {};
-const workCards = 1 + office.visits.length;
 const [hero, second] = branchPhotos[b.slug] ?? [photos.polyStudents, photos.polyBuilding];
 const newLabs = branchLabPhotos[b.slug] ?? [];
 // The newest lab photo goes in the 'see the labs' panel; the rest sit under the lab list.
@@ -59,152 +58,105 @@ const learningExamples: Record<string, [string, string, string]> = {
 const example = learningExamples[b.slug];
 ---
 
-<BaseLayout title={b.officialName} description={`${b.officialName} at Maruthi Polytechnic College: what you'll learn, labs and workshops, and career routes.`} crumbs={[{ label: 'Diploma Programmes', href: '/programmes/' }, { label: b.shortName }]}>
-  <PageHero title={b.officialName} lede={`${b.interest} ${b.descriptor} Join after Class 10. Eligible Class 12 and ITI candidates can apply for direct second-year admission.`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} />
+<BaseLayout title={b.officialName} description={`${b.officialName} at Maruthi Polytechnic College: subjects, labs, recent student projects and career routes.`} crumbs={[{ label: 'Diploma Programmes', href: '/programmes/' }, { label: b.shortName }]}>
+  <PageHero title={b.officialName} lede={`${b.descriptor} Join after Class 10, or apply for direct second-year admission after Class 12 or ITI if eligible.`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Check eligibility', href: '/admissions/#eligibility' }} image={hero.src} imageAlt={hero.alt} links={[{label:'What you learn',href:'#learn'},{label:'Labs & equipment',href:'#labs'},{label:'Student work',href:'#work'},{label:'Year by year',href:'#study'},{label:'Career routes',href:'#careers'}]}/>
 
-  <Section tight variant="alt">
-    <dl class="facts-row">
+  <Section tight variant="alt" srTitle="Programme at a glance">
+    <dl class="branch-facts">
       <div><dt>Duration</dt><dd>{duration ?? '3 years'}</dd></div>
-      <div><dt>Entry</dt><dd>After Class 10, or direct second year for eligible Class 12 and ITI candidates</dd></div>
-      {intake ? <div><dt>Seats ({b.activeYear})</dt><dd>{intake} in the first year, approved by AICTE</dd></div> : null}
-      <div><dt>Direct second year</dt><dd>Up to {b.lateralSeats} additional places, plus eligible unfilled first-year seats, subject to current rules and availability</dd></div>
+      <div><dt>First-year entry</dt><dd>After Class 10</dd></div>
+      {intake ? <div><dt>AICTE seats ({b.activeYear})</dt><dd>{intake} in first year</dd></div> : null}
+      <div><dt>Direct second year</dt><dd>Up to {b.lateralSeats} additional places, plus eligible unfilled first-year seats; subject to the rules and availability</dd></div>
     </dl>
   </Section>
 
-  {example && <Section title={example[0]}>
-    <div class="prose"><p>{example[1]}</p><p>{example[2]}</p><p><a class="link-arrow" href="/diploma-to-engineering/">Plan your route from diploma to engineering</a></p></div>
-  </Section>}
-
-  <Section srTitle="What the diploma covers">
-    <div class="grid grid-2">
-      <div class="card"><h3>What you'll learn</h3><ul class="checklist">{b.youWillLearn.map((x) => <li>{x}</li>)}</ul></div>
-      <div class="card"><h3>Where it can lead</h3><ul class="checklist">{b.careers.map((x) => <li>{x}</li>)}</ul></div>
+  <Section id="learn" title={example[0]}>
+    <div class="learn-spread">
+      <figure><FramedPhoto photo={second} ratio="4 / 3" /><figcaption>{second.alt}</figcaption></figure>
+      <div><p class="learning-intro">{example[1]}</p><h3>Core skills you develop</h3><ul class="checklist">{b.youWillLearn.map(x=><li>{x}</li>)}</ul><p class="fine"><a href="#study">See the subjects by year</a>.</p></div>
     </div>
   </Section>
 
-  <Section id="labs" variant="alt" title={`The ${b.shortName} labs`} intro={`Where you will practise: ${b.labs.length} labs and workshops, and the machines and kits you will learn on.`}>
-    <div class="grid grid-2">
-      <div class="card"><h3>{b.labs.length} labs and workshops</h3><ul class="checklist">{b.labs.map((x) => <li>{x}</li>)}</ul></div>
-      <div class="card"><h3>Major equipment</h3><ul class="kit">{b.equipment.map((x) => <li>{x}</li>)}</ul></div>
+  <Section id="labs" variant="alt" title={`The ${b.shortName} labs and workshops`} intro="The college's listed learning spaces and major equipment for this branch.">
+    <div class="lab-spread">
+      <div class="lab-list"><h3>{b.labs.length} labs and workshops</h3><ul class="checklist">{b.labs.map(x=><li>{x}</li>)}</ul></div>
+      <figure><FramedPhoto photo={labPanel} ratio="4 / 3" /><figcaption>{labPanel.alt}</figcaption></figure>
+      <div class="equipment"><h3>Major equipment</h3><ul class="kit">{b.equipment.map(x=><li>{x}</li>)}</ul></div>
     </div>
-    {labPhotos.length > 0 && (
-      <div class:list={[{ grid: labPhotos.length > 1, 'grid-2': labPhotos.length > 1 }, 'lab-photos']}>
-        {labPhotos.map((ph) => <FramedPhoto photo={ph} ratio={labPhotos.length > 1 ? '4 / 3' : '16 / 9'} />)}
-      </div>
-    )}
-    <p class="fine">First-year labs (physics, chemistry, English communication, engineering practice and drafting) are shared by every branch. <a href="/facilities/">All labs and workshops</a></p>
+    {labPhotos.length>0 && <div class="lab-photos">{labPhotos.map(ph=><figure><FramedPhoto photo={ph} ratio="4 / 3"/><figcaption>{ph.alt}</figcaption></figure>)}</div>}
+    <p class="fine">First-year labs are shared across all branches. <a href="/facilities/">Explore the college's labs, hostel and transport</a>.</p>
   </Section>
 
-  <Section variant="alt" title={`Recent work by ${b.shortName} students`}>
-    <div class:list={['grid', workCards > 2 ? 'grid-3' : 'grid-2']}>
-      <div class="card">
-        {work.project && <div class="work-img"><FramedPhoto photo={work.project} ratio="4 / 3" /></div>}
-        <h3>{office.project.title}</h3>
-        <p class="meta">Final-year project</p>
-        <p>{office.project.text}</p>
-      </div>
-      {office.visits.map((x) => {
-        const ph = x.kind === 'Industrial visit' ? work.visit : work.internship;
-        return (
-          <div class="card">
-            {ph && <div class="work-img"><FramedPhoto photo={ph} ratio="4 / 3" /></div>}
-            <h3>{x.where}</h3>
-            <p class="meta">{x.kind} in the {x.year.toLowerCase()}: {x.when}, {x.duration.toLowerCase()}</p>
-          </div>
-        );
-      })}
-    </div>
-    <p class="fine"><a href="/projects-industry/">Projects and industry visits in every branch</a></p>
+  <Section id="work" title="From learning to student work" intro="Examples from the Polytechnic's 2026 projects, visits and training records.">
+    <article class:list={['project-feature',{'has-project-photo':work.project}]}>
+      {work.project && <figure><FramedPhoto photo={work.project} ratio="4 / 3" /><figcaption>{work.project.alt}</figcaption></figure>}
+      <div><p class="meta">Final-year project, 2026</p><h3>{office.project.title}</h3><p>{office.project.text}</p></div>
+    </article>
+    {office.visits.length > 0 && <div class="visit-list">{office.visits.map(x=>{
+      const ph=x.kind==='Industrial visit'?work.visit:work.internship;
+      return <article>{ph && <figure><FramedPhoto photo={ph} ratio="4 / 3"/><figcaption>{ph.alt}</figcaption></figure>}<div><p class="meta">{x.kind} · {x.year}</p><h3>{x.where}</h3><p>{x.when} · {x.duration}</p></div></article>;
+    })}</div>}
+    <p class="fine"><a href="/projects-industry/">Projects and industry visits in all six branches</a>.</p>
   </Section>
 
-  <Section title="What you study, year by year" intro="From the State syllabus for all Tamil Nadu polytechnics (Regulation 2023). These are the main subjects, not the full list.">
-    <ol class="steps years">
-      <li><strong>First year, common to every branch</strong><span>Maths, Physics, Chemistry, English, Tamil, drawing, workshop practice and computer skills.</span></li>
-      <li><strong>Second year</strong><span>{b.subjects.second.join(', ')}.</span></li>
-      <li><strong>Third year, first half</strong><span>{b.subjects.third.join(', ')}, and one subject you choose. Before this, two weeks of industrial training in the summer holidays.</span></li>
-      <li><strong>Third year, last half</strong><span>One more subject you choose, and a 540-hour internship, fellowship, industrial training or project in the college.</span></li>
+  <Section id="study" variant="alt" title="What you study by year" intro="Main subjects under the Tamil Nadu State diploma syllabus (Regulation 2023).">
+    <ol class="year-track">
+      <li><span class="year">Year 1</span><div><h3>Common foundations</h3><p>Maths, Physics, Chemistry, English, Tamil, drawing, workshop practice and computer skills.</p></div></li>
+      <li><span class="year">Year 2</span><div><h3>Core branch subjects</h3><p>{b.subjects.second.join(', ')}.</p></div></li>
+      <li><span class="year">Year 3</span><div><h3>Advanced subjects and industrial training</h3><p>{b.subjects.third.join(', ')}, and one subject you choose. Two weeks of industrial training in the summer holidays before the third year.</p></div></li>
+      <li><span class="year">Final semester</span><div><h3>Apply your knowledge</h3><p>One more subject you choose and a 540-hour internship, fellowship, industrial training or project.</p></div></li>
     </ol>
-    <p class="fine">Subjects you may choose from include {b.subjects.electives.join(', ')}. The college decides which of them run each year. <a href="https://dte.tn.gov.in/diploma-syllabus" target="_blank" rel="noopener">Full syllabus: Directorate of Technical Education</a></p>
+    <p class="fine">Electives may include {b.subjects.electives.join(', ')}; availability depends on which subjects run that year. <a href="https://dte.tn.gov.in/diploma-syllabus" target="_blank" rel="noopener">Full Directorate of Technical Education syllabus</a>.</p>
   </Section>
 
-  <Section variant="alt">
-    <div class="split split--even">
-      <img class="lab" src={labPanel.src} alt={labPanel.alt} loading="lazy" decoding="async" />
-      <div>
-        <h2>See the {b.shortName} labs before you decide</h2>
-        <p>Call ahead to arrange a visit with your parents. You can look at the equipment, ask what students do in a normal week and talk to the faculty.</p>
-        <p><a class="link-arrow" href="/facilities/">All labs and workshops</a></p>
-        <p><a class="link-arrow" href="/scholarships/">Scholarships for diploma students</a></p>
-      </div>
+  <Section id="careers" title="Where this diploma can lead">
+    <p class="career-lede">{example[2]}</p>
+    <div class="career-options">
+      <article><h3>Technical career possibilities</h3><ul class="checklist">{b.careers.filter(c=>!c.startsWith('Lateral entry')).map(c=><li>{c}</li>)}</ul><p class="fine">Roles depend on skills, qualifications and employer requirements.</p><a class="link-arrow" href="/placements/">See reported placement records</a></article>
+      <article><h3>Continue to B.E. or B.Tech</h3><p>Eligible diploma holders can apply for direct second-year degree admission. Diploma marks, available seats and current state rules determine selection.</p><a class="link-arrow" href="/diploma-to-engineering/">Compare past admission marks and degree routes</a></article>
     </div>
   </Section>
 
-  <Section title="Other branches">
-    <ul class="chips">{others.map((o) => <li><a href={o.url}>{o.shortName}</a></li>)}</ul>
+  <Section tight variant="alt" title="Visit before choosing">
+    <p class="prose">Come with your parents, see the {b.shortName} labs and discuss your questions about the branch, eligibility and college life.</p>
+    <div class="btn-row"><a class="btn btn--secondary" href="/contact/">Arrange a campus visit</a><a class="link-arrow" href="/scholarships/">Scholarships and fee concessions</a></div>
   </Section>
 
-  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Placement results', href: '/placements/' }} />
+  <Section tight title="Explore the other branches"><ul class="chips">{others.map(o=><li><a href={o.url}>{o.shortName}</a></li>)}</ul></Section>
+  <CtaBand headline={`Start your ${b.shortName} diploma`} primary={{ label: 'Admission enquiry', href: '/admissions/#enquire' }} secondary={{ label: 'Compare branches', href: '/programmes/' }} />
 </BaseLayout>
 
 <style>
-  .lab {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--r);
-  }
-  .fine {
-    margin: 1.25rem 0 0;
-    max-width: 48rem;
-    font-size: var(--fs-sm);
-    color: var(--ink-2);
-  }
-  .kit {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .kit li {
-    padding: 0.35rem 0.75rem;
-    border-radius: 0;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    font-size: var(--fs-sm);
-  }
-  .lab-photos {
-    margin-top: 1.25rem;
-  }
-  .work-img {
-    margin-bottom: 0.85rem;
-  }
-  .meta {
-    margin: 0.25rem 0 0.6rem;
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-  }
-  .chips {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-  .chips a {
-    display: inline-block;
-    padding: 0.55rem 1rem;
-    border-radius: 0;
-    border: 1px solid var(--line-2);
-    background: var(--surface);
-    text-decoration: none;
-    color: var(--navy-ink);
-    font-weight: 600;
-  }
-  .chips a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  .branch-facts{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem}
+  .branch-facts>div{border-top:2px solid var(--crest);padding-top:.7rem}
+  dt,.meta{font-size:var(--fs-xs);font-weight:650;color:var(--ink-3);margin:0 0 .35rem}
+  dd{margin:0;font-weight:650;line-height:1.4;color:var(--crest)}
+  .learn-spread,.lab-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.3rem,3.5vw,3rem);align-items:start}
+  .learning-intro{max-width:64ch}
+  figure{margin:0;min-width:0}figcaption{margin-top:.4rem;font-size:var(--fs-sm);color:var(--ink-3)}
+  .equipment{grid-column:1/-1;border-top:1px solid var(--line-2);padding-top:1rem}
+  .kit,.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.55rem}
+  .kit li,.chips a{padding:.52rem .7rem;border:1px solid var(--line);background:var(--surface);font-size:var(--fs-sm);overflow-wrap:anywhere}
+  .chips a{display:inline-flex;min-height:44px;align-items:center;color:var(--crest);font-weight:650}.chips a:hover{border-color:var(--crest)}
+  .lab-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-top:1.6rem}
+  .project-feature{padding:clamp(1.1rem,3vw,2rem);background:var(--crest-sky);color:var(--crest)}
+  .project-feature.has-project-photo{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1rem,3vw,2rem);align-items:center}
+  .project-feature .meta{color:var(--crest)}.project-feature h3{font-size:clamp(1.25rem,1rem + 1vw,2rem)}.project-feature p:last-child{margin-bottom:0}
+  .visit-list{display:grid;gap:.75rem;margin-top:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr))}
+  .visit-list article{border:1px solid var(--line);border-top:2px solid var(--crest);padding:1rem;min-width:0;overflow-wrap:anywhere}
+  .visit-list article:has(figure){display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1fr);gap:.85rem;align-items:start}
+  .visit-list article p:last-child{margin:0;font-size:var(--fs-sm)}
+  .year-track{list-style:none;padding:0;margin:0;border-top:2px solid var(--crest);max-width:82ch}
+  .year-track li{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+  .year-track .year{font-size:var(--fs-sm);font-weight:700;color:var(--crest)}
+  .year-track p{margin:0}
+  .career-lede{max-width:72ch}
+  .career-options{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;border-top:2px solid var(--crest)}
+  .career-options article{padding-top:1rem}
+  .fine{color:var(--ink-3);font-size:var(--fs-sm);max-width:80ch;margin:1rem 0 0}
+  @media(max-width:720px){
+    .branch-facts{grid-template-columns:1fr 1fr;gap:.8rem}.learn-spread,.lab-spread,.project-feature.has-project-photo,.career-options{grid-template-columns:1fr}
+    .branch-facts>div:last-child{grid-column:1/-1}.equipment{grid-column:auto}.year-track li{grid-template-columns:1fr;gap:.2rem}.career-options article+article{border-top:1px solid var(--line)}
+    .visit-list article:has(figure){grid-template-columns:1fr}
   }
 </style>

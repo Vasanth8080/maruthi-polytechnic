@@ -1,8 +1,6 @@
 ---
 /**
- * Inner-page hero: the title large on the paper, the lede and actions under it,
- * and a real photo, if there is one, beside it at full strength. No photo means
- * no picture. BaseLayout puts the breadcrumbs above it.
+ * Compact Blueprint title band for inner pages: documentary photo when available, text-only otherwise. BaseLayout puts breadcrumbs above it.
  */
 import CtaLinks from './CtaLinks.astro';
 import SampleTag from './SampleTag.astro';
@@ -19,11 +17,13 @@ interface Props {
   imagePos?: string;
   imageFrame?: 'wide';
   imageCaption?: string;
+  links?: {label:string;href:string}[];
+
 }
-const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imagePos, imageCaption } = Astro.props;
+const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imagePos, imageCaption, links = [] } = Astro.props;
 ---
 
-<section class:list={['hero', { 'has-photo': image }]}>
+<section class:list={['hero', 'on-dark', { 'has-photo': image }]}>
   <div class="container hero-grid">
     <div class="copy">
       <h1 set:html={accent(title)} />
@@ -42,57 +42,24 @@ const { title, lede, primary, secondary, image, imageAlt = '', imageSrcset, imag
     }
   </div>
 </section>
+{links.length > 0 && <nav class="jump-links" aria-label="On this page"><div class="container">{links.map(link => <a href={link.href}>{link.label}</a>)}</div></nav>}
 
 <style>
-  .hero {
-    padding-block: clamp(1.75rem, 1rem + 3vw, 3.5rem) clamp(3rem, 2rem + 4vw, 5.5rem);
-  }
-  .hero-grid {
-    display: grid;
-    gap: 2.5rem clamp(2rem, 5vw, 5rem);
-    align-items: center;
-  }
-  .copy {
-    min-width: 0;
-  }
-  h1 {
-    font-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.5rem);
-    max-width: 15ch;
-    margin-bottom: 1.25rem;
-    overflow-wrap: break-word;
-  }
-  .hero-lede {
-    max-width: 34rem;
-    color: var(--ink-2);
-    font-size: clamp(1.06rem, 1rem + 0.3vw, 1.2rem);
-    margin: 0;
-  }
-  .copy > :global(.btn-row) {
-    margin-top: 2rem;
-  }
-  .hero-frame {
-    margin: 0;
-    position: relative;
-    min-width: 0;
-  }
-  .hero-photo {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-  figcaption {
-    margin-top: 0.6rem;
-    font-size: var(--fs-xs);
-    color: var(--steel);
-  }
-  @media (min-width: 900px) {
-    .has-photo .hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 560px) {
-    .copy :global(.btn) {
-      flex: 1 1 auto;
-    }
-  }
+  .hero{background:var(--crest);color:var(--on-crest);padding-block:clamp(1.4rem,3.6vw,3.2rem)}
+  .hero-grid{display:grid;gap:clamp(1.2rem,3.5vw,3.5rem);align-items:center}
+  .has-photo .hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .copy{min-width:0}
+  h1{color:var(--on-crest);font-size:clamp(2.15rem,1.7rem + 2vw,3.8rem);font-variation-settings:'wdth' 84;line-height:1.04;letter-spacing:-.025em;max-width:26ch;margin-bottom:.65rem;overflow-wrap:anywhere}
+  .hero:not(.has-photo) h1{max-width:32ch;font-size:clamp(2rem,1.6rem + 1.5vw,3.2rem)}
+  h1 :global(em){color:inherit;font-style:normal}
+  .hero-lede{max-width:66ch;color:var(--on-crest-2);font-size:clamp(1rem,1rem + .2vw,1.15rem);margin:0}
+  .copy > :global(.btn-row){margin-top:1.25rem}
+  .hero-frame{margin:0;position:relative;min-width:0;padding:6px;border:1px solid rgb(255 255 255 / .25);background:rgb(255 255 255 / .1)}
+  .hero-photo{width:100%;aspect-ratio:16/10;object-fit:cover}
+  figcaption{margin:.5rem .3rem .15rem;font-size:var(--fs-xs);color:var(--on-crest-2)}
+  .jump-links{border-bottom:1px solid var(--line);background:var(--surface)}
+  .jump-links .container{display:flex;flex-wrap:wrap;gap:0 .4rem;padding-block:.3rem}
+  .jump-links a{padding:.6rem .7rem;min-height:44px;display:inline-flex;align-items:center;font-size:var(--fs-sm);font-weight:650;color:var(--crest);text-decoration:none}
+  .jump-links a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
+  @media(max-width:760px){.has-photo .hero-grid{grid-template-columns:1fr}.hero-grid{gap:1.15rem}.hero h1{font-size:clamp(2.05rem,7vw,2.8rem);max-width:27ch}.hero-frame{max-width:36rem}.hero-photo{aspect-ratio:16/8}.jump-links a{padding:.5rem .4rem}}
 </style>

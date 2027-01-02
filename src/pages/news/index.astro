@@ -14,12 +14,12 @@ const news = articles.status === 'ok' ? articles.value : [];
 const circulars = notices.status === 'ok' ? notices.value : [];
 ---
 <BaseLayout title="News & Events" description="The latest published news, events, student achievements and notices from Maruthi Polytechnic College." crumbs={[{ label: 'News & Events' }]} noindex={disabled || unavailable}>
-  <PageHero title="News & events" lede="College events, achievements and notices from Maruthi Polytechnic College." />
+  <PageHero title="News & events" lede="College events, student achievements, notices and circulars." links={!disabled ? [{label:"Notices and circulars",href:"#notices"},{label:"Latest news",href:"#latest"}] : []} />
   {disabled ? (
     <Section title="News from Maruthi"><p>See the latest published updates on the <a class="link-arrow" href="https://maruthiinstitutions.org/news/">Maruthi Institutions news page</a>.</p></Section>
   ) : (
     <>
-      <Section title="Notices & circulars" variant="alt">
+      <Section id="notices" title="Notices & circulars" variant="alt">
         {notices.status !== 'ok' ? <p class="notice">Notices are temporarily unavailable. Please try again shortly.</p> : circulars.length === 0 ? <p>No current notices.</p> : (
           <div class="grid grid-2">
             {circulars.map(item => (
@@ -32,7 +32,7 @@ const circulars = notices.status === 'ok' ? notices.value : [];
           </div>
         )}
       </Section>
-      <Section title="Latest news and events">
+      <Section id="latest" title="Latest news and events">
         {articles.status !== 'ok' ? <p class="notice">News is temporarily unavailable. Please try again shortly.</p> : news.length === 0 ? <p>No news items are currently published.</p> : (
           <div class="grid news-grid">
             {news.map(item => {
