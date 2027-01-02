@@ -823,3 +823,6 @@ tr:last-child td {
 /* Cutover is fail-closed before the asynchronous contact directory is ready. */
 html[data-contact-directory="enabled"] [data-contact-key]:not([data-contact-ready="true"]) { display: none !important; }
 html[data-contact-directory="enabled"] form[data-contact-form] button[type="submit"]:disabled { opacity: .55; cursor: not-allowed; }
+
+html:not([data-contact-directory="enabled"]) [data-contact-optional],
+html[data-contact-directory="enabled"] [data-contact-any]:not([data-contact-ready="true"]) { display:none !important; }

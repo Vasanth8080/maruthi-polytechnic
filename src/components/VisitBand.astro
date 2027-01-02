@@ -23,7 +23,7 @@ const phone = admissionContact(institutionFromPath(enquireHref));
       <div class="btn-row">
         <a class="btn btn--primary" href={enquireHref}>Admission enquiry</a>
         <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
-        <a data-contact-key="group-admissions" class="btn btn--secondary" href={`tel:${phone.tel}`}>Admissions: {phone.display}</a>
+        <a data-contact-key="poly-admissions" class="btn btn--secondary" href={`tel:${phone.tel}`}>Admissions: {phone.display}</a>
       </div>
     </div>
     <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`object-position:${pos}`} />

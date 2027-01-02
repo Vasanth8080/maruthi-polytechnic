@@ -19,7 +19,7 @@ const out = (c: Cta) => (c.href.startsWith('http') ? { target: '_blank', rel: 'n
   ctas.length > 0 && (
     <div class="btn-row">
       {ctas.map((c) => (
-        <a class:list={['btn', isEnquiry(c) ? 'btn--primary' : 'btn--secondary']} data-contact-key={c.href.startsWith("https://wa.me/") ? "group-general" : undefined} href={c.href} {...out(c)}>{c.label}</a>
+        <a class:list={['btn', isEnquiry(c) ? 'btn--primary' : 'btn--secondary']} data-contact-key={c.href.startsWith("https://wa.me/") ? "group-whatsapp" : undefined} href={c.href} {...out(c)}>{c.label}</a>
       ))}
     </div>
   )

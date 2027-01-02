@@ -308,10 +308,10 @@ const cutout = {
         <h2 id="ask-h">Ask us about your admission</h2>
         <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens a draft with your question. Press Send there to contact us.</p>
         <p class="ask-call">
-          Or call admissions: <a data-contact-key="group-admissions" href={`tel:${phone.tel}`}>{phone.display}</a>
+          Or call admissions: <a data-contact-key="poly-admissions" href={`tel:${phone.tel}`}>{phone.display}</a>
         </p>
       </div>
-      <form class="ask-form" action="/admissions/#enquire" data-ask data-contact-form="group-general" data-wa={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true' ? undefined : site.whatsapp}>
+      <form class="ask-form" action="/admissions/#enquire" data-ask data-contact-form="group-whatsapp" data-wa={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true' ? undefined : site.whatsapp}>
         <fieldset class="seg">
           <legend>I have passed</legend>
           <div>

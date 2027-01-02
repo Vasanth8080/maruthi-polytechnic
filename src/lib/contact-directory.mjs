@@ -5,21 +5,45 @@ const schema = {
   'group-email': ['group','email'], 'school-office-1': ['school','phone'],
   'school-office-2': ['school','phone'], 'school-email': ['school','email'],
   'coe-email': ['college-of-education','email'], 'coe-admin-email': ['college-of-education','email'],
+  'group-whatsapp': ['group','phone'], 'group-admissions-email': ['group','email'],
+  'group-management-email': ['group','email'], 'group-transport-email': ['group','email'],
+  'group-hostel-phone': ['group','phone'], 'group-hostel-email': ['group','email'],
+  'group-careers-email': ['group','email'],
+  'poly-office': ['polytechnic','phone'], 'poly-email': ['polytechnic','email'],
+  'poly-admissions': ['polytechnic','phone'], 'poly-admissions-email': ['polytechnic','email'],
+  'poly-placement-phone': ['polytechnic','phone'], 'poly-placement-email': ['polytechnic','email'],
+  'coe-office': ['college-of-education','phone'], 'coe-admissions': ['college-of-education','phone'],
+  'coe-admissions-email': ['college-of-education','email'], 'coe-placement-phone': ['college-of-education','phone'], 'coe-placement-email': ['college-of-education','email'],
+  'school-admissions': ['school','phone'], 'school-admissions-email': ['school','email'],
+  'hotel-office': ['hotel-management','phone'], 'hotel-email': ['hotel-management','email'],
+  'hotel-admissions': ['hotel-management','phone'], 'hotel-admissions-email': ['hotel-management','email'],
+  'hotel-placement-phone': ['hotel-management','phone'], 'hotel-placement-email': ['hotel-management','email'],
 };
 const phonePattern = /^\+91\d{10}$/;
 const emailPattern = /^[A-Za-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[A-Za-z0-9](?:[A-Za-z0-9.-]*[A-Za-z0-9])?\.[A-Za-z]{2,}$/;
 const fallbackText = {
-  'group-general': '+91 98438 08104', 'group-admissions': '+91 97511 33133',
+  'group-general': '+91 98438 08104', 'group-whatsapp': '+91 98438 08104',
+  'group-admissions': '+91 97511 33133', 'poly-admissions': '+91 97511 33133',
   'group-transport': '+91 96552 19493', 'group-email': 'maruthiedutrust1995@gmail.com',
 };
 export function parseDirectory(value) {
-  if (!value || value.version !== 1 || value.ready !== true || !Array.isArray(value.items) || value.items.length > 10) throw new Error('Invalid contact directory');
+  if (!value || value.version !== 1 || value.ready !== true || !Array.isArray(value.items) || value.items.length > Object.keys(schema).length || !Array.isArray(value.retiredKeys) || value.retiredKeys.length > Object.keys(schema).length) throw new Error('Invalid contact directory');
   const items = {};
+  const retired = new Set();
+  for (const key of value.retiredKeys) {
+    if (typeof key !== 'string' || !Object.hasOwn(schema,key) || retired.has(key)) throw new Error('Invalid retired contact key');
+    retired.add(key);
+  }
   for (const item of value.items) {
-    if (!item || typeof item.key !== 'string' || !Object.hasOwn(schema, item.key) || Object.hasOwn(items, item.key)) throw new Error('Invalid contact key');
+    if (!item || typeof item.key !== 'string' || !Object.hasOwn(schema, item.key) || Object.hasOwn(items, item.key) || retired.has(item.key)) throw new Error('Invalid contact key');
     const [institution, channel] = schema[item.key];
     if (item.institution !== institution || item.channel !== channel || typeof item.label !== 'string' || !item.label.trim() || item.label.length > 120 || typeof item.value !== 'string' || item.value.length > 254 || !(channel === 'phone' ? phonePattern : emailPattern).test(item.value)) throw new Error('Invalid contact record');
     items[item.key] = { channel, value: item.value };
+  }
+  // An absent optional override inherits a common line only until it is first
+  // configured. A withdrawn override must never silently restore the hotline.
+  for (const [key, source] of [['poly-admissions','group-admissions'], ['group-whatsapp','group-general']]) {
+    if (!items[key] && !retired.has(key) && items[source]) items[key] = {...items[source], source};
   }
   return items;
 }
@@ -71,8 +95,8 @@ export function startContactDirectory(doc = document, win = window) {
   const targets = [...doc.querySelectorAll('[data-contact-key]')].map(el => {
     const key = el.dataset.contactKey;
     const href = el instanceof win.HTMLAnchorElement ? el.getAttribute('href') || '' : '';
-    const kind = href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : href.startsWith('https://wa.me/') ? 'whatsapp' : 'text';
-    const message = kind === 'whatsapp' ? new URL(href).search : '';
+    const kind = el.dataset.contactUse || (href.startsWith('tel:') ? 'phone' : href.startsWith('mailto:') ? 'email' : href.startsWith('https://wa.me/') ? 'whatsapp' : 'text');
+    const message = kind === 'whatsapp' && href ? new URL(href).search : '';
     const fallback = fallbackText[key] || '';
     const walker = doc.createTreeWalker(el, win.NodeFilter.SHOW_TEXT);
     const text = [];
@@ -83,18 +107,26 @@ export function startContactDirectory(doc = document, win = window) {
     return {el,key,kind,message,fallback,text};
   });
   const forms = [...doc.querySelectorAll('form[data-contact-form]')];
+  const containers = [...doc.querySelectorAll('[data-contact-any]')];
   const apply = items => {
     for (const {el,key,kind,message,fallback,text} of targets) {
       const item = items[key];
       const link = linkValue(item, kind, message);
-      const usable = Boolean(item && (kind === 'text' || link));
+      const usable = Boolean(item && (kind === 'text' || link) && (el.dataset.contactWhen !== 'poly-admissions-not-shared' || items['poly-admissions']?.source !== 'group-admissions'));
       // The approved value is inserted only with textContent and a strictly
       // validated scheme; no HTML, remote labels or arbitrary URLs.
       for (const [node, original] of text) node.textContent = original.replaceAll(fallback, usable ? formatValue(item) : '');
+      if (el.hasAttribute('data-contact-value')) el.textContent = usable ? formatValue(item) : '';
+      if (el.hasAttribute('data-contact-caption')) el.textContent = usable ? (item.source === 'group-admissions' ? 'Shared admissions call line' : 'Polytechnic admissions call line') : '';
       if (el instanceof win.HTMLAnchorElement) {
         if (usable && link) el.setAttribute('href', link);
         else el.removeAttribute('href');
       }
+      if (usable) { el.dataset.contactReady = 'true'; el.hidden = false; }
+      else { delete el.dataset.contactReady; el.hidden = true; }
+    }
+    for (const el of containers) {
+      const usable = el.dataset.contactAny.split(/\s+/).some(key => Boolean(items[key]));
       if (usable) { el.dataset.contactReady = 'true'; el.hidden = false; }
       else { delete el.dataset.contactReady; el.hidden = true; }
     }

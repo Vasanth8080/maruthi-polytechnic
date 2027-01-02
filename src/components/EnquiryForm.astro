@@ -6,7 +6,7 @@ const phone = site.primaryPhone;
 const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
 ---
 
-<form class="enquiry" data-enquiry data-contact-form="group-general" data-whatsapp={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true' ? undefined : phone.whatsapp} novalidate>
+<form class="enquiry" data-enquiry data-contact-form="group-whatsapp" data-whatsapp={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true' ? undefined : phone.whatsapp} novalidate>
   <div class="field">
     <label for="enq-branch">Preferred diploma branch <span class="opt">(optional)</span></label>
     <select id="enq-branch" name="branch">
@@ -49,7 +49,7 @@ const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
   <div class="actions">
     <button type="submit" class="btn btn--primary" disabled={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true'}>Continue to WhatsApp</button>
     <p data-contact-unavailable role="status" hidden>WhatsApp is temporarily unavailable.</p>
-    <p class="fine">Your enquiry is not sent yet. WhatsApp opens a draft<span data-contact-key="group-general"> for <span data-contact-value>{site.whatsappDisplay}</span></span>; press Send there to contact us. Do not include Aadhaar, certificates or other sensitive documents. Or call <a data-contact-key="group-admissions" href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
+    <p class="fine">Your enquiry is not sent yet. WhatsApp opens a draft<span data-contact-key="group-whatsapp"> for <span data-contact-value>{site.whatsappDisplay}</span></span>; press Send there to contact us. Do not include Aadhaar, certificates or other sensitive documents. Or call <a data-contact-key="poly-admissions" href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
   </div>
 </form>
 

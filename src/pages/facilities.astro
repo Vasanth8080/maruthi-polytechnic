@@ -43,7 +43,7 @@ const visit={label:'Visit campus',href:'/contact/'};
     <section id="hostel" class="pilot-section paper">
       <div class="container campus-stay">
         <figure><img src={photos.campusAerialWide.src} alt={photos.campusAerialWide.alt} width="800" height="600" loading="lazy"/><figcaption>Maruthi campus on NH 79, near Attur.</figcaption></figure>
-        <div><h2>Hostel accommodation</h2><p>Hostel arrangements are provided for Polytechnic students. {hostel.separate} {hostel.college}</p><p>For a residential place, discuss availability and the applicable hostel charges with the admissions office before enrolment.</p><div class="btn-row"><a class="btn btn--primary" href="/admissions/#enquire">Admission enquiry</a><a class="link-arrow"  data-contact-key="group-admissions" href={'tel:'+site.primaryPhone.tel}>Call {site.primaryPhone.display}</a></div></div>
+        <div><h2>Hostel accommodation</h2><p>Hostel arrangements are provided for Polytechnic students. {hostel.separate} {hostel.college}</p><p>For a residential place, discuss availability and the applicable hostel charges with the admissions office before enrolment.</p><div class="btn-row"><a class="btn btn--primary" href="/admissions/#enquire">Admission enquiry</a><a class="link-arrow"  data-contact-key="poly-admissions" href={'tel:'+site.primaryPhone.tel}>Call {site.primaryPhone.display}</a></div></div>
       </div>
     </section>
     <section id="transport" class="pilot-section tint">
@@ -57,7 +57,7 @@ const visit={label:'Visit campus',href:'/contact/'};
           {routes.map(r=><details data-route={(r.route+' '+r.areas.join(' ')).toLowerCase()}><summary><strong>{r.route}</strong><span>From {r.areas[0]}</span></summary><ol class="plain-list">{r.areas.map(a=><li>{a}</li>)}</ol><a  data-contact-key="group-transport" href={'tel:'+r.contact.replace(/\s/g,'')}>Call transport desk</a></details>)}
         </div>
         <p id="route-empty" hidden>No matching route. Try another spelling, or call the transport desk.</p>
-        <p class="fine">You can also <a  data-contact-key="group-general" href={whatsappUrl('Hello, is there a Maruthi bus near ___ (town or village)? I am asking about Maruthi Polytechnic College.')} target="_blank" rel="noopener">message your town or village</a>.</p>
+        <p class="fine">You can also <a  data-contact-key="group-whatsapp" href={whatsappUrl('Hello, is there a Maruthi bus near ___ (town or village)? I am asking about Maruthi Polytechnic College.')} target="_blank" rel="noopener">message your town or village</a>.</p>
       </div>
     </section>
     <section class="pilot-section"><div class="container"><div class="cta-split on-dark"><div><h2>See the labs before you choose</h2><p>Visit the college with your parents to see the workshops, library and campus.</p></div><CtaLinks primary={enquiry} secondary={visit}/></div></div></section>

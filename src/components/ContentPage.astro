@@ -148,9 +148,9 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
                   <table class="responsive-table facts-table" role="table">
                     <tbody role="rowgroup">
                       {rows.map((r) => (
-                        <tr role="row" data-contact-key={r.label === 'Admissions contact' ? 'group-admissions' : undefined}>
+                        <tr role="row" data-contact-key={r.label === 'Admissions contact' ? 'poly-admissions' : undefined}>
                           <th scope="row" role="rowheader">{r.label}</th>
-                          <td role="cell">{r.label === 'Admissions contact' ? <span data-contact-key="group-admissions">{r.value.value}</span> : r.value.value}</td>
+                          <td role="cell">{r.label === 'Admissions contact' ? <span data-contact-key="poly-admissions">{r.value.value}</span> : r.value.value}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -251,8 +251,8 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
               <div class="prose">
                   {b.text && <p set:html={b.text} />}
                   <div class="btn-row">
-                    <a class="btn btn--secondary" data-contact-key={b.phone === 'transport' ? 'group-transport' : 'group-admissions'} href={`tel:${(b.phone === 'transport' ? site.transportPhone : phone).tel}`}>Call {(b.phone === 'transport' ? site.transportPhone : phone).display}</a>
-                    <a class="btn btn--secondary"  data-contact-key="group-general" href={whatsappUrl(b.whatsappText)} target="_blank" rel="noopener">WhatsApp us</a>
+                    <a class="btn btn--secondary" data-contact-key={b.phone === 'transport' ? 'group-transport' : 'poly-admissions'} href={`tel:${(b.phone === 'transport' ? site.transportPhone : phone).tel}`}>Call {(b.phone === 'transport' ? site.transportPhone : phone).display}</a>
+                    <a class="btn btn--secondary"  data-contact-key="group-whatsapp" href={whatsappUrl(b.whatsappText)} target="_blank" rel="noopener">WhatsApp us</a>
                   </div>
               </div>
             </Section>
