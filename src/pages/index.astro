@@ -285,7 +285,7 @@ const cutout = {
       <div>
         <h2 id="faq-h">What parents ask us</h2>
         <p class="faq-call">
-          More general questions? Call <a href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a>.
+          More general questions? Call <a  data-contact-key="group-general" href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a>.
         </p>
       </div>
       <div>
@@ -308,10 +308,10 @@ const cutout = {
         <h2 id="ask-h">Ask us about your admission</h2>
         <p class="ask-lede">Choose what you have passed and the branch you like. WhatsApp opens a draft with your question. Press Send there to contact us.</p>
         <p class="ask-call">
-          Or call admissions: <a href={`tel:${phone.tel}`}>{phone.display}</a>
+          Or call admissions: <a data-contact-key="group-admissions" href={`tel:${phone.tel}`}>{phone.display}</a>
         </p>
       </div>
-      <form class="ask-form" action="/admissions/#enquire" data-ask data-wa={site.whatsapp}>
+      <form class="ask-form" action="/admissions/#enquire" data-ask data-contact-form="group-general" data-wa={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true' ? undefined : site.whatsapp}>
         <fieldset class="seg">
           <legend>I have passed</legend>
           <div>
@@ -335,12 +335,13 @@ const cutout = {
         <p class="preview">
           <span class="sr-only">Your message: </span><span data-preview></span>
         </p>
-        <button class="wa-btn" type="submit">
+        <button class="wa-btn" type="submit" disabled={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true'}>
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z" fill="currentColor"></path>
           </svg>
           Ask on WhatsApp
         </button>
+        <p data-contact-unavailable role="status" hidden>WhatsApp is temporarily unavailable.</p>
       </form>
     </div>
   </section>
@@ -366,9 +367,9 @@ const cutout = {
   write();
   ask?.addEventListener('change', write);
   ask?.addEventListener('submit', (e) => {
+    e.preventDefault();
     const wa = ask.dataset.wa;
     if (!wa) return;
-    e.preventDefault();
     window.open(`https://wa.me/${wa}?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
   });
 </script>

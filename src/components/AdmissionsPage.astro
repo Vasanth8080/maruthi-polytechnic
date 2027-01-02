@@ -44,10 +44,10 @@ const entries=[
     <section class="pilot-section tint" id="enquire">
       <div class="container"><h2>Make an admission enquiry</h2><p class="intro">Open a WhatsApp draft with your question, or call the admissions office.</p>
         <div class="enquiry-layout"><div><EnquiryForm/></div><aside class="enquiry-details"><h3>Admissions office</h3><p>{site.name}</p><dl>
-          <div><dt>Shared admissions phone</dt><dd><a href={'tel:'+site.primaryPhone.tel}>{site.primaryPhone.display}</a></dd></div>
-          <div><dt>General enquiries</dt><dd><a href={'tel:'+site.generalPhone.tel}>{site.generalPhone.display}</a></dd></div>
-          <div><dt>Shared WhatsApp</dt><dd><a href={whatsappUrl('Hello, I would like to enquire about admissions at Maruthi Polytechnic College.')} target="_blank" rel="noopener">{site.whatsappDisplay}</a></dd></div>
-          <div><dt>Shared Trust email</dt><dd><a href={'mailto:'+site.email}>{site.email}</a></dd></div>
+          <div data-contact-key="group-admissions"><dt>Shared admissions phone</dt><dd><a  data-contact-key="group-admissions" href={'tel:'+site.primaryPhone.tel}>{site.primaryPhone.display}</a></dd></div>
+          <div data-contact-key="group-general"><dt>General enquiries</dt><dd><a  data-contact-key="group-general" href={'tel:'+site.generalPhone.tel}>{site.generalPhone.display}</a></dd></div>
+          <div data-contact-key="group-general"><dt>Shared WhatsApp</dt><dd><a  data-contact-key="group-general" href={whatsappUrl('Hello, I would like to enquire about admissions at Maruthi Polytechnic College.')} target="_blank" rel="noopener">{site.whatsappDisplay}</a></dd></div>
+          <div data-contact-key="group-email"><dt>Shared Trust email</dt><dd><a  data-contact-key="group-email" href={'mailto:'+site.email}>{site.email}</a></dd></div>
           <div><dt>Visit campus</dt><dd><a href="/contact/">Get directions</a></dd></div>
         </dl>{secondary && <a class="link-arrow" href={secondary.href}>{secondary.label}</a>}</aside></div>
       </div>

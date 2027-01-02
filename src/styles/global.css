@@ -819,3 +819,7 @@ tr:last-child td {
 @media(max-width:899px){html{scroll-padding-bottom:80px}}
 .graph:not(.on-dark) .btn--secondary{--_fg:var(--graphite);--_bd:var(--graphite)}
 .graph:not(.on-dark) .btn--secondary:hover{--_bg:var(--graphite);--_fg:#fff;--_bd:var(--graphite)}
+
+/* Cutover is fail-closed before the asynchronous contact directory is ready. */
+html[data-contact-directory="enabled"] [data-contact-key]:not([data-contact-ready="true"]) { display: none !important; }
+html[data-contact-directory="enabled"] form[data-contact-form] button[type="submit"]:disabled { opacity: .55; cursor: not-allowed; }

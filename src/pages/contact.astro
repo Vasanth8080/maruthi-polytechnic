@@ -13,28 +13,28 @@ import { site, whatsappUrl } from '../data/site';
     <div class="contact-layout">
       <div class="directory">
         <ul class="contact-list">
-          <li class="directory-item">
+          <li class="directory-item" data-contact-key="group-admissions">
             <h3>Admissions</h3>
             <p>Diploma admission, eligibility and application enquiries.</p>
-            <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
+            <a data-contact-key="group-admissions" href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
             <span class="contact-caption">Shared admissions call line</span>
           </li>
-          <li class="directory-item">
+          <li class="directory-item" data-contact-key="group-general">
             <h3>General enquiries</h3>
             <p>Campus visits and other enquiries.</p>
-            <a href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a>
-            <a class="channel-link" href={whatsappUrl()} target="_blank" rel="noopener">Message on shared WhatsApp</a>
+            <a  data-contact-key="group-general" href={`tel:${site.generalPhone.tel}`}>{site.generalPhone.display}</a>
+            <a class="channel-link"  data-contact-key="group-general" href={whatsappUrl()} target="_blank" rel="noopener">Message on shared WhatsApp</a>
           </li>
-          <li class="directory-item">
+          <li class="directory-item" data-contact-key="group-transport">
             <h3>Transport desk</h3>
             <p>Bus routes, stops and pickup times.</p>
-            <a href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a>
+            <a  data-contact-key="group-transport" href={`tel:${site.transportPhone.tel}`}>{site.transportPhone.display}</a>
             <a class="channel-link" href="/facilities/#transport">Explore bus routes</a>
           </li>
-          <li class="directory-item">
+          <li class="directory-item" data-contact-key="group-email">
             <h3>Email</h3>
             <p>For written enquiries, use the shared Trust office email.</p>
-            <a class="email-link" href={`mailto:${site.email}`}>{site.email}</a>
+            <a class="email-link"  data-contact-key="group-email" href={`mailto:${site.email}`}>{site.email}</a>
             <a class="channel-link" href={site.groupUrl + 'contact/'}>Group contact directory</a>
           </li>
         </ul>

@@ -43,7 +43,7 @@ const visit={label:'Visit campus',href:'/contact/'};
     <section id="hostel" class="pilot-section paper">
       <div class="container campus-stay">
         <figure><img src={photos.campusAerialWide.src} alt={photos.campusAerialWide.alt} width="800" height="600" loading="lazy"/><figcaption>Maruthi campus on NH 79, near Attur.</figcaption></figure>
-        <div><h2>Hostel accommodation</h2><p>Hostel arrangements are provided for Polytechnic students. {hostel.separate} {hostel.college}</p><p>For a residential place, discuss availability and the applicable hostel charges with the admissions office before enrolment.</p><div class="btn-row"><a class="btn btn--primary" href="/admissions/#enquire">Admission enquiry</a><a class="link-arrow" href={'tel:'+site.primaryPhone.tel}>Call {site.primaryPhone.display}</a></div></div>
+        <div><h2>Hostel accommodation</h2><p>Hostel arrangements are provided for Polytechnic students. {hostel.separate} {hostel.college}</p><p>For a residential place, discuss availability and the applicable hostel charges with the admissions office before enrolment.</p><div class="btn-row"><a class="btn btn--primary" href="/admissions/#enquire">Admission enquiry</a><a class="link-arrow"  data-contact-key="group-admissions" href={'tel:'+site.primaryPhone.tel}>Call {site.primaryPhone.display}</a></div></div>
       </div>
     </section>
     <section id="transport" class="pilot-section tint">
@@ -51,13 +51,13 @@ const visit={label:'Visit campus',href:'/contact/'};
         <div class="bus-intro"><div><h2>Find a college bus near you</h2><p class="intro">Maruthi runs buses serving students from nearby towns and villages. These {routes.length} listed routes are from the Trust office's 30 December 2026 list.</p></div><figure><img src={photos.campusAerialBuses.src} alt={photos.campusAerialBuses.alt} width="640" height="480" loading="lazy"/></figure></div>
         <div class="route-controls">
           <div class="search-form" data-search-group hidden><label for="route-search">Find your village or town</label><input type="search" id="route-search" placeholder="e.g. Attur, Thammampatti, Chinnasalem" autocomplete="off" aria-controls="route-list"/><p aria-live="polite" id="route-count">{routes.length} listed routes</p></div>
-          <div><span class="small-label">Transport desk</span><a href={'tel:'+site.transportPhone.tel}>{site.transportPhone.display}</a><p class="fine">Confirm your stop and pickup time.</p></div>
+          <div><span class="small-label">Transport desk</span><a  data-contact-key="group-transport" href={'tel:'+site.transportPhone.tel}>{site.transportPhone.display}</a><p class="fine">Confirm your stop and pickup time.</p></div>
         </div>
         <div class="route-list" id="route-list">
-          {routes.map(r=><details data-route={(r.route+' '+r.areas.join(' ')).toLowerCase()}><summary><strong>{r.route}</strong><span>From {r.areas[0]}</span></summary><ol class="plain-list">{r.areas.map(a=><li>{a}</li>)}</ol><a href={'tel:'+r.contact.replace(/\s/g,'')}>Call transport desk</a></details>)}
+          {routes.map(r=><details data-route={(r.route+' '+r.areas.join(' ')).toLowerCase()}><summary><strong>{r.route}</strong><span>From {r.areas[0]}</span></summary><ol class="plain-list">{r.areas.map(a=><li>{a}</li>)}</ol><a  data-contact-key="group-transport" href={'tel:'+r.contact.replace(/\s/g,'')}>Call transport desk</a></details>)}
         </div>
         <p id="route-empty" hidden>No matching route. Try another spelling, or call the transport desk.</p>
-        <p class="fine">You can also <a href={whatsappUrl('Hello, is there a Maruthi bus near ___ (town or village)? I am asking about Maruthi Polytechnic College.')} target="_blank" rel="noopener">message your town or village</a>.</p>
+        <p class="fine">You can also <a  data-contact-key="group-general" href={whatsappUrl('Hello, is there a Maruthi bus near ___ (town or village)? I am asking about Maruthi Polytechnic College.')} target="_blank" rel="noopener">message your town or village</a>.</p>
       </div>
     </section>
     <section class="pilot-section"><div class="container"><div class="cta-split on-dark"><div><h2>See the labs before you choose</h2><p>Visit the college with your parents to see the workshops, library and campus.</p></div><CtaLinks primary={enquiry} secondary={visit}/></div></div></section>

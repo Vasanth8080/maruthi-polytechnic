@@ -25,7 +25,7 @@ import { secondYearEntry as rule } from '../data/secondYearEntry';
       <div class="card">
         <h3>Subjects that count, {rule.year}</h3>
         <ul class="subjects">{rule.subjects.map((s) => <li>{s}</li>)}</ul>
-        <p><a class="link-arrow" href={whatsappUrl('Hello, I passed Class 12 with these subjects: ___. Am I eligible for direct second-year diploma admission?', 'polytechnic')} target="_blank" rel="noopener">Check my subjects</a></p>
+        <p><a class="link-arrow"  data-contact-key="group-general" href={whatsappUrl('Hello, I passed Class 12 with these subjects: ___. Am I eligible for direct second-year diploma admission?', 'polytechnic')} target="_blank" rel="noopener">Check my subjects</a></p>
       </div>
     </div>
   </Section>

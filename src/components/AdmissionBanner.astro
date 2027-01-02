@@ -22,8 +22,8 @@ const phone = admissionContact(Astro.props.institution);
         </div>
         <div class="actions">
           <a class="btn btn--secondary" href={c.primary.href}>{c.primary.label}</a>
-          <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
-          <a class="wa" href={whatsappUrl(`Hello, I would like to know about ${c.label} at Maruthi.`, Astro.props.institution)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a data-contact-key="group-admissions" class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+          <a class="wa"  data-contact-key="group-general" href={whatsappUrl(`Hello, I would like to know about ${c.label} at Maruthi.`, Astro.props.institution)} target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
       </div>
     </section>

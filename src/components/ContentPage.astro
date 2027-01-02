@@ -148,9 +148,9 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
                   <table class="responsive-table facts-table" role="table">
                     <tbody role="rowgroup">
                       {rows.map((r) => (
-                        <tr role="row">
+                        <tr role="row" data-contact-key={r.label === 'Admissions contact' ? 'group-admissions' : undefined}>
                           <th scope="row" role="rowheader">{r.label}</th>
-                          <td role="cell">{r.value.value}</td>
+                          <td role="cell">{r.label === 'Admissions contact' ? <span data-contact-key="group-admissions">{r.value.value}</span> : r.value.value}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -251,8 +251,8 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
               <div class="prose">
                   {b.text && <p set:html={b.text} />}
                   <div class="btn-row">
-                    <a class="btn btn--secondary" href={`tel:${(b.phone === 'transport' ? site.transportPhone : phone).tel}`}>Call {(b.phone === 'transport' ? site.transportPhone : phone).display}</a>
-                    <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText)} target="_blank" rel="noopener">WhatsApp us</a>
+                    <a class="btn btn--secondary" data-contact-key={b.phone === 'transport' ? 'group-transport' : 'group-admissions'} href={`tel:${(b.phone === 'transport' ? site.transportPhone : phone).tel}`}>Call {(b.phone === 'transport' ? site.transportPhone : phone).display}</a>
+                    <a class="btn btn--secondary"  data-contact-key="group-general" href={whatsappUrl(b.whatsappText)} target="_blank" rel="noopener">WhatsApp us</a>
                   </div>
               </div>
             </Section>
@@ -298,7 +298,7 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
                         <tr role="row">
                           <th scope="row" role="rowheader">{r.route}</th>
                           <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Areas covered</span><span class="cell-value">{r.areas.join(', ')}</span></td>
-                          <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Contact</span><a class="cell-value" href={`tel:${r.contact.replace(/\s/g, '')}`}>{r.contact}</a></td>
+                          <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Contact</span><a class="cell-value"  data-contact-key="group-transport" href={`tel:${r.contact.replace(/\s/g, '')}`}>{r.contact}</a></td>
                         </tr>
                       ))}
                     </tbody>

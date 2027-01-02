@@ -6,7 +6,7 @@ const phone = site.primaryPhone;
 const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
 ---
 
-<form class="enquiry" data-enquiry data-whatsapp={phone.whatsapp} novalidate>
+<form class="enquiry" data-enquiry data-contact-form="group-general" data-whatsapp={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true' ? undefined : phone.whatsapp} novalidate>
   <div class="field">
     <label for="enq-branch">Preferred diploma branch <span class="opt">(optional)</span></label>
     <select id="enq-branch" name="branch">
@@ -47,8 +47,9 @@ const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
   </div>
 
   <div class="actions">
-    <button type="submit" class="btn btn--primary">Continue to WhatsApp</button>
-    <p class="fine">Your enquiry is not sent yet. WhatsApp opens a draft for {site.whatsappDisplay}; press Send there to contact us. Do not include Aadhaar, certificates or other sensitive documents. Or call <a href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
+    <button type="submit" class="btn btn--primary" disabled={import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true'}>Continue to WhatsApp</button>
+    <p data-contact-unavailable role="status" hidden>WhatsApp is temporarily unavailable.</p>
+    <p class="fine">Your enquiry is not sent yet. WhatsApp opens a draft<span data-contact-key="group-general"> for <span data-contact-value>{site.whatsappDisplay}</span></span>; press Send there to contact us. Do not include Aadhaar, certificates or other sensitive documents. Or call <a data-contact-key="group-admissions" href={`tel:${phone.tel}`}>{phone.display}</a>.</p>
   </div>
 </form>
 
@@ -179,7 +180,8 @@ const quals = ['Class 10 (SSLC)', 'Class 12 (HSC)', 'ITI (2-year)'];
         data.get('message') ? `Question: ${data.get('message')}` : '',
       ].filter(Boolean);
 
-      const wa = form.dataset.whatsapp ?? '919843808104';
+      const wa = form.dataset.whatsapp;
+      if (!wa) return;
       window.open(`https://wa.me/${wa}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
     });
   }

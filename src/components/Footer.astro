@@ -39,9 +39,9 @@ const year = new Date().getFullYear();
         <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a>
       </address>
       <p>
-        <a href={`tel:${site.primaryPhone.tel}`}>Admissions: {site.primaryPhone.display}</a>
-        <a href={`tel:${site.generalPhone.tel}`}>General enquiries: {site.generalPhone.display}</a>
-        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
+        <a data-contact-key="group-admissions" href={`tel:${site.primaryPhone.tel}`}>Admissions: {site.primaryPhone.display}</a>
+        <a  data-contact-key="group-general" href={`tel:${site.generalPhone.tel}`}>General enquiries: {site.generalPhone.display}</a>
+        <a  data-contact-key="group-general" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
         <a href="/contact/#reach">All contact details</a>
       </p>
     </div>

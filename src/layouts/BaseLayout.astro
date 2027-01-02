@@ -41,11 +41,13 @@ const isInner = path !== '/' && !isPilot;
 const pageKind = path.startsWith('/diploma/') ? 'branch' : ['/aicte','/committees','/mandatory-disclosure','/faculty'].includes(path) ? 'disclosure' : ['/privacy','/terms'].includes(path) || /^\/news\/.+/.test(path) ? 'reading' : path === '/news' ? 'news' : 'general';
 const fullTitle =
   seoTitle ?? (title === site.name ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
+const contactEnabled = import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true';
+const contactOrigin = contactEnabled ? (import.meta.env.PUBLIC_MARUTHI_CONTENT_API_URL || process.env.MARUTHI_CONTENT_API_URL || '') : '';
 const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 ---
 
 <!doctype html>
-<html lang="en-IN">
+<html lang="en-IN" data-contact-directory={contactEnabled ? "enabled" : undefined} data-contact-origin={contactOrigin || undefined}>
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add('js');</script>
@@ -83,6 +85,8 @@ const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site
     <Footer />
     <BottomBar eligibilityHref={eligibilityHref} admissionsHref="/admissions/" />
     <script>
+      import { startContactDirectory } from '../lib/contact-directory.mjs';
+      startContactDirectory();
       const io = new IntersectionObserver(
         (entries) =>
           entries.forEach((e) => {
