@@ -62,3 +62,20 @@ assert.equal(anchor.href,'tel:+919000000004'); assert.equal(form.dataset.wa,'919
 fixtureItems=response([]); fixtureRefresh(); await new Promise(resolve=>setTimeout(resolve,0));
 assert.equal(anchor.href,''); assert.equal(anchor.hidden,true); assert.equal(anchor.textNode.textContent,''); assert.equal(form.dataset.wa,''); assert.equal(button.disabled,true);
 console.log('Live updater: label, telephone, WhatsApp prefill, form route, and withdrawal updated in one fixture without rebuild.');
+
+const quotaCache = new Map();
+let failWrites = false;
+const quotaStorage = {getItem:k=>quotaCache.get(k),removeItem:k=>quotaCache.delete(k),setItem:(k,v)=>{if(failWrites) throw new Error('quota');quotaCache.set(k,v)}};
+const memory = new Map();
+await readDirectory(endpoint,fetcher(response([general('+919000000008')])),quotaStorage,memory);
+failWrites = true;
+assert.deepEqual(await readDirectory(endpoint,fetcher(response([])),quotaStorage,memory),{});
+assert.equal(quotaCache.size,0);
+assert.deepEqual(await readDirectory(endpoint,failed,quotaStorage,new Map()),{});
+const blocked = {getItem:()=>{throw new Error('blocked')},setItem:()=>{throw new Error('blocked')},removeItem:()=>{throw new Error('blocked')}};
+const pageMemory = new Map();
+const approved = await readDirectory(endpoint,fetcher(response([general('+919000000009')])),blocked,pageMemory);
+assert.deepEqual(await readDirectory(endpoint,failed,blocked,pageMemory),approved);
+await readDirectory(endpoint,fetcher(response([])),blocked,pageMemory);
+assert.deepEqual(await readDirectory(endpoint,failed,blocked,pageMemory),{});
+console.log('Blocked storage and quota failure after withdrawal cannot revive cached contacts.');

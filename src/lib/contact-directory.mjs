@@ -39,23 +39,31 @@ export function endpointFor(origin) {
   if ((base.protocol !== 'https:' && !(local && base.protocol === 'http:')) || base.username || base.password || base.search || base.hash || !['/',''].includes(base.pathname)) throw new Error('Invalid contact API origin');
   return new URL('/api/v1/contacts', base).href;
 }
-export async function readDirectory(endpoint, fetcher, storage) {
+export async function readDirectory(endpoint, fetcher, storage, memory = new Map()) {
   const cacheKey = 'maruthi-public-contacts-v1:' + new URL(endpoint).origin;
   try {
     const response = await fetcher(endpoint, { credentials: 'omit', cache: 'no-store', redirect: 'error', headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(5000) });
     if (!response.ok) throw new Error('Contact directory unavailable');
     const raw = await response.json();
     const items = parseDirectory(raw);
+    memory.set(cacheKey, items);
     // Successful empty/missing keys are withdrawals. Never restore a stale
     // record if cache write fails; remove first.
     try { storage?.removeItem(cacheKey); storage?.setItem(cacheKey, JSON.stringify(raw)); } catch {}
     return items;
   } catch {
-    try { return parseDirectory(JSON.parse(storage?.getItem(cacheKey) ?? 'null')); } catch { return {}; }
+    // In-memory success takes precedence over storage, even if storage is blocked.
+    if (memory.has(cacheKey)) return memory.get(cacheKey);
+    try {
+      const items = parseDirectory(JSON.parse(storage?.getItem(cacheKey) ?? 'null'));
+      memory.set(cacheKey, items);
+      return items;
+    } catch { return {}; }
   }
 }
 export function startContactDirectory(doc = document, win = window) {
   if (doc.documentElement.dataset.contactDirectory !== 'enabled') return;
+  const memory = new Map();
   let storage;
   try { storage = win.localStorage; } catch {}
   let endpoint;
@@ -107,7 +115,7 @@ export function startContactDirectory(doc = document, win = window) {
   const refresh = async () => {
     if (pending) return;
     pending = true;
-    try { apply(endpoint ? await readDirectory(endpoint, win.fetch.bind(win), storage) : {}); }
+    try { apply(endpoint ? await readDirectory(endpoint, win.fetch.bind(win), storage, memory) : {}); }
     finally { pending = false; }
   };
   void refresh();
