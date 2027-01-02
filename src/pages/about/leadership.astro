@@ -31,7 +31,7 @@ const trustees = trust?.status === 'ok' ? ordered(trust.value.filter(p => !['Pri
       )}
     </Section>
     <Section id="trust" title="The Maruthi Educational Trust" variant="alt">
-      <p class="prose">The Trust was founded in 1995 and runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.</p>
+      <p class="prose">Serving students since 1996, the Trust runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.</p>
       {trust?.status !== 'ok' ? <p class="notice">Trust leadership details are temporarily unavailable.</p> : trustees.length === 0 ? <p>No current Trust leadership record is published.</p> : (
         <div class="grid trustees">{trustees.map(person => (
           <article class="person-card">

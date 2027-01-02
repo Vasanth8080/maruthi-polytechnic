@@ -106,7 +106,7 @@ export const collegePages: PageContent[] = [
         kind: 'prose',
         title: 'How the college began',
         paras: [
-          'The Maruthi Educational Trust was founded in 1995. The Polytechnic opened in 1996–97. Today Maruthi also has a school, College of Education and Institute of Hotel Management on the campus near Attur.',
+          'Maruthi has served students since 1996, beginning with the Polytechnic in the 1996–97 academic year. Today Maruthi also has a school, College of Education and Institute of Hotel Management on the campus near Attur.',
           'The college provides practical technical education and a route to employment or further study for students from nearby towns and villages.',
           'The Trust considers fee concessions case by case.',
         ],
@@ -199,7 +199,7 @@ export const collegePages: PageContent[] = [
         title: 'The Maruthi Educational Trust',
         variant: 'alt',
         paras: [
-          'The Trust was founded in 1995 and runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.',
+          'Serving students since 1996, the Trust runs the Polytechnic, the School, the College of Education and the Institute of Hotel Management on the Maruthi campus near Attur.',
         ],
         needs: ['trust-leadership'],
       },
