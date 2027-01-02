@@ -43,5 +43,6 @@
   .inner-content main .section .grid{gap:1rem}
   .inner-content main h2{font-size:clamp(1.55rem,6vw,2rem)}
   .inner-content main .section .table-wrap{overscroll-behavior-inline:contain}
-  .inner-content main .section .table-wrap :is(th,td){padding:.6rem}
+  .inner-content main .section .table-wrap table:not(.responsive-table) :is(th,td){padding:.6rem}
+  .inner-content main .section .table-wrap .responsive-table tr > :is(th,td){padding:.25rem 0}
 }

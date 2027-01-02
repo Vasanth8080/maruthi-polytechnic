@@ -145,12 +145,12 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
             <Section {...head}>
               {rows.length > 0 && (
                 <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
-                  <table>
-                    <tbody>
+                  <table class="responsive-table facts-table" role="table">
+                    <tbody role="rowgroup">
                       {rows.map((r) => (
-                        <tr>
-                          <th scope="row">{r.label}</th>
-                          <td>{r.value.value}</td>
+                        <tr role="row">
+                          <th scope="row" role="rowheader">{r.label}</th>
+                          <td role="cell">{r.value.value}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -170,38 +170,38 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           return (
             <Section {...head}>
               <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
-                <table>
-                  <thead>
-                    <tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr>
+                <table class="responsive-table" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">{b.head.map((h) => <th scope="col" role="columnheader">{h}</th>)}</tr>
                   </thead>
                   {b.rows && b.rows.length > 0 && (
-                    <tbody>
+                    <tbody role="rowgroup">
                       {b.rows.map((r) => (
-                        <tr>
-                          <th scope="row" class="row-head" set:html={r[0]} />
-                          {r.slice(1).map((c) => <td set:html={c} />)}
+                        <tr role="row">
+                          <th scope="row" role="rowheader" class="row-head" set:html={r[0]} />
+                          {r.slice(1).map((c, index) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{b.head[index + 1]}</span><span class="cell-value" set:html={c} /></td>)}
                         </tr>
                       ))}
                     </tbody>
                   )}
                   {b.groups?.map((g) => (
-                    <tbody>
-                      <tr class="group-head">
-                        <th scope="colgroup" colspan={b.head.length}>{g.title}</th>
+                    <tbody role="rowgroup">
+                      <tr class="group-head" role="row">
+                        <th scope="colgroup" role="columnheader" colspan={b.head.length}>{g.title}</th>
                       </tr>
                       {g.rows.map((r) => (
-                        <tr>
-                          <th scope="row" class="row-head" set:html={r[0]} />
-                          {r.slice(1).map((c) => <td set:html={c} />)}
+                        <tr role="row">
+                          <th scope="row" role="rowheader" class="row-head" set:html={r[0]} />
+                          {r.slice(1).map((c, index) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{b.head[index + 1]}</span><span class="cell-value" set:html={c} /></td>)}
                         </tr>
                       ))}
                     </tbody>
                   ))}
                   {b.foot && (
-                    <tfoot>
-                      <tr>
-                        <th scope="row" class="row-head">{b.foot[0]}</th>
-                        {b.foot.slice(1).map((c) => <td><strong>{c}</strong></td>)}
+                    <tfoot role="rowgroup">
+                      <tr role="row">
+                        <th scope="row" role="rowheader" class="row-head">{b.foot[0]}</th>
+                        {b.foot.slice(1).map((c, index) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{b.head[index + 1]}</span><strong class="cell-value">{c}</strong></td>)}
                       </tr>
                     </tfoot>
                   )}
@@ -285,20 +285,20 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
             <Section {...head}>
               {items.length ? (
                 <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Route</th>
-                        <th scope="col">Areas covered</th>
-                        <th scope="col">Contact</th>
+                  <table class="responsive-table" role="table">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th scope="col" role="columnheader">Route</th>
+                        <th scope="col" role="columnheader">Areas covered</th>
+                        <th scope="col" role="columnheader">Contact</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody role="rowgroup">
                       {items.map((r) => (
-                        <tr>
-                          <td>{r.route}</td>
-                          <td>{r.areas.join(', ')}</td>
-                          <td><a href={`tel:${r.contact.replace(/\s/g, '')}`}>{r.contact}</a></td>
+                        <tr role="row">
+                          <th scope="row" role="rowheader">{r.route}</th>
+                          <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Areas covered</span><span class="cell-value">{r.areas.join(', ')}</span></td>
+                          <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Contact</span><a class="cell-value" href={`tel:${r.contact.replace(/\s/g, '')}`}>{r.contact}</a></td>
                         </tr>
                       ))}
                     </tbody>
@@ -316,24 +316,22 @@ const cta = page.cta ?? { headline: 'Have a question?', text: 'Our admissions te
           return (
             <Section {...head}>
               <div class="table-wrap record-table" tabindex="0" role="region" aria-label={b.title ?? "Institutional information"}>
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Document</th>
-                      <th scope="col">Type</th>
-                      <th scope="col">Year</th>
-                      <th scope="col">File</th>
+                <table class="responsive-table" role="table">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th scope="col" role="columnheader">Document</th>
+                      <th scope="col" role="columnheader">Type</th>
+                      <th scope="col" role="columnheader">Year</th>
+                      <th scope="col" role="columnheader">File</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody role="rowgroup">
                     {items.map((d) => (
-                      <tr>
-                        <td>{d.title}</td>
-                        <td>{d.category}</td>
-                        <td>{d.year}</td>
-                        <td>
-                          <a href={d.href}>{d.format}</a>
-                        </td>
+                      <tr role="row">
+                        <th scope="row" role="rowheader">{d.title}</th>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Type</span><span class="cell-value">{d.category}</span></td>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Year</span><span class="cell-value">{d.year}</span></td>
+                        <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">File</span><a class="cell-value" href={d.href}>{d.format}</a></td>
                       </tr>
                     ))}
                   </tbody>

@@ -59,13 +59,13 @@ const faqs = lateralFaqs.flatMap((f) => { const a = v(f.a); return a ? [{ q: f.q
   <NavyPoints id="reasons-h" title="How lateral entry works" link={{ label: 'Diploma or Class 11? Compare', href: '/why-diploma/' }} points={reasons} />
 
   <Section id="our-students" title="Where our diploma holders went for B.E./B.Tech" intro="Recorded B.E./B.Tech admissions at five named institutions, by the year students completed the diploma.">
-    <div class="table-wrap">
-      <table class="progress">
-        <thead><tr><th scope="col">College</th>{beProgression.batches.map((y) => <th scope="col">{y}</th>)}</tr></thead>
-        <tbody>
-          {beProgression.colleges.map((c) => <tr><th scope="row">{c.name}</th>{c.counts.map((n) => <td>{n}</td>)}</tr>)}
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Recorded B.E. and B.Tech admissions by diploma batch">
+      <table class="progress responsive-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">College</th>{beProgression.batches.map((y) => <th scope="col" role="columnheader">{y}</th>)}</tr></thead>
+        <tbody role="rowgroup">
+          {beProgression.colleges.map((c) => <tr role="row"><th scope="row" role="rowheader">{c.name}</th>{c.counts.map((n, i) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{beProgression.batches[i]}</span><span class="cell-value">{n}</span></td>)}</tr>)}
         </tbody>
-        <tfoot><tr><th scope="row">Total</th>{beTotals.map((n) => <td><strong>{n}</strong></td>)}</tr></tfoot>
+        <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Total</th>{beTotals.map((n, i) => <td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">{beProgression.batches[i]}</span><strong class="cell-value">{n}</strong></td>)}</tr></tfoot>
       </table>
     </div>
     <p class="note">These college records cover the five institutions listed above. The college helps students with the application, choosing a branch and college, counselling and certificates.</p>

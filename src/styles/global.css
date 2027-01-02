@@ -579,36 +579,69 @@ thead th {
 tr:last-child td {
   border-bottom: 0;
 }
-/* Phones: wide tables become stacked rows instead of sideways scrolling. */
-@media (max-width: 640px) {
-  .table-wrap table,
-  .table-wrap tbody,
-  .table-wrap tfoot,
-  .table-wrap tr {
+/* One semantic table, with compact labelled records on phones.
+ * Screen-reader roles/headers remain explicit where CSS alters table display. */
+.mobile-col-label { display: none; }
+@media (max-width: 720px) {
+  .table-wrap .responsive-table,
+  .table-wrap .responsive-table tbody,
+  .table-wrap .responsive-table tfoot {
     display: block;
+    min-width: 0;
   }
-  .table-wrap thead {
+  .table-wrap .responsive-table thead {
     position: absolute;
     width: 1px;
     height: 1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-  .table-wrap tr {
-    padding: 0.7rem 0;
+  .table-wrap .responsive-table tr {
+    display: block;
+    min-width: 0;
+    padding: 0.45rem 0.75rem;
     border-bottom: 1px solid var(--line);
   }
-  .table-wrap th,
-  .table-wrap td {
+  .table-wrap .responsive-table tr:last-child { border-bottom: 0; }
+  .table-wrap .responsive-table tr > :is(th,td) {
     display: block;
-    border: 0;
-    padding: 0.1rem 0;
-  }
-  .table-wrap th[scope='row'],
-  .table-wrap .row-head {
+    min-width: 0;
     width: auto;
+    border: 0;
+    padding: 0.25rem 0;
+    overflow-wrap: anywhere;
   }
+  .table-wrap .responsive-table tr > th[scope='row'] {
+    font-weight: 700;
+    font-size: var(--fs-sm);
+    margin-bottom: 0.15rem;
+  }
+  .table-wrap .responsive-table td.labelled-cell {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+  .table-wrap .responsive-table .mobile-col-label {
+    display: block;
+    font-size: var(--fs-xs);
+    color: var(--ink-2);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .table-wrap .responsive-table .cell-value { min-width: 0; }
+  .table-wrap .responsive-table tfoot tr { border-top: 2px solid var(--line-2); }
+  .table-wrap .responsive-table tr.group-head { padding-block: 0.25rem; background: var(--paper); }
+  .table-wrap .facts-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+  .table-wrap .facts-table tr > th[scope='row'] { margin: 0; }
 }
+/* Keep ordinary native tables intact, with scrolling available where needed. */
 
 /* Steps are a real sequence, so they carry numbers, set like drawing callouts. */
 .steps {

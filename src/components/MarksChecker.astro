@@ -30,10 +30,10 @@ const communityNames = { OC: 'OC (open)', BCM: 'BC Muslim', BC: 'BC', MBC: 'MBC 
   <div class="out">
     <p class="sum" data-sum role="status">{open.length} listed colleges had a recorded admission minimum of {start.average}% or less in {lateralEntry.cutoffYear}.</p>
     <div class="table-wrap" data-open-wrap tabindex="0" role="region" aria-label="Colleges and the lowest average they admitted">
-      <table>
-        <thead><tr><th scope="col">College</th><th scope="col">Lowest average admitted</th></tr></thead>
-        <tbody data-open>
-          {open.map((h) => <tr><th scope="row">{h.college.name}<span>{h.college.place}</span></th><td>{h.lowest.toFixed(1)}%</td></tr>)}
+      <table class="responsive-table" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">College</th><th scope="col" role="columnheader">Lowest average admitted</th></tr></thead>
+        <tbody data-open role="rowgroup">
+          {open.map((h) => <tr role="row"><th scope="row" role="rowheader">{h.college.name}<span>{h.college.place}</span></th><td role="cell" class="labelled-cell"><span class="mobile-col-label" aria-hidden="true">Lowest average admitted</span><span class="cell-value">{h.lowest.toFixed(1)}%</span></td></tr>)}
         </tbody>
       </table>
     </div>
@@ -59,10 +59,21 @@ const communityNames = { OC: 'OC (open)', BCM: 'BC Muslim', BC: 'BC', MBC: 'MBC 
 
     const row = ({ college, lowest }: Hit) => {
       const tr = document.createElement('tr');
+      tr.setAttribute('role', 'row');
       const th = el('th', college.name);
       th.setAttribute('scope', 'row');
+      th.setAttribute('role', 'rowheader');
       th.append(el('span', college.place));
-      tr.append(th, el('td', `${lowest.toFixed(1)}%`));
+      const td = document.createElement('td');
+      td.setAttribute('role', 'cell');
+      td.className = 'labelled-cell';
+      const label = el('span', 'Lowest average admitted');
+      label.className = 'mobile-col-label';
+      label.setAttribute('aria-hidden', 'true');
+      const value = el('span', `${lowest.toFixed(1)}%`);
+      value.className = 'cell-value';
+      td.append(label, value);
+      tr.append(th, td);
       return tr;
     };
     const item = ({ college, lowest }: Hit) => {
