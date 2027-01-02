@@ -19,7 +19,6 @@ import {
   experience,
   firstYearLabs,
   staffIn,
-  teachingStaff,
   totalIntake,
   totalLateral,
   type BranchSlug,
@@ -119,7 +118,6 @@ export const collegePages: PageContent[] = [
           { title: 'Six branches', text: 'Mechanical, Electrical & Electronics, Electronics & Communication, Automobile, Computer and Civil Engineering.' },
           { title: `${totalIntake} first-year seats`, text: `Approved by AICTE for ${aicteApproval.academicYear}; up to ${totalLateral} additional direct second-year places, plus eligible first-year vacancies where available.` },
           { title: 'DoTE college code 508', text: `Listed in the ${aicteApproval.affiliation} directory.` },
-          { title: `${teachingStaff.length} teaching staff`, text: 'Reported in the 2026–27 college staff list, across six branches and General Engineering. Excludes the Principal and support staff.' },
         ],
       },
       {
@@ -393,7 +391,6 @@ export const collegePages: PageContent[] = [
       { kind: 'facts', title: 'The institution', rows: disclosureSummary.map((r) => ({ label: r.label, value: ok(r.value) })) },
       intakeTable('alt'),
       labsTable,
-      { kind: 'links', id: 'faculty', title: 'Teaching staff, 2026–27', intro: `${teachingStaff.length} teaching staff are reported across the six branches and General Engineering, excluding the Principal and support staff.`, variant: 'alt', items: [{ label: 'Staff disclosure record (PDF)', href: '/downloads/statutory/staff-disclosure-2026-27.pdf', text: 'Staff details reported by the Polytechnic office for 2026–27; statutory record extract.' }], needs: ['poly-staff-names', 'poly-civil-staff', 'poly-disclosure-extra'] },
       {
         kind: 'links',
         title: 'Also part of the disclosure',
